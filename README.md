@@ -7,7 +7,7 @@
 Engineers, contractors, engineering offices and traders can buy, sell and rent total stations,
 GNSS/GPS receivers, levels and drones, and contact each other directly on WhatsApp.
 
-![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Inertia](https://img.shields.io/badge/Inertia.js-3-9553E9)
@@ -40,7 +40,7 @@ In Egypt, surveying equipment is mostly traded through scattered Facebook groups
 Massah gives that community one dedicated place to do it, with:
 
 - **Structured listings**: category, brand, model, condition, governorate, and sale or rent.
-- **Both directions**: post what you *offer* or what you *need*.
+- **Both directions**: post what you _offer_ or what you _need_.
 - **Trust signals**: admin-verified accounts and moderated listings.
 - **No middleman**: buyers and sellers contact each other directly on WhatsApp.
 
@@ -49,28 +49,28 @@ governorates is stored in both Arabic and English.
 
 ## Features
 
-| Area | Capabilities |
-|---|---|
+| Area            | Capabilities                                                                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Public site** | Browse and search equipment with filters (category, brand, governorate, deal type, condition); listing pages with photo galleries; individual and organization profiles |
-| **Accounts** | Two account types (individual or organization), email verification, verified badge |
-| **Listings** | Offer or request, sale or rent, up to 10 photos with automatic thumbnails, moderation (active / closed / hidden) |
-| **Admin panel** | Separate login, roles and permissions (RBAC), catalog management, listing moderation, account verification, audit log of admin actions |
-| **SEO** | Clean URLs (`/equipment/{slug}-{ulid}`), server-rendered meta and Open Graph tags, structured data (JSON-LD) |
+| **Accounts**    | Two account types (individual or organization), email verification, verified badge                                                                                      |
+| **Listings**    | Offer or request, sale or rent, up to 10 photos with automatic thumbnails, moderation (active / closed / hidden)                                                        |
+| **Admin panel** | Separate login, roles and permissions (RBAC), catalog management, listing moderation, account verification, audit log of admin actions                                  |
+| **SEO**         | Clean URLs (`/equipment/{slug}-{ulid}`), server-rendered meta and Open Graph tags, structured data (JSON-LD)                                                            |
 
 > **Status:** in active development. See the [Roadmap](#roadmap) for what is already built.
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | **Laravel 13**, PHP 8.3 (`declare(strict_types=1)` in every file) |
-| Frontend | **Vue 3** (Composition API, `<script setup lang="ts">`) through **Inertia.js 3** |
-| Styling | **Tailwind CSS 4**, with design tokens and RTL-safe logical properties |
-| Routing to JS | **Laravel Wayfinder**: typed route and action helpers generated for TypeScript |
-| Database | **MySQL 8** in production; SQLite for local development and tests |
-| Packages | `spatie/laravel-permission` (RBAC), `spatie/laravel-medialibrary` (images), `spatie/laravel-activitylog` (audit trail) |
-| Quality | **Pest** (tests), **Larastan / PHPStan** (static analysis), **Pint** (code style), `vue-tsc` (type checking) |
-| CI | **GitHub Actions**: lint, type checks and tests on every push and pull request |
+| Layer         | Technology                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Backend       | **Laravel 13**, PHP 8.4 (`declare(strict_types=1)` in every file)                                                      |
+| Frontend      | **Vue 3** (Composition API, `<script setup lang="ts">`) through **Inertia.js 3**                                       |
+| Styling       | **Tailwind CSS 4**, with design tokens and RTL-safe logical properties                                                 |
+| Routing to JS | **Laravel Wayfinder**: typed route and action helpers generated for TypeScript                                         |
+| Database      | **MySQL 8** in production; SQLite for local development and tests                                                      |
+| Packages      | `spatie/laravel-permission` (RBAC), `spatie/laravel-medialibrary` (images), `spatie/laravel-activitylog` (audit trail) |
+| Quality       | **Pest** (tests), **Larastan / PHPStan** (static analysis), **Pint** (code style), `vue-tsc` (type checking)           |
+| CI            | **GitHub Actions**: lint, type checks and tests on every push and pull request                                         |
 
 ## Architecture
 
@@ -88,12 +88,12 @@ flowchart LR
     E --> M["Model<br/>(Data)"]
 ```
 
-| Layer | Contains | Rule |
-|---|---|---|
-| **Presentation** | Web/API controllers, FormRequests, API Resources, routes | Thin: build a DTO, call one Action, return a response |
+| Layer              | Contains                                                   | Rule                                                             |
+| ------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Presentation**   | Web/API controllers, FormRequests, API Resources, routes   | Thin: build a DTO, call one Action, return a response            |
 | **Business logic** | Actions (writes), Services (reads), DTOs, Policies, Events | Depends on repository **interfaces**, never on Eloquent directly |
-| **Data access** | `{Noun}RepositoryInterface` + `Eloquent{Noun}Repository` | Reads and writes data only; no side effects or events |
-| **Data** | Models, backed enums, migrations, seeders, factories | No business logic in models |
+| **Data access**    | `{Noun}RepositoryInterface` + `Eloquent{Noun}Repository`   | Reads and writes data only; no side effects or events            |
+| **Data**           | Models, backed enums, migrations, seeders, factories       | No business logic in models                                      |
 
 **Modules:** `Core` (shared contracts, used by all) · `Auth` · `Accounts` · `Catalog` · `Listings` · `Admins` · `Settings` · `Dashboard`
 
@@ -108,12 +108,12 @@ flowchart LR
 
 ### Requirements
 
-| Tool | Version |
-|---|---|
-| PHP | **8.3+** with `pdo_mysql` / `pdo_sqlite`, `mbstring`, `intl`, `gd` (or `imagick`), `fileinfo` |
-| Composer | 2.x |
-| Node.js | **22+** (with npm) |
-| Database | MySQL 8, **or** SQLite for a quick local setup |
+| Tool     | Version                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------- |
+| PHP      | **8.4+** with `pdo_mysql` / `pdo_sqlite`, `mbstring`, `intl`, `gd` (or `imagick`), `fileinfo` |
+| Composer | 2.x                                                                                           |
+| Node.js  | **22+** (with npm)                                                                            |
+| Database | MySQL 8, **or** SQLite for a quick local setup                                                |
 
 ### Installation
 
@@ -169,8 +169,8 @@ The local admin seeder only runs when `APP_ENV=local`. It reads its password fro
 php artisan db:seed --class="Modules\Admins\Data\database\seeders\LocalAdminSeeder"
 ```
 
-| Email | Password |
-|---|---|
+| Email               | Password                                           |
+| ------------------- | -------------------------------------------------- |
 | `admin@massah.test` | value of `ADMIN_PASSWORD` (default `massah-local`) |
 
 ### Run it
@@ -184,15 +184,15 @@ Open **http://localhost:8000**.
 
 ## Development workflow
 
-| Command | What it does |
-|---|---|
-| `composer dev` | Laravel server + queue worker + Vite (hot reload) |
-| `composer lint` | Fixes PHP code style with Pint |
-| `composer test` | Pint check → PHPStan → Pest test suite |
-| `composer ci:check` | Everything CI runs (frontend lint, TS types, PHP tests) |
-| `npm run check` / `npm run check:fix` | Frontend lint and format |
-| `npm run types:check` | Vue/TypeScript type check (`vue-tsc`) |
-| `npm run build` | Production asset build |
+| Command                               | What it does                                            |
+| ------------------------------------- | ------------------------------------------------------- |
+| `composer dev`                        | Laravel server + queue worker + Vite (hot reload)       |
+| `composer lint`                       | Fixes PHP code style with Pint                          |
+| `composer test`                       | Pint check → PHPStan → Pest test suite                  |
+| `composer ci:check`                   | Everything CI runs (frontend lint, TS types, PHP tests) |
+| `npm run check` / `npm run check:fix` | Frontend lint and format                                |
+| `npm run types:check`                 | Vue/TypeScript type check (`vue-tsc`)                   |
+| `npm run build`                       | Production asset build                                  |
 
 **Commit convention:** [Conventional Commits](https://www.conventionalcommits.org/), with the module name as the scope:
 
@@ -242,12 +242,12 @@ massah/
 
 ## Roadmap
 
-- [ ] **Phase 1 — Foundation** *(in progress)*
-  - [x] Project setup, modular structure, PSR-4 module autoloading, CI pipeline
-  - [x] Core contracts and `Permission` enum
-  - [x] Catalog data layer (governorates, brands, categories) and Admins data layer (admins, RBAC seeding, activity log)
-  - [ ] Accounts, Listings and Settings data layers
-  - [ ] Base layouts (Auth, Admin, Public) and SSR setup
+- [ ] **Phase 1 — Foundation** _(in progress)_
+    - [x] Project setup, modular structure, PSR-4 module autoloading, CI pipeline
+    - [x] Core contracts and `Permission` enum
+    - [x] Catalog data layer (governorates, brands, categories) and Admins data layer (admins, RBAC seeding, activity log)
+    - [ ] Accounts, Listings and Settings data layers
+    - [ ] Base layouts (Auth, Admin, Public) and SSR setup
 - [ ] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
 - [ ] **Phase 3 — Admin core:** dashboard stats, catalog CRUD, site settings
 - [ ] **Phase 4 — Listings and users:** listing CRUD with media, account verification, roles UI, activity log viewer

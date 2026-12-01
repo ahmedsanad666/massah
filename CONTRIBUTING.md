@@ -5,12 +5,12 @@ This guide covers the workflow the project follows. Read the
 
 ## Branching model
 
-| Branch | Purpose |
-|---|---|
-| `main` | Always deployable. Protected: changes arrive only through pull requests with green CI. |
-| `feat/<module>-<short-desc>` | New feature, e.g. `feat/listings-search-filters` |
-| `fix/<module>-<short-desc>` | Bug fix, e.g. `fix/auth-inactive-login` |
-| `refactor/…`, `docs/…`, `chore/…` | Everything else |
+| Branch                            | Purpose                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| `main`                            | Always deployable. Protected: changes arrive only through pull requests with green CI. |
+| `feat/<module>-<short-desc>`      | New feature, e.g. `feat/listings-search-filters`                                       |
+| `fix/<module>-<short-desc>`       | Bug fix, e.g. `fix/auth-inactive-login`                                                |
+| `refactor/…`, `docs/…`, `chore/…` | Everything else                                                                        |
 
 ```bash
 git switch main && git pull
