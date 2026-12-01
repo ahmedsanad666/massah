@@ -247,7 +247,8 @@ massah/
     - [x] Core contracts and `Permission` enum
     - [x] Catalog data layer (governorates, brands, categories) and Admins data layer (admins, RBAC seeding, activity log)
     - [x] Accounts data layer (accounts, individual / organization profiles, organization types; `web` guard)
-    - [ ] Listings and Settings data layers
+    - [x] Listings data layer (equipment listings with direction, deal type, condition and status enums; ULID `public_id`, soft deletes)
+    - [ ] Settings data layer
     - [ ] Base layouts (Auth, Admin, Public) and SSR setup
 - [ ] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
 - [ ] **Phase 3 — Admin core:** dashboard stats, catalog CRUD, site settings
