@@ -67,6 +67,7 @@ export default defineConfig({
         singleAttributePerLine: false,
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
+            'Theme/**', // static HTML design mockups, not shipped code
             '.github/**',
             'composer.json',
             'resources/js/components/ui/*',
