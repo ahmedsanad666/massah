@@ -14,6 +14,7 @@ GNSS/GPS receivers, levels and drones, and contact each other directly on WhatsA
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+[![CI](https://github.com/ahmedsanad666/massah/actions/workflows/tests.yml/badge.svg)](https://github.com/ahmedsanad666/massah/actions/workflows/tests.yml)
 ![Tests](https://img.shields.io/badge/tests-Pest-F28D1A)
 
 </div>
@@ -118,7 +119,7 @@ flowchart LR
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/massah.git
+git clone https://github.com/ahmedsanad666/massah.git
 cd massah
 
 # 2. Install, configure and build in one step:
