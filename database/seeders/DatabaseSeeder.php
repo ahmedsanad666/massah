@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Modules\Accounts\Data\database\seeders\OrganizationTypeSeeder;
 use Modules\Admins\Data\database\seeders\PermissionSeeder;
 use Modules\Admins\Data\database\seeders\RoleSeeder;
 use Modules\Catalog\Data\database\seeders\GovernorateSeeder;
@@ -22,13 +22,7 @@ class DatabaseSeeder extends Seeder
             GovernorateSeeder::class,
             PermissionSeeder::class,
             RoleSeeder::class,
-        ]);
-
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            OrganizationTypeSeeder::class,
         ]);
     }
 }

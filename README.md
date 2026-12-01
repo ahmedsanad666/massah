@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # Massah · مساحة
 
@@ -246,7 +246,8 @@ massah/
     - [x] Project setup, modular structure, PSR-4 module autoloading, CI pipeline
     - [x] Core contracts and `Permission` enum
     - [x] Catalog data layer (governorates, brands, categories) and Admins data layer (admins, RBAC seeding, activity log)
-    - [ ] Accounts, Listings and Settings data layers
+    - [x] Accounts data layer (accounts, individual / organization profiles, organization types; `web` guard)
+    - [ ] Listings and Settings data layers
     - [ ] Base layouts (Auth, Admin, Public) and SSR setup
 - [ ] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
 - [ ] **Phase 3 — Admin core:** dashboard stats, catalog CRUD, site settings
