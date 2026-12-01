@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}body{font-family:'IBM Plex Sans Arabic',sans-serif;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#d9e2ff", "tertiary-fixed": "#85f8c4", "secondary-fixed-dim": "#b9c6ea", "inverse-on-surface": "#f8f0e2", "surface-bright": "#fff8f0", "on-primary-container": "#541400", "on-tertiary-container": "#003220", "surface-dim": "#e1d9cb", "tertiary-fixed-dim": "#68dba9", "inverse-primary": "#ffb59e", "outline": "#8f7067", "primary-container": "#ff5a1f", "tertiary-container": "#27a577", "on-background": "#1e1b13", "on-secondary-fixed-variant": "#3a4664", "on-tertiary-fixed": "#002114", "surface-variant": "#e9e2d4", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-fixed": "#0d1b36", "error": "#ba1a1a", "inverse-surface": "#343027", "surface-container-high": "#efe7d9", "outline-variant": "#e4beb3", "on-primary-fixed-variant": "#852400", "on-surface": "#1e1b13", "secondary-container": "#cdd9fe", "primary-fixed": "#ffdbd0", "error-container": "#ffdad6", "primary": "#ae3200", "background": "#fff8f0", "on-surface-variant": "#5b4038", "surface-container-highest": "#e9e2d4", "on-secondary-container": "#525f7e", "surface-container-low": "#fbf3e5", "on-error": "#ffffff", "primary-fixed-dim": "#ffb59e", "on-secondary": "#ffffff", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "surface": "#fff8f0", "on-primary-fixed": "#3a0b00", "on-tertiary-fixed-variant": "#005137", "surface-tint": "#ae3200", "secondary": "#525e7d", "surface-container": "#f5eddf", "tertiary": "#006c4a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "gutter-mobile": "0.75rem", "gutter": "1.5rem", "space-sm": "0.5rem" }, "fontFamily": { "label-code-sm": ["JetBrains Mono"], "label-code-lg": ["JetBrains Mono"], "label-code-md": ["JetBrains Mono"], "headline-xl-mobile": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "headline-md": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "body-sm": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "headline-xl": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "headline-sm": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "body-md": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "body-lg": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "headline-lg-mobile": ["IBM Plex Sans Arabic", "IBM Plex Sans"], "headline-lg": ["IBM Plex Sans Arabic", "IBM Plex Sans"] }, "fontSize": { "label-code-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "400" }], "label-code-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "600" }], "label-code-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "38px", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "34px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-xl": ["40px", { "lineHeight": "52px", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "34px", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "44px", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen relative selection:bg-primary-fixed selection:text-on-primary-fixed"><aside class="fixed right-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between border-l-[1.5px] border-surface-variant shadow-[0_1px_8px_rgba(0,0,0,0.02)] select-none"><div class="flex flex-col h-full overflow-y-auto"><div class="h-14 px-space-md border-b-[1.5px] border-surface-variant flex items-center justify-between bg-surface-container-lowest"><div class="flex items-center gap-space-xs"><span class="text-primary text-headline-sm leading-none">◆</span><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">مَسّاح</span></div><span class="font-label-code-sm text-label-code-sm text-primary px-space-xs py-0.5 rounded bg-primary-fixed border border-outline-variant font-semibold">ADMIN_CONSOLE</span></div><div class="flex-1 px-space-xs py-space-sm space-y-space-md"><div class="space-y-1"><div class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider">الرئيسية</div><nav class="flex flex-col space-y-1" data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"><a aria-current="page" class="flex items-center justify-between px-space-sm py-2 rounded-lg transition-colors bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm" data-path="dashboard" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>لوحة التحكم</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="marketplace" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">storefront</span><span>السوق الميداني</span></div><span class="material-symbols-outlined text-[16px] text-secondary">open_in_new</span></a></nav></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider">المحتوى والتجهيزات</div><nav class="flex flex-col space-y-1" data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="equipment-listings" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span>الإعلانات والمعدات</span></div><span class="font-label-code-sm text-label-code-sm bg-primary-container text-on-primary px-space-xs py-0.5 rounded-full font-bold">128</span></a><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="categories" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">category</span><span>التصنيفات الهندسية</span></div></a><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="brands" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">verified</span><span>الماركات والوكلاء</span></div></a><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="governorates" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">map</span><span>المحافظات ومواقع العمل</span></div></a></nav></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider">المستخدمين والشركات</div><nav class="flex flex-col space-y-1" data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="accounts" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">group</span><span>الحسابات المسجلة</span></div><span class="font-label-code-sm text-label-code-sm bg-surface-variant text-secondary px-space-xs py-0.5 rounded-full font-bold">84</span></a><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="company-types" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">corporate_fare</span><span>أنواع الشركاء والمكاتب</span></div></a></nav></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider">الإدارة والنظام</div><nav class="flex flex-col space-y-1" data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="administrators" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span>المشرفون والأدوار</span></div></a><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audit-logs" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>سجل النشاط الميداني</span></div></a></nav></div><div class="space-y-1"><div class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider">الإعدادات</div><nav class="flex flex-col space-y-1" data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"><a class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="site-settings" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">tune</span><span>إعدادات البوابة والمنظومة</span></div></a></nav></div></div><div class="p-space-sm border-t-[1.5px] border-surface-variant bg-surface-container-low"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary font-label-code-sm text-label-code-md border border-outline-variant shadow-sm">أ.م</div><div class="flex flex-col"><span class="font-body-sm text-body-sm font-bold text-on-surface leading-tight">أحمد محمد</span><span class="font-label-code-sm text-label-code-sm text-primary font-semibold tracking-wide">SUPER ADMIN</span></div></div><button class="p-1.5 rounded-lg text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors" title="تسجيل الخروج" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></div></aside><div class="mr-[260px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 right-[260px] left-0 h-14 bg-surface-container-lowest border-b-[1.5px] border-surface-variant z-40 px-space-lg flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.03)]"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-secondary"><span class="font-semibold text-on-surface-variant">الرئيسية</span><span class="material-symbols-outlined text-[16px] text-outline-variant">chevron_left</span><span class="text-primary font-bold">لوحة التحكم والمراقبة</span></div><div class="flex items-center gap-space-md"><div class="relative w-[320px]"><input class="w-full h-9 pr-9 pl-space-sm bg-surface-container-low border-[1.5px] border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container transition-all" placeholder="بحث في المعدات، الأعضاء، السجلات..." type="text"/><span class="material-symbols-outlined absolute right-2.5 top-2 text-[20px] text-secondary">search</span></div><div class="relative"><button class="relative w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-surface-variant bg-surface-container-lowest text-secondary hover:bg-surface-container hover:text-on-surface transition-colors" title="الإشعارات والعمليات" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 left-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 px-space-lg py-space-lg w-full max-w-[1440px] mx-auto min-h-[calc(100vh-56px)] bg-surface"><div class="flex flex-col w-full space-y-space-lg"><!-- Welcome Header (airy, on page surface #FFF8F0 without card container) -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pt-2 pb-1">
+<div class="space-y-1">
+<h1 class="font-headline-md text-headline-md font-semibold text-[#14213D] leading-tight flex items-center gap-2">
+<span>صباح الخير، أحمد</span>
+<span class="text-[24px]">👋</span>
+</h1>
+<p class="font-body-md text-body-md text-[#344464]">
+      إليك نظرة سريعة على ما يحدث في مساحة اليوم
+    </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-2.5 bg-[#FBF3E5] border-[1.5px] border-[#E8DFCF] rounded-full px-4 py-1.5 shadow-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#059669]"></span>
+</span>
+<span class="font-headline-sm text-body-sm font-medium text-[#14213D]">الثلاثاء · ١ ديسمبر ٢٠٢٦</span>
+<span class="text-[#E8DFCF]">|</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]">آخر تسجيل دخول: منذ ٣ ساعات</span>
+</div>
+</div>
+</div>
+<!-- Stat Cards Row (4 cards, equal width) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- Card 1: Active Listings -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] p-5 hover:border-[#FF5A1F] hover:shadow-[0_12px_24px_-4px_rgba(20,33,61,0.08)] transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="block font-body-sm text-body-sm text-[#344464] font-medium">إجمالي الإعلانات النشطة</span>
+<div class="font-label-code-lg text-[40px] font-bold text-[#14213D] leading-none tracking-tight">128</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-[#FFE7DF] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px] text-[#FF5A1F]">assignment</span>
+</div>
+</div>
+<div class="border-t border-dashed border-[#E8DFCF] pt-2 mt-4 font-body-sm text-body-sm text-[#344464] flex items-center justify-between">
+<span>للبيع ٧٤ · للإيجار ٣٦ · مطلوب ١٨</span>
+</div>
+</div>
+<!-- Card 2: New Today -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] p-5 hover:border-[#FF5A1F] hover:shadow-[0_12px_24px_-4px_rgba(20,33,61,0.08)] transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="block font-body-sm text-body-sm text-[#344464] font-medium">إعلانات جديدة اليوم</span>
+<div class="font-label-code-lg text-[40px] font-bold text-[#14213D] leading-none tracking-tight">7</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-[#FFE7DF] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px] text-[#FF5A1F]">add_circle</span>
+</div>
+</div>
+<div class="border-t border-dashed border-[#E8DFCF] pt-2 mt-4 font-body-sm text-body-sm text-[#059669] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>↑ ٣ أكثر من أمس</span>
+</div>
+</div>
+<!-- Card 3: Registered Accounts -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] p-5 hover:border-[#FF5A1F] hover:shadow-[0_12px_24px_-4px_rgba(20,33,61,0.08)] transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="block font-body-sm text-body-sm text-[#344464] font-medium">إجمالي الحسابات المسجلة</span>
+<div class="font-label-code-lg text-[40px] font-bold text-[#14213D] leading-none tracking-tight">84</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-[#FFE7DF] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px] text-[#FF5A1F]">group</span>
+</div>
+</div>
+<div class="border-t border-dashed border-[#E8DFCF] pt-2 mt-4 font-body-sm text-body-sm text-[#344464] flex items-center justify-between">
+<span>شركات ٢٣ · أفراد ٦١</span>
+</div>
+</div>
+<!-- Card 4: Pending Verification (Attention Accent) -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] border-r-[4px] border-r-[#FF5A1F] rounded-[12px] p-5 hover:border-[#FF5A1F] hover:shadow-[0_12px_24px_-4px_rgba(20,33,61,0.08)] transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="block font-body-sm text-body-sm text-[#344464] font-medium">بانتظار التوثيق الهندسي</span>
+<div class="font-label-code-lg text-[40px] font-bold text-[#14213D] leading-none tracking-tight">5</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-[#FEF3C7] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px] text-[#D97706]">verified</span>
+</div>
+</div>
+<div class="border-t border-dashed border-[#E8DFCF] pt-2 mt-4 font-body-sm text-body-sm text-[#BA1A1A] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">error</span>
+<span>شركات ٣ · أفراد ٢ (يتطلب تحقق)</span>
+</div>
+</div>
+</div>
+<!-- Latest Listings Table Section -->
+<div class="space-y-3 pt-2">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-[#FF5A1F] text-[20px] font-bold leading-none">◆</span>
+<h2 class="font-headline-sm text-[20px] font-semibold text-[#14213D]">آخر الإعلانات المضافة</h2>
+</div>
+<a class="font-body-sm text-body-sm font-semibold text-[#FF5A1F] hover:underline flex items-center gap-1 transition-colors" href="#">
+<span>عرض الكل</span>
+<span class="material-symbols-outlined text-[16px]">arrow_left_alt</span>
+</a>
+</div>
+<!-- Surveying Cadastral Divider Line -->
+<div class="w-full border-b-[1.5px] border-dashed border-[#E8DFCF] mb-4"></div>
+<!-- Listings Table Card -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] overflow-hidden shadow-xs">
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-[#FBF3E5] border-b-[1.5px] border-[#E8DFCF]">
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">المعدة / الطراز</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">التصنيف</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">النوع</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">المحافظة</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">الناشر</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold">التاريخ</th>
+<th class="py-3.5 px-4 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold text-center">الحالة</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F3EBDD] font-body-sm text-body-sm text-[#14213D]">
+<!-- Row 1 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Leica FlexLine TS07 1" R1000</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: TS-LEI-9014</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">محطات رصد متكاملة</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#FF5A1F] text-[#FFFFFF]">عرض بيع</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">الجيزة</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">محمد سمير</span>
+<span class="material-symbols-outlined text-[15px] text-[#059669]">verified</span>
+<span class="text-label-code-sm text-[#344464]">(فرد)</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">منذ ساعتين</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(5,150,105,0.12)] text-[#059669]">نشط</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">satellite_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Trimble R12i GNSS Rover &amp; Base</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: TRM-R12-08</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">مستقبلات GNSS / RTK</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#FF5A1F] text-[#FFFFFF]">عرض بيع</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">القاهرة</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">أحمد عادل</span>
+<span class="material-symbols-outlined text-[15px] text-[#059669]">verified</span>
+<span class="text-label-code-sm text-[#344464]">(فرد)</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">منذ ٥ ساعات</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(5,150,105,0.12)] text-[#059669]">نشط</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Topcon GM-55 Total Station 5"</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: TOP-GM55-22</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">محطات رصد متكاملة</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#14213D] text-[#FFFFFF]">مطلوب شراء</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">الإسكندرية</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">ياسر حسن</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">أمس</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(217,119,6,0.12)] text-[#D97706]">للمراجعة</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Sokkia CX-105 Reflectorless</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: SOK-CX-410</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">محطات رصد متكاملة</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#14213D] text-[#FFFFFF]">مطلوب شراء</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">بني سويف</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">م. أحمد حسن</span>
+<span class="material-symbols-outlined text-[15px] text-[#059669]">verified</span>
+<span class="text-label-code-sm text-[#344464]">(مكتب)</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">أمس</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(5,150,105,0.12)] text-[#059669]">نشط</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">architecture</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Leica NA324 Auto Optical Level</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: LEI-NA32-77</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">موازين قامة بصرية</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#FF5A1F] text-[#FFFFFF]">عرض بيع</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">الإسكندرية</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">Alex Geomatics</span>
+<span class="material-symbols-outlined text-[15px] text-[#059669]">verified</span>
+<span class="text-label-code-sm text-[#344464]">(شركة)</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">منذ يومين</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(5,150,105,0.12)] text-[#059669]">نشط</span>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-[#FBF3E5] transition-colors h-[64px]">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[8px] bg-[#F5EDDF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">Trimble S7 Robotic Total Station</span>
+<span class="font-label-code-sm text-label-code-sm text-[#344464]" dir="ltr">SN: TRM-S7-104</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">محطات رصد روبوتية</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-code-sm font-bold bg-[#FF5A1F] text-[#FFFFFF]">عرض بيع</span>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">أسيوط</td>
+<td class="py-3 px-4 whitespace-nowrap">
+<div class="flex items-center gap-1">
+<span class="font-medium text-[#14213D]">م. حسام فاروق</span>
+<span class="material-symbols-outlined text-[15px] text-[#059669]">verified</span>
+</div>
+</td>
+<td class="py-3 px-4 text-[#344464] whitespace-nowrap">منذ يومين</td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-code-sm font-bold bg-[rgba(217,119,6,0.12)] text-[#D97706]">للمراجعة</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div><!-- Two-Column Layout (Activity Log & Latest Accounts) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+<!-- Right Column in RTL: Activity Log (60% / col-span-7) -->
+<div class="lg:col-span-7 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-[#FF5A1F] text-[20px] font-bold leading-none">◆</span>
+<h2 class="font-headline-sm text-[20px] font-semibold text-[#14213D]">سجل النشاطات</h2>
+</div>
+<a class="font-body-sm text-body-sm font-semibold text-[#FF5A1F] hover:underline flex items-center gap-1 transition-colors" href="#">
+<span>عرض الكل</span>
+<span class="material-symbols-outlined text-[16px]">arrow_left_alt</span>
+</a>
+</div>
+<div class="w-full border-b-[1.5px] border-dashed border-[#E8DFCF] mb-4"></div>
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] overflow-hidden shadow-xs divide-y divide-[#E8DFCF]">
+<!-- Activity Row 1 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#059669] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            أم
+          </div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+<span class="font-bold text-[#14213D]">أحمد محمد</span> أضاف إعلان جديد: <span class="font-bold text-[#FF5A1F]">Total Station Leica TS16</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ٥ دقائق</span>
+</div>
+<!-- Activity Row 2 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D97706] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#F5EDDF] text-[#344464] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            إخ
+          </div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+<span class="font-bold text-[#14213D]">المهندس إبراهيم خليل</span> حدّث ملفه الشخصي ومستندات التوثيق
+          </div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ١٨ دقيقة</span>
+</div>
+<!-- Activity Row 3 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#059669] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+<span class="font-bold text-[#14213D]">الإدارة</span> اعتمدت التوثيق الهندسي لـ <span class="font-bold text-[#14213D]">شركة الدلتا للمساحة</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ٤٥ دقيقة</span>
+</div>
+<!-- Activity Row 4 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#BA1A1A] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#F5EDDF] text-[#344464] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            حف
+          </div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+<span class="font-bold text-[#14213D]">م. حسام فاروق</span> قام بحذف إعلان: <span class="font-bold text-[#FF5A1F]">ميزان قامة Topcon AT-B4</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ساعتين</span>
+</div>
+<!-- Activity Row 5 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#059669] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+            تسجيل حساب جديد: <span class="font-bold text-[#14213D]">مكتب الإسكندرية للاستشارات المساحية</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ٣ ساعات</span>
+</div>
+<!-- Activity Row 6 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#D97706] flex-shrink-0"></span>
+<div class="w-8 h-8 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            أم
+          </div>
+<div class="font-body-sm text-body-sm text-[#14213D] truncate">
+<span class="font-bold text-[#14213D]">أحمد محمد</span> قام بتحديث إعدادات خادم الربط الشبكي وعمولات المنصة
+          </div>
+</div>
+<span class="font-body-sm text-body-sm text-[#344464] flex-shrink-0 whitespace-nowrap">منذ ٥ ساعات</span>
+</div>
+</div>
+</div>
+<!-- Left Column in RTL: Latest Accounts (40% / col-span-5) -->
+<div class="lg:col-span-5 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-[#FF5A1F] text-[20px] font-bold leading-none">◆</span>
+<h2 class="font-headline-sm text-[20px] font-semibold text-[#14213D]">آخر الحسابات المسجلة</h2>
+</div>
+<a class="font-body-sm text-body-sm font-semibold text-[#FF5A1F] hover:underline flex items-center gap-1 transition-colors" href="#">
+<span>عرض الكل</span>
+<span class="material-symbols-outlined text-[16px]">arrow_left_alt</span>
+</a>
+</div>
+<div class="w-full border-b-[1.5px] border-dashed border-[#E8DFCF] mb-4"></div>
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] overflow-hidden shadow-xs divide-y divide-[#E8DFCF]">
+<!-- Account 1 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-[#FF5A1F] text-[#FFFFFF] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            أس
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">أحمد سعيد عبد القادر</span>
+<span class="border border-[#14213D] text-[#14213D] font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full">فرد</span>
+</div>
+<div class="flex items-center gap-2 text-label-code-sm text-[#344464]">
+<span class="inline-flex items-center gap-1 text-[#059669] font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                موثق
+              </span>
+<span>·</span>
+<span>انضم منذ ساعتين</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account 2 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            جت
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">شركة جيو تك للحلول الهندسية</span>
+<span class="border border-[#FF5A1F] text-[#FF5A1F] font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full">شركة</span>
+</div>
+<div class="flex items-center gap-2 text-label-code-sm text-[#344464]">
+<span class="inline-flex items-center gap-1 text-[#D97706] font-medium">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                بانتظار التوثيق
+              </span>
+<span>·</span>
+<span>انضم منذ ٦ ساعات</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account 3 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-[#F5EDDF] text-[#344464] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            مح
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">م. محمود عزمي</span>
+<span class="border border-[#14213D] text-[#14213D] font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full">فرد</span>
+</div>
+<div class="flex items-center gap-2 text-label-code-sm text-[#344464]">
+<span class="inline-flex items-center gap-1 text-[#059669] font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                موثق
+              </span>
+<span>·</span>
+<span>انضم منذ يوم</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account 4 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-[#FFE7DF] text-[#FF5A1F] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            أم
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">أوتوماك لمعدات الرصد والمساحة</span>
+<span class="border border-[#FF5A1F] text-[#FF5A1F] font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full">شركة</span>
+</div>
+<div class="flex items-center gap-2 text-label-code-sm text-[#344464]">
+<span class="inline-flex items-center gap-1 text-[#059669] font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                موثق
+              </span>
+<span>·</span>
+<span>انضم منذ يومين</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account 5 -->
+<div class="flex items-center justify-between px-5 py-3.5 hover:bg-[#FBF3E5] transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-[#F5EDDF] text-[#344464] flex items-center justify-center font-bold text-label-code-sm flex-shrink-0">
+            طا
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-sm font-bold text-[#14213D] truncate">طارق سليم الدسوقي</span>
+<span class="border border-[#14213D] text-[#14213D] font-label-code-sm text-label-code-sm px-2 py-0.5 rounded-full">فرد</span>
+</div>
+<div class="flex items-center gap-2 text-label-code-sm text-[#344464]">
+<span class="inline-flex items-center gap-1 text-[#D97706] font-medium">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                بانتظار التوثيق
+              </span>
+<span>·</span>
+<span>انضم منذ ٣ أيام</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Stats Bar -->
+<div class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] p-5 md:px-7 md:py-4.5 shadow-xs mb-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#E8DFCF] gap-4 sm:gap-0">
+<!-- Stat 1: Views -->
+<div class="flex items-center gap-3.5 px-3 py-1 sm:first:pr-0">
+<div class="w-9 h-9 rounded-full bg-[#FBF3E5] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-[#344464]">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<div class="font-label-code-lg text-[24px] font-bold text-[#14213D] leading-none">1,247</div>
+<span class="font-body-sm text-body-sm text-[#344464] mt-1">مشاهدة اليوم</span>
+</div>
+</div>
+<!-- Stat 2: WhatsApp / Contacts -->
+<div class="flex items-center gap-3.5 px-3 py-1 sm:px-6">
+<div class="w-9 h-9 rounded-full bg-[#FBF3E5] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-[#344464]">
+<span class="material-symbols-outlined text-[20px]">phone_forwarded</span>
+</div>
+<div class="flex flex-col">
+<div class="font-label-code-lg text-[24px] font-bold text-[#14213D] leading-none">89</div>
+<span class="font-body-sm text-body-sm text-[#344464] mt-1">نقرة اتصال وتواصل</span>
+</div>
+</div>
+<!-- Stat 3: Pending Reports -->
+<div class="flex items-center gap-3.5 px-3 py-1 sm:px-6">
+<div class="w-9 h-9 rounded-full bg-[#FFE7DF] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-[#BA1A1A]">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</div>
+<div class="flex flex-col">
+<div class="font-label-code-lg text-[24px] font-bold text-[#BA1A1A] leading-none">3</div>
+<span class="font-body-sm text-body-sm text-[#344464] mt-1">بلاغ قيد المعالجة</span>
+</div>
+</div>
+<!-- Stat 4: Most Active Category -->
+<div class="flex items-center gap-3.5 px-3 py-1 sm:pl-0 sm:pr-6">
+<div class="w-9 h-9 rounded-full bg-[#FBF3E5] border border-[#E8DFCF] flex items-center justify-center flex-shrink-0 text-[#344464]">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<div class="flex flex-col">
+<div class="font-headline-sm text-[18px] font-bold text-[#14213D] leading-tight truncate">محطات الرصد المتكاملة</div>
+<span class="font-body-sm text-body-sm text-[#344464] mt-0.5">الفئة الأكثر تداولاً هذا الأسبوع</span>
+</div>
+</div>
+</div>
+</div></div></main></div></body></html>
