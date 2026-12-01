@@ -14,6 +14,7 @@
         <testsuite name="Modules">
             <directory>Modules/Catalog/tests</directory>
             <directory>Modules/Admins/tests</directory>
+            <directory>Modules/Accounts/tests</directory>
         </testsuite>
     </testsuites>
     <source>

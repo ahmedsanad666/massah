@@ -1,0 +1,106 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Accounts\Data\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Modules\Accounts\Data\Enums\AccountType;
+use Modules\Admins\Data\Models\Admin;
+
+/**
+ * @property int $id
+ * @property string $public_id
+ * @property AccountType $account_type
+ * @property string $email
+ * @property Carbon|null $email_verified_at
+ * @property string $password
+ * @property bool $is_active
+ * @property Carbon|null $verified_at
+ * @property int|null $verified_by_admin_id
+ * @property Carbon|null $last_login_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read IndividualProfile|null $individualProfile
+ * @property-read OrganizationProfile|null $organizationProfile
+ * @property-read Admin|null $verifiedBy
+ */
+#[Fillable([
+    'public_id',
+    'account_type',
+    'email',
+    'email_verified_at',
+    'password',
+    'is_active',
+    'verified_at',
+    'verified_by_admin_id',
+    'last_login_at',
+])]
+#[Hidden(['password'])]
+class Account extends Authenticatable
+{
+    use SoftDeletes;
+
+    protected $table = 'accounts';
+
+    protected static function booted(): void
+    {
+        static::creating(function (Account $account): void {
+            // WHY: HasUlids would replace the primary key. The ERD keeps id internal.
+            $publicId = $account->getAttributes()['public_id'] ?? null;
+
+            if (! is_string($publicId) || $publicId === '') {
+                $account->public_id = (string) Str::ulid();
+            }
+        });
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'account_type' => AccountType::class,
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'is_active' => 'boolean',
+            'verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return HasOne<IndividualProfile, $this>
+     */
+    public function individualProfile(): HasOne
+    {
+        return $this->hasOne(IndividualProfile::class);
+    }
+
+    /**
+     * @return HasOne<OrganizationProfile, $this>
+     */
+    public function organizationProfile(): HasOne
+    {
+        return $this->hasOne(OrganizationProfile::class);
+    }
+
+    /**
+     * Read-only link to the admin who granted the verified badge.
+     *
+     * @return BelongsTo<Admin, $this>
+     */
+    public function verifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class, 'verified_by_admin_id');
+    }
+}
