@@ -7,7 +7,7 @@
 Engineers, contractors, engineering offices and traders can buy, sell and rent total stations,
 GNSS/GPS receivers, levels and drones, and contact each other directly on WhatsApp.
 
-![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Inertia](https://img.shields.io/badge/Inertia.js-3-9553E9)
@@ -63,7 +63,7 @@ governorates is stored in both Arabic and English.
 
 | Layer | Technology |
 |---|---|
-| Backend | **Laravel 13**, PHP 8.3 (`declare(strict_types=1)` in every file) |
+| Backend | **Laravel 13**, PHP 8.4 (`declare(strict_types=1)` in every file) |
 | Frontend | **Vue 3** (Composition API, `<script setup lang="ts">`) through **Inertia.js 3** |
 | Styling | **Tailwind CSS 4**, with design tokens and RTL-safe logical properties |
 | Routing to JS | **Laravel Wayfinder**: typed route and action helpers generated for TypeScript |
@@ -110,7 +110,7 @@ flowchart LR
 
 | Tool | Version |
 |---|---|
-| PHP | **8.3+** with `pdo_mysql` / `pdo_sqlite`, `mbstring`, `intl`, `gd` (or `imagick`), `fileinfo` |
+| PHP | **8.4+** with `pdo_mysql` / `pdo_sqlite`, `mbstring`, `intl`, `gd` (or `imagick`), `fileinfo` |
 | Composer | 2.x |
 | Node.js | **22+** (with npm) |
 | Database | MySQL 8, **or** SQLite for a quick local setup |
