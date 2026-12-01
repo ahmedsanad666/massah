@@ -5,6 +5,7 @@ use Modules\Accounts\AccountsServiceProvider;
 use Modules\Admins\AdminsServiceProvider;
 use Modules\Catalog\CatalogServiceProvider;
 use Modules\Core\CoreServiceProvider;
+use Modules\Listings\ListingsServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -12,4 +13,5 @@ return [
     CatalogServiceProvider::class,
     AdminsServiceProvider::class,
     AccountsServiceProvider::class,
+    ListingsServiceProvider::class,
 ];
