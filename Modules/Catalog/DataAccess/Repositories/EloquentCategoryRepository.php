@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Catalog\DataAccess\Repositories;
+
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Modules\Catalog\Data\Models\EquipmentCategory;
+use Modules\Catalog\DataAccess\Contracts\CategoryRepositoryInterface;
+
+final class EloquentCategoryRepository implements CategoryRepositoryInterface
+{
+    public function findById(int $id): ?EquipmentCategory
+    {
+        return EquipmentCategory::query()->whereKey($id)->first();
+    }
+
+    public function findBySlug(string $slug): ?EquipmentCategory
+    {
+        return EquipmentCategory::query()->where('slug', $slug)->first();
+    }
+
+    public function listOrdered(): Collection
+    {
+        return EquipmentCategory::query()->ordered()->get();
+    }
+
+    public function listActive(): Collection
+    {
+        return EquipmentCategory::query()->active()->ordered()->get();
+    }
+
+    public function listRoots(): Collection
+    {
+        // WHY: Eager-loading children avoids an N+1 when a menu renders the tree.
+        return EquipmentCategory::query()
+            ->whereNull('parent_id')
+            ->with('children')
+            ->ordered()
+            ->get();
+    }
+
+    public function create(array $attributes): EquipmentCategory
+    {
+        return EquipmentCategory::query()->create($attributes);
+    }
+
+    public function update(Model $model, array $attributes): EquipmentCategory
+    {
+        $model->fill($attributes)->save();
+
+        return $model;
+    }
+
+    public function delete(Model $model): bool
+    {
+        return (bool) $model->delete();
+    }
+}

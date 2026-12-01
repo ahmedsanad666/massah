@@ -1,0 +1,2302 @@
+<!doctype html>
+
+<html dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="web_standard" name="shell-type" />
+        <title>مساح | سوق المعدات المساحية والهندسية</title>
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link
+            crossorigin=""
+            href="https://fonts.gstatic.com"
+            rel="preconnect"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            @layer base {
+                html,
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+                body {
+                    overscroll-behavior: none;
+                }
+                main > :first-child {
+                    margin-top: 0 !important;
+                }
+                main > :last-child {
+                    margin-bottom: 0 !important;
+                }
+            }
+            ::-webkit-scrollbar {
+                display: none;
+            }
+        </style>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            sand: "#F3EBDD",
+                            "sand-tint": "#E8DFCF",
+                            ink: "#14213D",
+                            "ink-muted": "#344464",
+                            "survey-orange": "#FF5A1F",
+                            "survey-orange-hover": "#E04812",
+                            surface: "#F3EBDD",
+                            "on-surface": "#14213D",
+                            "on-surface-variant": "#344464",
+                            primary: "#FF5A1F",
+                            "on-primary": "#FFFFFF",
+                            "primary-container": "#FFE7DF",
+                            "on-primary-container": "#5E1800",
+                            "surface-container": "#ECE3D3",
+                            "surface-container-high": "#E4D9C5",
+                            "surface-container-low": "#FAF5ED",
+                        },
+                        fontFamily: {
+                            sans: ['"IBM Plex Sans Arabic"', "sans-serif"],
+                            body: ['"IBM Plex Sans Arabic"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body class="bg-surface font-sans text-on-surface antialiased">
+        <header
+            class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(20,33,61,0.06)] border-b border-sand-tint"
+        >
+            <div
+                class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"
+            >
+                <div class="flex items-center gap-8">
+                    <a
+                        class="flex items-center gap-3 group"
+                        data-path="marketplace"
+                        href="#"
+                        ><div
+                            class="w-9 h-9 bg-survey-orange rounded flex items-center justify-center text-white font-mono font-bold text-lg shadow-sm group-hover:bg-survey-orange-hover transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-[22px]"
+                                >polyline</span
+                            >
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-1.5">
+                                <span
+                                    class="font-bold text-2xl tracking-tight text-ink font-sans leading-none"
+                                    >مَسّاح</span
+                                ><span
+                                    class="w-1.5 h-1.5 rounded-full bg-survey-orange inline-block"
+                                ></span>
+                            </div>
+                            <span
+                                class="text-[11px] font-mono text-ink-muted uppercase tracking-wider mt-0.5"
+                                >EGY-SURVEY-EQUIP</span
+                            >
+                        </div></a
+                    >
+                    <nav
+                        class="hidden xl:flex items-center gap-7"
+                        data-active-classes="text-survey-orange font-bold border-b-2 border-survey-orange pb-1"
+                    >
+                        <a
+                            aria-current="page"
+                            class="transition-colors text-survey-orange font-bold border-b-2 border-survey-orange pb-1"
+                            data-path="marketplace"
+                            href="#"
+                            >سوق المعدات</a
+                        ><a
+                            class="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                            data-path="categories"
+                            href="#"
+                            >التصنيفات</a
+                        ><a
+                            class="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                            data-path="verified-dealers"
+                            href="#"
+                            >الشركات المعتمدة</a
+                        ><a
+                            class="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                            data-path="field-guide"
+                            href="#"
+                            >دليل الاستخدام</a
+                        >
+                    </nav>
+                </div>
+                <div
+                    class="flex items-center gap-4 flex-1 max-w-md justify-end"
+                >
+                    <div class="relative w-full max-w-xs hidden md:block">
+                        <input
+                            class="w-full bg-sand-tint/60 text-ink placeholder-ink-muted/70 text-xs rounded border border-sand-tint px-3 py-2 pr-9 focus:outline-none focus:border-ink/40 transition-colors font-sans"
+                            placeholder="بحث عن طراز، محطة رصد، GPS..."
+                            type="text"
+                        /><span
+                            class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-ink-muted"
+                            >search</span
+                        >
+                    </div>
+                    <a
+                        class="inline-flex items-center gap-2 bg-survey-orange hover:bg-survey-orange-hover text-white text-xs font-bold px-4 py-2.5 rounded transition-colors shadow-sm shrink-0"
+                        data-path="post-ad"
+                        href="#"
+                        ><span class="material-symbols-outlined text-[18px]"
+                            >add_circle</span
+                        ><span>أضف إعلانك</span></a
+                    ><a
+                        class="text-xs font-semibold text-ink-muted hover:text-ink transition-colors px-2 py-1 shrink-0"
+                        data-path="signin"
+                        href="#"
+                        >تسجيل الدخول</a
+                    >
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"
+                    >
+                        <span
+                            class="material-symbols-outlined text-on-primary text-[18px]"
+                            >person</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
+            <div
+                class="flex flex-col w-full font-sans antialiased text-ink bg-surface selection:bg-survey-orange selection:text-white"
+            >
+                <!-- TOP CONTEXT BADGE & SUB-BAR (FIELD BOOK METADATA) -->
+                <div
+                    class="w-full bg-sand-tint border-b border-sand-tint/80 px-4 sm:px-6 lg:px-12 py-2 text-xs font-mono flex flex-wrap items-center justify-between gap-3 text-ink-muted"
+                >
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="flex items-center gap-1.5 font-bold text-ink"
+                        >
+                            <span
+                                class="inline-block w-2.5 h-2.5 bg-survey-orange rounded-full animate-pulse"
+                            ></span>
+                            سجل الميدان الإلكتروني: مِصْر
+                        </span>
+                        <span class="hidden md:inline-block text-ink/30"
+                            >|</span
+                        >
+                        <span class="hidden md:inline-block"
+                            >كود الشبكة: EGS-CAD-2025</span
+                        >
+                        <span class="hidden sm:inline-block"
+                            >المرجع الجيوديسي: UTM Zone 36N (WGS84)</span
+                        >
+                    </div>
+                    <div class="flex items-center gap-4 text-[11px]">
+                        <span class="flex items-center gap-1"
+                            ><span
+                                class="material-symbols-outlined text-[15px] text-emerald-600"
+                                >verified_user</span
+                            >
+                            أجهزة مفحوصة ومُعايرة</span
+                        >
+                        <span
+                            class="bg-surface px-2 py-0.5 rounded border border-sand-tint font-bold text-survey-orange"
+                            >بدون أسعار علنية (تواصل مباشر)</span
+                        >
+                    </div>
+                </div>
+                <!-- HERO SECTION WITH SURVEY CROSSHAIRS & MULTI-FACET SEARCH -->
+                <section
+                    class="relative w-full px-4 sm:px-6 lg:px-12 pt-8 pb-14 overflow-hidden border-b border-sand-tint"
+                >
+                    <!-- Background Technical Grid Lines & Crosshairs -->
+                    <div
+                        class="absolute inset-0 pointer-events-none opacity-40"
+                        style="
+                            background-image: radial-gradient(
+                                circle at 1px 1px,
+                                rgba(20, 33, 61, 0.15) 1px,
+                                transparent 0
+                            );
+                            background-size: 24px 24px;
+                        "
+                    ></div>
+                    <!-- Benchmarks & Survey Stakes Ambient Indicators -->
+                    <div
+                        class="absolute -top-12 left-12 w-64 h-64 bg-survey-orange/5 rounded-full blur-3xl pointer-events-none"
+                    ></div>
+                    <div
+                        class="absolute top-1/2 -right-16 w-80 h-80 bg-survey-orange/10 rounded-full blur-3xl pointer-events-none"
+                    ></div>
+                    <div class="max-w-6xl mx-auto relative z-10">
+                        <!-- Headline & Introduction -->
+                        <div class="text-center max-w-3xl mx-auto mb-8">
+                            <div
+                                class="inline-flex items-center gap-2 bg-sand-tint/70 text-ink-muted text-xs font-mono px-3 py-1.5 rounded-full border border-sand-tint mb-4"
+                            >
+                                <span
+                                    class="w-2 h-2 rounded-full bg-survey-orange"
+                                ></span>
+                                <span
+                                    >المنصة المساحية الرسمية الأولى للمعدات
+                                    والحلول الجيوديسية في مصر</span
+                                >
+                                <span
+                                    class="font-mono text-survey-orange font-bold"
+                                    >⌖ BM 18.42m</span
+                                >
+                            </div>
+                            <h1
+                                class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight font-sans leading-tight"
+                            >
+                                سوق الأجهزة والمعدات المساحية في مصر
+                            </h1>
+                            <p
+                                class="mt-3.5 text-base sm:text-lg text-ink-muted font-sans leading-relaxed"
+                            >
+                                منصة المهندسين والمساحين لتداول وتأجير وفحص
+                                محطات الرصد، مستقبلات
+                                <span class="font-mono">GNSS/RTK</span>، وموازين
+                                القامة بدقة هندسية موثقة وتواصل مباشر دون وسيط.
+                            </p>
+                        </div>
+                        <!-- MULTI-FACET SEARCH BOX (FIELD NOTEBOOK STYLE) -->
+                        <div
+                            class="bg-white rounded-xl shadow-lg border-2 border-sand-tint p-4 sm:p-6 relative"
+                        >
+                            <!-- Field Note Corner Stamp -->
+                            <div
+                                class="absolute -top-3.5 right-6 bg-survey-orange text-white text-[11px] font-mono px-3 py-0.5 rounded font-bold shadow-sm flex items-center gap-1.5"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[13px]"
+                                    >location_searching</span
+                                >
+                                <span>SEARCH_FILTER // استعلام ميداني</span>
+                            </div>
+                            <form
+                                class="space-y-4 pt-1"
+                                onsubmit="event.preventDefault()"
+                            >
+                                <!-- Primary Toggles: (عرض / طلب) & (بيع / إيجار) -->
+                                <div
+                                    class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sand-tint"
+                                >
+                                    <!-- Mode Switcher: Offer vs Request -->
+                                    <div
+                                        class="flex items-center bg-sand-tint/60 p-1 rounded-lg border border-sand-tint text-xs font-semibold"
+                                    >
+                                        <button
+                                            class="tab-btn active bg-ink text-white px-4 py-1.5 rounded shadow-sm transition-all"
+                                            onclick="
+                                                toggleActive(
+                                                    this,
+                                                    'listing-type',
+                                                )
+                                            "
+                                            type="button"
+                                        >
+                                            الكل (عرض وطلب)
+                                        </button>
+                                        <button
+                                            class="tab-btn text-ink px-4 py-1.5 rounded hover:bg-white/60 transition-all"
+                                            onclick="
+                                                toggleActive(
+                                                    this,
+                                                    'listing-type',
+                                                )
+                                            "
+                                            type="button"
+                                        >
+                                            عروض متاحة (معدات جاهزة)
+                                        </button>
+                                        <button
+                                            class="tab-btn text-ink px-4 py-1.5 rounded hover:bg-white/60 transition-all"
+                                            onclick="
+                                                toggleActive(
+                                                    this,
+                                                    'listing-type',
+                                                )
+                                            "
+                                            type="button"
+                                        >
+                                            طلبات شراء واستئجار
+                                        </button>
+                                    </div>
+                                    <!-- Transaction Type Switcher: All / Sale / Rent -->
+                                    <div
+                                        class="flex items-center gap-2 text-xs font-medium text-ink-muted"
+                                    >
+                                        <span class="font-mono text-ink"
+                                            >نوع المعاملة:</span
+                                        >
+                                        <div
+                                            class="flex items-center gap-1.5 bg-sand/50 p-1 rounded border border-sand-tint"
+                                        >
+                                            <label
+                                                class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded bg-white text-ink shadow-xs"
+                                            >
+                                                <input
+                                                    checked=""
+                                                    class="accent-survey-orange w-3.5 h-3.5"
+                                                    name="trans_type"
+                                                    type="radio"
+                                                />
+                                                <span>الكل</span>
+                                            </label>
+                                            <label
+                                                class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded hover:bg-white/60 text-ink"
+                                            >
+                                                <input
+                                                    class="accent-survey-orange w-3.5 h-3.5"
+                                                    name="trans_type"
+                                                    type="radio"
+                                                />
+                                                <span>بيع وشراء</span>
+                                            </label>
+                                            <label
+                                                class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded hover:bg-white/60 text-ink"
+                                            >
+                                                <input
+                                                    class="accent-survey-orange w-3.5 h-3.5"
+                                                    name="trans_type"
+                                                    type="radio"
+                                                />
+                                                <span>إيجار ميداني</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Main Input Row -->
+                                <div
+                                    class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1"
+                                >
+                                    <!-- Keyword Input -->
+                                    <div class="md:col-span-5 relative">
+                                        <label
+                                            class="block text-[11px] font-mono font-bold text-ink-muted mb-1"
+                                            >اسم الجهاز أو الموديل</label
+                                        >
+                                        <div class="relative">
+                                            <input
+                                                class="w-full bg-sand/30 hover:bg-white focus:bg-white text-ink placeholder-ink-muted/60 text-xs sm:text-sm rounded-lg border border-sand-tint px-3.5 py-2.5 pr-10 focus:outline-none focus:border-survey-orange transition-all font-sans"
+                                                placeholder="مثلاً: Total Station Leica TS16، Trimble R12i، ميزان قامة..."
+                                                type="text"
+                                            />
+                                            <span
+                                                class="material-symbols-outlined absolute right-3 top-2.5 text-survey-orange text-[20px]"
+                                                >search</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <!-- Category Dropdown -->
+                                    <div class="md:col-span-3">
+                                        <label
+                                            class="block text-[11px] font-mono font-bold text-ink-muted mb-1"
+                                            >تصنيف المعدة المساحية</label
+                                        >
+                                        <div class="relative">
+                                            <select
+                                                class="w-full bg-sand/30 hover:bg-white focus:bg-white text-ink text-xs sm:text-sm rounded-lg border border-sand-tint px-3 py-2.5 pr-8 focus:outline-none focus:border-survey-orange appearance-none transition-all cursor-pointer font-sans"
+                                            >
+                                                <option value="">
+                                                    جميع التصنيفات الهندسية
+                                                </option>
+                                                <option value="ts">
+                                                    محطات رصد متكاملة (Total
+                                                    Stations)
+                                                </option>
+                                                <option value="gps">
+                                                    مستقبلات أقمار (GNSS &amp;
+                                                    RTK)
+                                                </option>
+                                                <option value="lvl">
+                                                    موازين قامة بصرية ورقمية
+                                                    (Levels)
+                                                </option>
+                                                <option value="drn">
+                                                    طائرات تصوير جوي (Survey
+                                                    Drones)
+                                                </option>
+                                                <option value="tls">
+                                                    ماسحات ليزرية ثلاثية (Laser
+                                                    Scanners)
+                                                </option>
+                                                <option value="acc">
+                                                    ملحقات ومواشير وترايبود
+                                                    (Accessories)
+                                                </option>
+                                            </select>
+                                            <span
+                                                class="material-symbols-outlined absolute right-2.5 top-2.5 text-ink-muted text-[18px] pointer-events-none"
+                                                >category</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <!-- Governorate Dropdown -->
+                                    <div class="md:col-span-2">
+                                        <label
+                                            class="block text-[11px] font-mono font-bold text-ink-muted mb-1"
+                                            >المحافظة / الموقع</label
+                                        >
+                                        <div class="relative">
+                                            <select
+                                                class="w-full bg-sand/30 hover:bg-white focus:bg-white text-ink text-xs sm:text-sm rounded-lg border border-sand-tint px-3 py-2.5 pr-8 focus:outline-none focus:border-survey-orange appearance-none transition-all cursor-pointer font-sans"
+                                            >
+                                                <option value="">
+                                                    كل المحافظات
+                                                </option>
+                                                <option value="cairo">
+                                                    القاهرة
+                                                </option>
+                                                <option value="giza">
+                                                    الجيزة
+                                                </option>
+                                                <option value="alex">
+                                                    الإسكندرية
+                                                </option>
+                                                <option value="sharqia">
+                                                    الشرقية
+                                                </option>
+                                                <option value="asyut">
+                                                    أسيوط
+                                                </option>
+                                                <option value="redsea">
+                                                    البحر الأحمر
+                                                </option>
+                                                <option value="dakahlia">
+                                                    الدقهلية
+                                                </option>
+                                                <option value="beheira">
+                                                    البحيرة
+                                                </option>
+                                                <option value="monufia">
+                                                    المنوفية
+                                                </option>
+                                            </select>
+                                            <span
+                                                class="material-symbols-outlined absolute right-2.5 top-2.5 text-ink-muted text-[18px] pointer-events-none"
+                                                >location_on</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <!-- Action Button -->
+                                    <div class="md:col-span-2 flex items-end">
+                                        <button
+                                            class="w-full bg-survey-orange hover:bg-survey-orange-hover text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow transition-colors flex items-center justify-center gap-2"
+                                            type="submit"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[19px]"
+                                                >explore</span
+                                            >
+                                            <span>ابحث في المعدات</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Fast Query Tags -->
+                                <div
+                                    class="pt-2 flex flex-wrap items-center gap-2 text-xs"
+                                >
+                                    <span
+                                        class="text-ink-muted font-mono text-[11px] flex items-center gap-1"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[14px]"
+                                            >sell</span
+                                        >
+                                        بحث متكرر:
+                                    </span>
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#Leica_TS16</a
+                                    >
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#Trimble_R12i</a
+                                    >
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#Topcon_GM55</a
+                                    >
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#Sokkia_CX105</a
+                                    >
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#DJI_M300_RTK</a
+                                    >
+                                    <a
+                                        class="px-2.5 py-1 bg-sand/60 hover:bg-sand-tint text-ink text-[11px] font-mono rounded border border-sand-tint transition-colors"
+                                        href="#"
+                                        >#ميزان_ليكا_NA730</a
+                                    >
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Quick Metrics Strip -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+                            <div
+                                class="bg-surface-container/60 p-3 rounded-lg border border-sand-tint flex items-center gap-3"
+                            >
+                                <div
+                                    class="w-9 h-9 bg-survey-orange/10 text-survey-orange rounded flex items-center justify-center font-bold"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >architecture</span
+                                    >
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono font-bold text-lg text-ink leading-tight"
+                                    >
+                                        1,480+
+                                    </div>
+                                    <div class="text-[11px] text-ink-muted">
+                                        جهاز مساحي مسجل
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container/60 p-3 rounded-lg border border-sand-tint flex items-center gap-3"
+                            >
+                                <div
+                                    class="w-9 h-9 bg-survey-orange/10 text-survey-orange rounded flex items-center justify-center font-bold"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >workspace_premium</span
+                                    >
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono font-bold text-lg text-ink leading-tight"
+                                    >
+                                        100%
+                                    </div>
+                                    <div class="text-[11px] text-ink-muted">
+                                        شهادات فحص ومعايرة
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container/60 p-3 rounded-lg border border-sand-tint flex items-center gap-3"
+                            >
+                                <div
+                                    class="w-9 h-9 bg-survey-orange/10 text-survey-orange rounded flex items-center justify-center font-bold"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >apartment</span
+                                    >
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono font-bold text-lg text-ink leading-tight"
+                                    >
+                                        94
+                                    </div>
+                                    <div class="text-[11px] text-ink-muted">
+                                        مكتب وتوكيل هندسي معتمد
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-container/60 p-3 rounded-lg border border-sand-tint flex items-center gap-3"
+                            >
+                                <div
+                                    class="w-9 h-9 bg-survey-orange/10 text-survey-orange rounded flex items-center justify-center font-bold"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >handshake</span
+                                    >
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-mono font-bold text-lg text-ink leading-tight"
+                                    >
+                                        0%
+                                    </div>
+                                    <div class="text-[11px] text-ink-muted">
+                                        عمولات وسيط أو رسوم خفية
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- CATEGORIES GRID SECTION -->
+                <section
+                    class="w-full px-4 sm:px-6 lg:px-12 py-12 max-w-7xl mx-auto"
+                >
+                    <!-- Section Header with Measurement Tick Marks -->
+                    <div
+                        class="flex items-center justify-between mb-8 pb-3 border-b-2 border-dashed border-sand-tint relative"
+                    >
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-3 h-3 bg-survey-orange rotate-45 inline-block"
+                            ></span>
+                            <h2 class="text-2xl font-bold text-ink">
+                                التصنيفات المساحية الرئيسية
+                            </h2>
+                            <span
+                                class="text-xs font-mono text-ink-muted bg-sand-tint px-2.5 py-0.5 rounded"
+                                >CAT_SPEC_V2</span
+                            >
+                        </div>
+                        <a
+                            class="text-xs font-bold text-survey-orange hover:text-survey-orange-hover flex items-center gap-1 group"
+                            href="#"
+                        >
+                            <span>عرض كامل التصنيفات</span>
+                            <span
+                                class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform"
+                                >arrow_back</span
+                            >
+                        </a>
+                        <!-- Drafting Ticks Rule -->
+                        <div
+                            class="absolute -bottom-1 left-0 right-0 h-1 flex justify-between pointer-events-none opacity-40 font-mono text-[9px] text-ink"
+                        >
+                            <span>| 0.00</span><span>| 25.00</span
+                            ><span>| 50.00</span><span>| 75.00</span
+                            ><span>| 100.00m</span>
+                        </div>
+                    </div>
+                    <!-- Technical Cards Grid -->
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+                    >
+                        <!-- Cat 1 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >biotech</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                محطات رصد متكاملة
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                Total Stations
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >412 جهاز متوفر</span
+                            >
+                        </a>
+                        <!-- Cat 2 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >satellite_alt</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                مستقبلات أقمار و RTK
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                GNSS Systems
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >289 نظام رصد</span
+                            >
+                        </a>
+                        <!-- Cat 3 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >straighten</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                موازين قامة وليزر
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                Optical &amp; Digital Levels
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >340 ميزان</span
+                            >
+                        </a>
+                        <!-- Cat 4 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >flight</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                طائرات درونز مساحية
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                UAV &amp; Photogrammetry
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >74 طائرة</span
+                            >
+                        </a>
+                        <!-- Cat 5 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >scanner</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                ماسحات ليزرية 3D
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                Terrestrial Scanners
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >52 ماسح أرضي</span
+                            >
+                        </a>
+                        <!-- Cat 6 -->
+                        <a
+                            class="group bg-white hover:bg-sand/40 border border-sand-tint rounded-xl p-4 flex flex-col items-center text-center transition-all hover:shadow-md hover:border-survey-orange/50"
+                            href="#"
+                        >
+                            <div
+                                class="w-14 h-14 bg-sand-tint/70 group-hover:bg-survey-orange group-hover:text-white rounded-xl flex items-center justify-center text-ink transition-colors mb-3"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[30px]"
+                                    >pixel_4_4xl_4a_5_5a_5g</span
+                                >
+                            </div>
+                            <h3
+                                class="font-bold text-sm text-ink mb-1 group-hover:text-survey-orange transition-colors"
+                            >
+                                حوامل ومواشير وقامات
+                            </h3>
+                            <p class="font-mono text-[11px] text-ink-muted">
+                                Prisms &amp; Tribrachs
+                            </p>
+                            <span
+                                class="mt-3 text-[10px] font-mono bg-sand/60 px-2 py-0.5 rounded text-ink-muted"
+                                >510 قطعة</span
+                            >
+                        </a>
+                    </div>
+                </section>
+                <!-- LISTINGS FEED SECTION (HIGH-FIDELITY FIELD CARDS) -->
+                <section
+                    class="w-full px-4 sm:px-6 lg:px-12 py-10 bg-sand/40 border-y border-sand-tint"
+                >
+                    <div class="max-w-7xl mx-auto">
+                        <!-- Section Controls: Title & Filters Tabs -->
+                        <div
+                            class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center gap-2 text-survey-orange font-mono text-xs font-bold uppercase"
+                                >
+                                    <span
+                                        class="inline-block w-2.5 h-1 bg-survey-orange"
+                                    ></span>
+                                    <span>VERIFIED_HARDWARE_INDEX</span>
+                                </div>
+                                <h2
+                                    class="text-2xl sm:text-3xl font-extrabold text-ink mt-1"
+                                >
+                                    أحدث إعلانات الأجهزة والمعدات المساحية
+                                </h2>
+                                <p
+                                    class="text-xs sm:text-sm text-ink-muted mt-1"
+                                >
+                                    جميع الأجهزة تخضع للتحقق من شهادات المعايرة
+                                    وتطابق الرقم التسلسلي (Serial No.)
+                                </p>
+                            </div>
+                            <!-- Filter Pills -->
+                            <div
+                                class="flex items-center gap-2 overflow-x-auto pb-1"
+                            >
+                                <button
+                                    class="px-3.5 py-1.5 rounded bg-ink text-white text-xs font-semibold shrink-0"
+                                >
+                                    عرض الكل (68)
+                                </button>
+                                <button
+                                    class="px-3.5 py-1.5 rounded bg-white hover:bg-sand-tint border border-sand-tint text-ink text-xs font-medium shrink-0"
+                                >
+                                    عروض البيع فقط
+                                </button>
+                                <button
+                                    class="px-3.5 py-1.5 rounded bg-white hover:bg-sand-tint border border-sand-tint text-ink text-xs font-medium shrink-0"
+                                >
+                                    عروض الإيجار الميداني
+                                </button>
+                                <button
+                                    class="px-3.5 py-1.5 rounded bg-white hover:bg-sand-tint border border-sand-tint text-ink text-xs font-medium shrink-0"
+                                >
+                                    طلبات الشراء العاجلة
+                                </button>
+                            </div>
+                        </div>
+                        <!-- THE 6 REALISTIC EQUIPMENT CARDS (NO PUBLIC PRICES) -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                        >
+                            <!-- CARD 1: Leica TS16 (IMAGE_143) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-sand-tint overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                            >
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="High precision Leica FlexLine TS16 Robotic Total Station mounted on heavy-duty aluminum surveying tripod inside a high tech calibration laboratory room, warm studio lighting with sharp engineering details and clean industrial background."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC08TntUFzv3sHaGw-CIloLsA9hpoTV3rSM1zUbCkHCd-ai-WjrrWxtilCB0G_U3F5voxGOe7T-dj7gv7lRfy-cMtFfwEDW_B4pUHixur83dt6F5l7OTEU5mw24t4TBxcXZjVPl_GTGBooAXSnRyaCAY7RttcCsXaHKpymBp4thctrG3JIyvbat6HCQ93UKTnamZUkyGMzy38c-I_UItEKnhWOl6r2QxbxtD5XOWFBkTuVy4U43hdMl5nrogYnR6Mk"
+                                        />
+                                        <!-- Tag: عرض بيع -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-survey-orange text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >sell</span
+                                            >
+                                            عرض بيع
+                                        </span>
+                                        <!-- Verified Badge -->
+                                        <span
+                                            class="absolute top-3 left-3 bg-ink/90 text-white text-[11px] font-mono px-2 py-0.5 rounded backdrop-blur-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[13px] text-emerald-400"
+                                                >verified</span
+                                            >
+                                            مفحوص ومعتمد
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            Leica Geosystems
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>كود: LEICA-TS16-R10</span>
+                                            <span
+                                                class="flex items-center gap-1 text-emerald-700 font-bold"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block"
+                                                ></span>
+                                                معايرة سارية
+                                            </span>
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            محطة رصد متكاملة Leica TS16 Robotic
+                                            Total Station 1" R1000
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الحالة الفنية:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >بحالة ممتازة - معايرة حديثة
+                                                    2025</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الملحقات:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >وحدة تحكم CS20 + عاكس 360°
+                                                    + ترايبود</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >الموقع الميداني:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    الجيزة - الدقي
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row: Direct Inquiry ONLY (Strictly No Public Prices) -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >نظام السعر</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >السعر عند التواصل الفوري</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=استفسار%20عن%20جهاز%20Leica%20TS16"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >chat</span
+                                        >
+                                        <span>تواصل عبر واتساب</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- CARD 2: Trimble R12i (IMAGE_142) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-sand-tint overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                            >
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="Trimble R12i GNSS base and rover receiver mounted on surveying carbon fiber pole with handheld data collector controller in a modern surveying equipment office, technical display screen on, clean neutral backdrop."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlZdF6qKGVd2h0_IuakgqAgY3hn-cpjihj5yTGBWfDiEOv5GPgF4kZkcfmx95ouE52Eiio9MYwFSeTvWfD2nLYCjuLswObbASXvURp9BRbg4w_-wnjjstGVLOyMZBl-EX3zoxTY4cWwI0D_xTAMIpFLU97m8KxWd-D6YhtgkAc4Uh9sZBI05k5qlW9gGsX6mENqZeSTfb-T5Znkp39AvV8_ZcXvW1R5E05jeXrLpczlY3lyMEuf7jMT8g7cAvFzH0"
+                                        />
+                                        <!-- Tag: عرض إيجار -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-ink text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >calendar_month</span
+                                            >
+                                            عرض إيجار يومي / شهري
+                                        </span>
+                                        <!-- Verified Badge -->
+                                        <span
+                                            class="absolute top-3 left-3 bg-survey-orange/90 text-white text-[11px] font-mono px-2 py-0.5 rounded backdrop-blur-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[13px]"
+                                                >stars</span
+                                            >
+                                            جديد بالضمان
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            Trimble Navigation
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>كود: TRM-R12I-SYS</span>
+                                            <span
+                                                class="flex items-center gap-1 text-ink font-semibold"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-survey-orange inline-block"
+                                                ></span>
+                                                متاح للإيجار الفوري
+                                            </span>
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            منظومة Trimble R12i GNSS Receiver
+                                            Base &amp; Rover System
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الحالة الفنية:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >جديد بالكرتونة والضمان
+                                                    الكامل</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الملحقات:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >كنترولر TSC7 + راديو داخلي
+                                                    وخارجي TDL</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >الموقع الميداني:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    القاهرة - مدينة نصر
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >مدة الإيجار</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >يومي / أسبوعي / تعاقد مشروع</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=استفسار%20عن%20إيجار%20Trimble%20R12i"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >chat</span
+                                        >
+                                        <span>تواصل عبر واتساب</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- CARD 3: Topcon GM-55 (IMAGE_140) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-sand-tint overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                            >
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="Topcon GM 55 Total Station on a yellow heavy tripod outdoor on a civil construction and road excavation ground, clear daylight showing the digital keyboard screen and optical lens."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTh8OraoJUDJGHp1p9xwO_QrzpBMTneKzsiO8S5GeQXFq26QMnNt0i2HmIDwux4RtZyN9M1g3wyDvEMw426c_7zrQ5Slas-VPcZVt5aUvM9I7CQTWInO5zPhW3HGZLePGWdonRvaavWAcUwNt7LrQMrlNVsoBOiWOl8giu4xiB9o4F5AeNBMfG9cECUic-aR75ZTBhvcIlSbe5_C8l-b0JepiU0_Q7A7MfOuELq5_rHu0n3OZQbnxfluopZ2radlQ"
+                                        />
+                                        <!-- Tag: عرض بيع -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-survey-orange text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >sell</span
+                                            >
+                                            عرض بيع
+                                        </span>
+                                        <!-- Verified Badge -->
+                                        <span
+                                            class="absolute top-3 left-3 bg-ink/90 text-white text-[11px] font-mono px-2 py-0.5 rounded backdrop-blur-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[13px] text-emerald-400"
+                                                >verified</span
+                                            >
+                                            شهادة فحص معتمدة
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            Topcon Positioning
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>كود: TOP-GM55-ALX</span>
+                                            <span
+                                                class="flex items-center gap-1 text-emerald-700 font-bold"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block"
+                                                ></span>
+                                                دقة 5 ثوانٍ
+                                            </span>
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            محطة رصد متكاملة Topcon GM-55
+                                            Reflectorless Total Station
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الحالة الفنية:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >مستعمل بحالة جيدة جداً مع
+                                                    فحص المحاور</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الملحقات:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >2 بطارية أصلية + شاحن مزدوج
+                                                    + حقيبة صلبة</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >الموقع الميداني:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    الإسكندرية - سموحة
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >نظام السعر</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >تواصل لمعرفة التفاصيل</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=استفسار%20عن%20جهاز%20Topcon%20GM55"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >chat</span
+                                        >
+                                        <span>تواصل عبر واتساب</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- CARD 4: Leica NA730 Plus (IMAGE_141) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-sand-tint overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                            >
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="Leica NA2 professional optical survey level stored securely inside its official yellow foam hard-case on a workshop wooden bench with tripods in soft focus background."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3797enysOd78AlDKqKcppQTZcnWN3ldi0ykxqTL0ggb4G-U_ZuLfWCYo7nmFUuMmMwuxIfjSt-ZKHklA_ZRDOfKQfrQArjRWPiPNRR5YMuca5yHATBPftVXXN-CB75BAfMt4URuS-UqlonkdHubDPtEnZhG8Y0HTLylT2QuM7RPg4IXhL6ysA0JakYA8m_SPbS_QvaCj699RLcpbxrhifS9mJDOZu85wJG8LbA7aXrGX_bS1kzuBc5p0Q8FtC2cU"
+                                        />
+                                        <!-- Tag: عرض بيع -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-survey-orange text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >sell</span
+                                            >
+                                            عرض بيع
+                                        </span>
+                                        <!-- Calibration Badge -->
+                                        <span
+                                            class="absolute top-3 left-3 bg-emerald-700 text-white text-[11px] font-mono px-2 py-0.5 rounded backdrop-blur-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[13px]"
+                                                >verified</span
+                                            >
+                                            معايرة صالحة لعام كامل
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            Leica NA Series
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>كود: LEICA-NA730P</span>
+                                            <span
+                                                class="flex items-center gap-1 text-ink font-semibold"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-survey-orange inline-block"
+                                                ></span>
+                                                تكبير 30x
+                                            </span>
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            ميزان قامة بصري دقيق Leica NA730
+                                            Plus Automatic Optical Level
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الحالة الفنية:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >كالجديد - استعمال مشاريع
+                                                    طرق خفيفة</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الملحقات:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >قامة تلسكوبية ألومنيوم 5م +
+                                                    حامل ثلاثي أصلي</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >الموقع الميداني:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    الشرقية - الزقازيق
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >نظام السعر</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >تواصل مباشر مع المالك</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=استفسار%20عن%20ميزان%20Leica%20NA730"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >chat</span
+                                        >
+                                        <span>تواصل عبر واتساب</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- CARD 5: DJI Matrice 300 RTK (WANTED / مطلوب للشراء) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-survey-orange/60 overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group relative"
+                            >
+                                <!-- Urgent Field Stamp -->
+                                <div
+                                    class="absolute -left-12 top-6 -rotate-45 bg-survey-orange text-white text-[10px] font-mono font-bold py-0.5 px-12 shadow-sm z-20"
+                                >
+                                    مطلوب عاجل
+                                </div>
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="High tech commercial survey drone DJI Matrice 300 RTK with high resolution aerial mapping camera photogrammetry sensor attached on a takeoff landing pad in an open field under clear blue sky."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI93sH5A6WzzmVQoR8uCLEmNCatp8sclQ1lg7kyubVu1DSty7UyJgB4hClBFwFM3lQmqFeb6uAKwCum63VNqrUV8PxQ-drKCK4jprh9PhuuY535JUDOngSK2cY2vZsASacURQkOiivZUZn4Mf_xHs6eaCp5nAMj-9tQbGrDRLa89o3Ef1rI-0pgWdAER51yacASb6QoazgS4CHSqpQ5pc-XfF1-GF5SLvaPCWqJYiCgVh_dFYhfkosiS9QmV0Rd3k"
+                                        />
+                                        <!-- Tag: مطلوب للشراء -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-survey-orange text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >pan_tool</span
+                                            >
+                                            مطلوب للشراء الفوري
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            DJI Enterprise
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>طلب رقم: REQ-DRN-2025</span>
+                                            <span
+                                                class="text-survey-orange font-bold font-mono"
+                                                >عقد جاهز للتعاقد</span
+                                            >
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            مطلوب: طائرة DJI Matrice 300 RTK +
+                                            كاميرا مساحية Zenmuse P1
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الغرض من الطلب:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >مسح جوي طبوغرافي لمشروع
+                                                    ساحلي</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >المواصفات المطلوبة:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >طقم بطاريات TB60 إضافي +
+                                                    محطة D-RTK 2</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >مكان الاستلام:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    البحر الأحمر - الغردقة
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >المشتري</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >شركة مقاولات واستشارات بنية
+                                            تحتية</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=عندي%20عرض%20لطائرة%20DJI%20M300"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >send</span
+                                        >
+                                        <span>قدم عرضك للبائع</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- CARD 6: Faro Focus Premium (WANTED TO RENT / مطلوب للإيجار) -->
+                            <div
+                                class="bg-white rounded-xl border-2 border-sand-tint overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                            >
+                                <div>
+                                    <!-- Hardware Image Container with Badges -->
+                                    <div
+                                        class="relative w-full h-56 bg-sand-tint overflow-hidden"
+                                    >
+                                        <img
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            data-alt="High precision Faro Focus 3D terrestrial laser scanner scanning an architectural heritage site facade mounted on specialized carbon tripod, golden hour lighting."
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-t7vQHCMAbXX5dnSB_jzBAiahc2NaKhtykR5gSV5cLfPVueRNsFbOWB8Ihfog0jlaNkJ9g7jpqS4yFVwdq0qKdHfbVNLxCvgjEsgTx-Eq26qv3Nplxq3wGdNP3CeSMLDqW1gEyuWSLv0OtY2awT0wA8uCp2nrS4vKCj3XTGyqJA3xdPbLnGItLXfL1xJewy7u34eKYS-Zq9-2aACBs0-hvhnEZU1jZfPMUFPrQh90AdcK4PUud63DD6hFYnsNGe4"
+                                        />
+                                        <!-- Tag: مطلوب للإيجار -->
+                                        <span
+                                            class="absolute top-3 right-3 bg-ink-muted text-white text-xs font-mono font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[14px]"
+                                                >history_toggle_off</span
+                                            >
+                                            مطلوب للإيجار (15 يوم)
+                                        </span>
+                                        <!-- Brand Overlay Stamp -->
+                                        <div
+                                            class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded text-[11px] font-mono font-bold text-ink"
+                                        >
+                                            Faro Technologies
+                                        </div>
+                                    </div>
+                                    <!-- Content Area -->
+                                    <div class="p-5">
+                                        <div
+                                            class="flex items-center justify-between text-xs font-mono text-ink-muted mb-1.5"
+                                        >
+                                            <span>طلب رقم: REQ-TLS-15D</span>
+                                            <span
+                                                class="flex items-center gap-1 text-survey-orange font-bold"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-survey-orange inline-block"
+                                                ></span>
+                                                يبدأ خلال 48 ساعة
+                                            </span>
+                                        </div>
+                                        <h3
+                                            class="text-base font-bold text-ink hover:text-survey-orange transition-colors leading-snug"
+                                        >
+                                            مطلوب للاستئجار: ماسح ليزري Faro
+                                            Focus Premium أو Core 3D
+                                        </h3>
+                                        <div
+                                            class="mt-3 space-y-1.5 text-xs text-ink-muted"
+                                        >
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >طبيعة العمل:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold"
+                                                    >رفع معماري ومسح As-Built
+                                                    لمنشأة تجارية</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1 border-b border-dashed border-sand-tint"
+                                            >
+                                                <span class="font-mono"
+                                                    >الشروط:</span
+                                                >
+                                                <span class="text-ink"
+                                                    >مع كرات معايرة Spheres
+                                                    وترايبود مخصص</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between py-1"
+                                            >
+                                                <span class="font-mono"
+                                                    >الموقع:</span
+                                                >
+                                                <span
+                                                    class="text-ink font-semibold flex items-center gap-1"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[14px] text-survey-orange"
+                                                        >pin_drop</span
+                                                    >
+                                                    القاهرة الجديدة - التجمع
+                                                    الخامس
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Action Row -->
+                                <div
+                                    class="p-4 bg-sand/30 border-t border-sand-tint flex items-center justify-between gap-3"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-[10px] font-mono uppercase tracking-wider text-ink-muted"
+                                            >المعلن</span
+                                        >
+                                        <span class="text-xs font-bold text-ink"
+                                            >مكتب استشارات هندسية ومعمارية</span
+                                        >
+                                    </div>
+                                    <a
+                                        class="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors"
+                                        href="https://wa.me/201000000000?text=عندي%20جهاز%20فارو%20متاح%20للإيجار"
+                                        target="_blank"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[16px]"
+                                            >chat</span
+                                        >
+                                        <span>تواصل لتأجير جهازك</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pagination / Load More Bar -->
+                        <div
+                            class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white rounded-xl border border-sand-tint"
+                        >
+                            <div class="text-xs font-mono text-ink-muted">
+                                عرض <span class="font-bold text-ink">6</span> من
+                                أصل
+                                <span class="font-bold text-ink">1,480</span>
+                                معدة مسجلة في سجل جمهورية مصر
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="px-4 py-2 bg-sand-tint hover:bg-sand text-xs font-bold rounded transition-colors text-ink"
+                                >
+                                    الصفحة السابقة
+                                </button>
+                                <span
+                                    class="font-mono text-xs font-bold px-3 text-survey-orange"
+                                    >1 / 247</span
+                                >
+                                <button
+                                    class="px-4 py-2 bg-ink hover:bg-ink-muted text-white text-xs font-bold rounded transition-colors"
+                                >
+                                    الصفحة التالية
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- VERIFIED COMPANIES STRIP (شركات وتوكيلات ومراكز معايرة معتمدة) -->
+                <section
+                    class="w-full px-4 sm:px-6 lg:px-12 py-14 max-w-7xl mx-auto"
+                >
+                    <div
+                        class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-3 border-b-2 border-dashed border-sand-tint"
+                    >
+                        <div>
+                            <div
+                                class="flex items-center gap-2 text-survey-orange font-mono text-xs font-bold"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    >domain_verification</span
+                                >
+                                <span>AUTHORIZED_SERVICE_HUBS</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-ink mt-1">
+                                الشركات والتوكيلات ومختبرات المعايرة المعتمدة
+                            </h2>
+                            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+                                كيانات رسمية مسجلة بنقابة المهندسين ومصرح لها
+                                بالصيانة والمعايرة وتوفير قطع الغيار
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span
+                                class="text-xs font-mono bg-emerald-100 text-emerald-800 px-3 py-1 rounded font-bold flex items-center gap-1.5"
+                            >
+                                <span
+                                    class="w-2 h-2 rounded-full bg-emerald-600"
+                                ></span>
+                                فحص شهادات الأيزو ISO/IEC 17025
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Company Cards Grid -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+                    >
+                        <!-- Dealer 1 -->
+                        <div
+                            class="bg-white p-5 rounded-xl border border-sand-tint hover:border-survey-orange/40 hover:shadow-md transition-all flex flex-col justify-between"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center justify-between mb-3"
+                                >
+                                    <span
+                                        class="w-10 h-10 rounded-lg bg-sand-tint flex items-center justify-center font-mono font-extrabold text-ink text-sm"
+                                    >
+                                        DEL
+                                    </span>
+                                    <span
+                                        class="text-[10px] font-mono bg-sand/70 text-ink px-2 py-0.5 rounded font-semibold border border-sand-tint"
+                                    >
+                                        توكيل وموزع
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-base text-ink">
+                                    الدلتا للأجهزة المساحية والهندسية
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted font-mono mt-0.5"
+                                >
+                                    Delta Geomatics Egypt
+                                </p>
+                                <p
+                                    class="text-xs text-ink-muted mt-3 leading-relaxed"
+                                >
+                                    وكيل توريد وصيانة أجهزة Leica و Trimble
+                                    معتمدة، مختبر معايرة ميكانيكية وإلكترونية
+                                    معتمد للمحاور الرأسية والأفقية.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-sand-tint flex items-center justify-between text-xs"
+                            >
+                                <span
+                                    class="text-ink-muted font-mono flex items-center gap-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[13px] text-survey-orange"
+                                        >location_on</span
+                                    >
+                                    القاهرة - المهندسين
+                                </span>
+                                <span
+                                    class="text-emerald-700 font-bold font-mono text-[11px]"
+                                    >معتمد رسمياً ✓</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Dealer 2 -->
+                        <div
+                            class="bg-white p-5 rounded-xl border border-sand-tint hover:border-survey-orange/40 hover:shadow-md transition-all flex flex-col justify-between"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center justify-between mb-3"
+                                >
+                                    <span
+                                        class="w-10 h-10 rounded-lg bg-sand-tint flex items-center justify-center font-mono font-extrabold text-ink text-sm"
+                                    >
+                                        TAB
+                                    </span>
+                                    <span
+                                        class="text-[10px] font-mono bg-sand/70 text-ink px-2 py-0.5 rounded font-semibold border border-sand-tint"
+                                    >
+                                        صيانة ومعايرة
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-base text-ink">
+                                    تبارك للمساحة ونظم المعلومات
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted font-mono mt-0.5"
+                                >
+                                    Tabarak Surveying Center
+                                </p>
+                                <p
+                                    class="text-xs text-ink-muted mt-3 leading-relaxed"
+                                >
+                                    مركز تخصصي لفحص دقة زوايا الرصد، كوليماتور
+                                    بصري لفحص الموازين والمحطات المتكاملة Sokkia
+                                    و Topcon.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-sand-tint flex items-center justify-between text-xs"
+                            >
+                                <span
+                                    class="text-ink-muted font-mono flex items-center gap-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[13px] text-survey-orange"
+                                        >location_on</span
+                                    >
+                                    الجيزة - فيصل
+                                </span>
+                                <span
+                                    class="text-emerald-700 font-bold font-mono text-[11px]"
+                                    >شهادة أيزو 17025</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Dealer 3 -->
+                        <div
+                            class="bg-white p-5 rounded-xl border border-sand-tint hover:border-survey-orange/40 hover:shadow-md transition-all flex flex-col justify-between"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center justify-between mb-3"
+                                >
+                                    <span
+                                        class="w-10 h-10 rounded-lg bg-sand-tint flex items-center justify-center font-mono font-extrabold text-ink text-sm"
+                                    >
+                                        NIL
+                                    </span>
+                                    <span
+                                        class="text-[10px] font-mono bg-sand/70 text-ink px-2 py-0.5 rounded font-semibold border border-sand-tint"
+                                    >
+                                        إيجار ومبيعات
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-base text-ink">
+                                    النيل للمساحة والحلول الجيوديسية
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted font-mono mt-0.5"
+                                >
+                                    Nile Geodetic Solutions
+                                </p>
+                                <p
+                                    class="text-xs text-ink-muted mt-3 leading-relaxed"
+                                >
+                                    أكبر أسطول تأجير معدات GNSS RTK ومحطات رصد
+                                    روبوتية لمشاريع العاصمة الإدارية والعلمين
+                                    ومحاور الطرق القومية.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-sand-tint flex items-center justify-between text-xs"
+                            >
+                                <span
+                                    class="text-ink-muted font-mono flex items-center gap-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[13px] text-survey-orange"
+                                        >location_on</span
+                                    >
+                                    القاهرة - مصر الجديدة
+                                </span>
+                                <span
+                                    class="text-emerald-700 font-bold font-mono text-[11px]"
+                                    >أسطول مرخص ✓</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Dealer 4 -->
+                        <div
+                            class="bg-white p-5 rounded-xl border border-sand-tint hover:border-survey-orange/40 hover:shadow-md transition-all flex flex-col justify-between"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center justify-between mb-3"
+                                >
+                                    <span
+                                        class="w-10 h-10 rounded-lg bg-sand-tint flex items-center justify-center font-mono font-extrabold text-ink text-sm"
+                                    >
+                                        CSH
+                                    </span>
+                                    <span
+                                        class="text-[10px] font-mono bg-sand/70 text-ink px-2 py-0.5 rounded font-semibold border border-sand-tint"
+                                    >
+                                        مستلزمات وملحقات
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-base text-ink">
+                                    كايرو مساح للتجهيزات الهندسية
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted font-mono mt-0.5"
+                                >
+                                    Cairo Survey Hub
+                                </p>
+                                <p
+                                    class="text-xs text-ink-muted mt-3 leading-relaxed"
+                                >
+                                    توفير المواشير الأصلية Prisms، القامات،
+                                    البطاريات الليثيوم، والشواحن الميدانية
+                                    المقاومة للأتربة والحرارة العالية.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-sand-tint flex items-center justify-between text-xs"
+                            >
+                                <span
+                                    class="text-ink-muted font-mono flex items-center gap-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[13px] text-survey-orange"
+                                        >location_on</span
+                                    >
+                                    الإسكندرية - لوران
+                                </span>
+                                <span
+                                    class="text-emerald-700 font-bold font-mono text-[11px]"
+                                    >ضمان استبدال ✓</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- HOW IT WORKS IN 3 STEPS (FIELD MANUAL PROTOCOL) -->
+                <section
+                    class="w-full px-4 sm:px-6 lg:px-12 py-12 bg-white border-t border-sand-tint"
+                >
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center max-w-2xl mx-auto mb-10">
+                            <span
+                                class="text-survey-orange font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5"
+                            >
+                                <span
+                                    class="w-1.5 h-1.5 rounded-full bg-survey-orange"
+                                ></span>
+                                FIELD_PROTOCOL // آلية العمل
+                            </span>
+                            <h2
+                                class="text-2xl sm:text-3xl font-extrabold text-ink mt-1.5"
+                            >
+                                كيف تعمل منصة مسّاح الهندسية؟
+                            </h2>
+                            <p class="text-xs sm:text-sm text-ink-muted mt-2">
+                                ثلاث خطوات بسيطة ومباشرة تضمن لك شفافية تامة
+                                وسرعة الوصول للمعدة المساحية دون وسيط
+                            </p>
+                        </div>
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-3 gap-6 relative"
+                        >
+                            <!-- Connecting Line in Desktop -->
+                            <div
+                                class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 border-t-2 border-dashed border-sand-tint z-0"
+                            ></div>
+                            <!-- Step 1 -->
+                            <div
+                                class="relative z-10 bg-sand/30 p-6 rounded-xl border border-sand-tint flex flex-col items-center text-center"
+                            >
+                                <div
+                                    class="w-14 h-14 bg-ink text-white rounded-full flex items-center justify-center font-mono font-bold text-lg mb-4 shadow-sm border-4 border-white"
+                                >
+                                    01
+                                </div>
+                                <h3 class="text-base font-bold text-ink mb-2">
+                                    تصفح أو اطلب جهازك
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted leading-relaxed"
+                                >
+                                    ابحث بين مئات الأجهزة المعروضة للبيع أو
+                                    الإيجار بالموديل ومحافظة المعاينة، أو انشر
+                                    إعلان طلبك بمواصفات الدقة المليليمترية
+                                    المطلوبة.
+                                </p>
+                                <div
+                                    class="mt-4 text-[11px] font-mono text-survey-orange bg-white px-2.5 py-1 rounded border border-sand-tint"
+                                >
+                                    QUERY_SURVEY_BASE
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div
+                                class="relative z-10 bg-sand/30 p-6 rounded-xl border border-sand-tint flex flex-col items-center text-center"
+                            >
+                                <div
+                                    class="w-14 h-14 bg-survey-orange text-white rounded-full flex items-center justify-center font-mono font-bold text-lg mb-4 shadow-sm border-4 border-white"
+                                >
+                                    02
+                                </div>
+                                <h3 class="text-base font-bold text-ink mb-2">
+                                    تواصل مباشرة بدون وسيط
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted leading-relaxed"
+                                >
+                                    تواصل فوري عبر الواتساب أو الهاتف مع المهندس
+                                    أو المكتب الهندسي المالك للجهاز مباشرة،
+                                    وتفاوض على السعر ومدة التعاقد بحرية تامة.
+                                </p>
+                                <div
+                                    class="mt-4 text-[11px] font-mono text-survey-orange bg-white px-2.5 py-1 rounded border border-sand-tint"
+                                >
+                                    DIRECT_WHATSAPP_LINK
+                                </div>
+                            </div>
+                            <!-- Step 3 -->
+                            <div
+                                class="relative z-10 bg-sand/30 p-6 rounded-xl border border-sand-tint flex flex-col items-center text-center"
+                            >
+                                <div
+                                    class="w-14 h-14 bg-emerald-700 text-white rounded-full flex items-center justify-center font-mono font-bold text-lg mb-4 shadow-sm border-4 border-white"
+                                >
+                                    03
+                                </div>
+                                <h3 class="text-base font-bold text-ink mb-2">
+                                    افحص وعاين واستلم
+                                </h3>
+                                <p
+                                    class="text-xs text-ink-muted leading-relaxed"
+                                >
+                                    عاين الجهاز ميدانياً، راجع شهادة المعايرة
+                                    الحديثة والرقم المسلسل ومرفقات الرصد
+                                    والبطاريات، وأتمم اتفاقك الهندسي بأمان
+                                    وموثوقية.
+                                </p>
+                                <div
+                                    class="mt-4 text-[11px] font-mono text-survey-orange bg-white px-2.5 py-1 rounded border border-sand-tint"
+                                >
+                                    CALIBRATION_CHECK
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Add Listing CTA Strip -->
+                        <div
+                            class="mt-12 bg-sand-tint/70 p-6 rounded-xl border-2 border-dashed border-sand-tint flex flex-col sm:flex-row items-center justify-between gap-4"
+                        >
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 bg-survey-orange text-white rounded-lg flex items-center justify-center shrink-0"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[26px]"
+                                        >post_add</span
+                                    >
+                                </div>
+                                <div>
+                                    <h4
+                                        class="font-bold text-sm sm:text-base text-ink"
+                                    >
+                                        هل تملك جهازاً مساحياً ترغب ببيعه أو
+                                        تأجيره؟
+                                    </h4>
+                                    <p class="text-xs text-ink-muted mt-0.5">
+                                        انشر إعلانك الآن مجاناً وخلال دقائق أمام
+                                        آلاف المهندسين والمساحين في جميع أنحاء
+                                        مصر.
+                                    </p>
+                                </div>
+                            </div>
+                            <a
+                                class="bg-survey-orange hover:bg-survey-orange-hover text-white text-xs font-bold px-6 py-3 rounded-lg shadow-sm transition-colors whitespace-nowrap flex items-center gap-2"
+                                href="#"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[18px]"
+                                    >add_circle</span
+                                >
+                                <span>أضف جهازك في مسّاح الآن</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <script>
+                function toggleActive(element, group) {
+                    const parent = element.parentElement;
+                    const buttons = parent.querySelectorAll(".tab-btn");
+                    buttons.forEach((btn) => {
+                        btn.classList.remove(
+                            "bg-ink",
+                            "text-white",
+                            "shadow-sm",
+                        );
+                        btn.classList.add("text-ink");
+                    });
+                    element.classList.add("bg-ink", "text-white", "shadow-sm");
+                    element.classList.remove("text-ink");
+                }
+            </script>
+        </main>
+        <footer
+            class="w-full bg-sand-tint border-t border-sand-tint/80 pt-12 pb-8 mt-16"
+        >
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-sand/70"
+                >
+                    <div class="space-y-3 md:col-span-1">
+                        <div class="flex items-center gap-2">
+                            <div
+                                class="w-6 h-6 bg-survey-orange rounded flex items-center justify-center text-white text-xs font-bold font-mono"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[14px]"
+                                    >polyline</span
+                                >
+                            </div>
+                            <span class="font-bold text-lg text-ink font-sans"
+                                >مَسّاح</span
+                            >
+                        </div>
+                        <p
+                            class="text-xs text-ink-muted leading-relaxed font-sans"
+                        >
+                            المنصة الهندسية المتخصصة لتداول وتأجير وفحص أجهزة
+                            المساحة والجيوماتكس في جمهورية مصر العربية وفق
+                            المعايير المساحية المعتمدة.
+                        </p>
+                        <div
+                            class="flex items-center gap-2 pt-1 font-mono text-[11px] text-ink-muted"
+                        >
+                            <span
+                                class="inline-block w-2 h-2 rounded-full bg-emerald-600"
+                            ></span
+                            ><span>شبكة الربط الجيوديسي الميداني</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <h3
+                            class="text-xs font-bold text-ink uppercase tracking-wider font-mono flex items-center gap-1.5"
+                        >
+                            <span
+                                class="w-1 h-3 bg-survey-orange inline-block"
+                            ></span
+                            ><span>الأقسام الرئيسية</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs text-ink-muted">
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                محطات الرصد المتكاملة (Total Stations)
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                أجهزة الميزان الدقيق والليزر (Optical Levels)
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                منظومات الأقمار الصناعية (GNSS &amp; RTK)
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                طائرات المسح الجوي والدرون (Survey Drones)
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                ملحقات التثبيت والعواكس والأوتاد
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h3
+                            class="text-xs font-bold text-ink uppercase tracking-wider font-mono flex items-center gap-1.5"
+                        >
+                            <span
+                                class="w-1 h-3 bg-survey-orange inline-block"
+                            ></span
+                            ><span>الاعتماد والرقابة</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs text-ink-muted">
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                شهادات المعايرة السنوية المعتمدة
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                فحص استقامة المحاور ومعامل الخطأ المليمتري
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                دليل حماية المشترين من الأجهزة مجهولة المصدر
+                            </li>
+                            <li
+                                class="hover:text-ink cursor-pointer transition-colors"
+                            >
+                                شروط قيد المكاتب الهندسية وشركات المقاولات
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h3
+                            class="text-xs font-bold text-ink uppercase tracking-wider font-mono flex items-center gap-1.5"
+                        >
+                            <span
+                                class="w-1 h-3 bg-survey-orange inline-block"
+                            ></span
+                            ><span>معلومات ميدانية</span>
+                        </h3>
+                        <div
+                            class="bg-surface p-3.5 rounded border border-sand-tint space-y-2 font-mono text-[11px] text-ink-muted"
+                        >
+                            <div class="flex justify-between">
+                                <span>النظام المرجعي:</span
+                                ><span class="text-ink font-semibold"
+                                    >ETRF2000 / UTM 36N</span
+                                >
+                            </div>
+                            <div class="flex justify-between">
+                                <span>مركز المعايرة:</span
+                                ><span class="text-ink font-semibold"
+                                    >القاهرة - الجيزة</span
+                                >
+                            </div>
+                            <div class="flex justify-between">
+                                <span>حالة التراخيص:</span
+                                ><span class="text-emerald-700 font-semibold"
+                                    >نقابة المهندسين المصرية</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-muted font-mono"
+                >
+                    <p>
+                        © 2025 منصة مسّاح الهندسية. جميع الحقوق محفوظة للجمهورية
+                        والمهندسين المساحين.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <span class="hover:text-ink cursor-pointer"
+                            >وثيقة السلامة الميدانية</span
+                        ><span class="hover:text-ink cursor-pointer"
+                            >اتفاقية الاستخدام الهندسي</span
+                        ><span class="hover:text-ink cursor-pointer"
+                            >كود الاعتماد والمطابقة</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

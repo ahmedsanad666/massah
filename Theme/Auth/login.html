@@ -1,0 +1,669 @@
+<!doctype html>
+
+<html dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="web_blank" name="shell-type" />
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link
+            crossorigin=""
+            href="https://fonts.gstatic.com"
+            rel="preconnect"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            @layer base {
+                html,
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+                body {
+                    overscroll-behavior: none;
+                }
+                main > :first-child {
+                    margin-top: 0 !important;
+                }
+                main > :last-child {
+                    margin-bottom: 0 !important;
+                }
+            }
+            ::-webkit-scrollbar {
+                display: none;
+            }
+        </style>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "surface-container-highest": "#e9e2d4",
+                            "surface-container-low": "#fbf3e5",
+                            "on-tertiary": "#ffffff",
+                            "secondary-fixed-dim": "#b9c6ea",
+                            outline: "#8f7067",
+                            "tertiary-fixed": "#85f8c4",
+                            "error-container": "#ffdad6",
+                            "on-error-container": "#93000a",
+                            "on-secondary": "#ffffff",
+                            "surface-dim": "#e1d9cb",
+                            "inverse-primary": "#ffb59e",
+                            secondary: "#525e7d",
+                            "tertiary-fixed-dim": "#68dba9",
+                            "on-secondary-fixed": "#0d1b36",
+                            "on-surface": "#1e1b13",
+                            "on-error": "#ffffff",
+                            "on-primary-container": "#541400",
+                            "on-tertiary-container": "#003220",
+                            "surface-tint": "#ae3200",
+                            "surface-container": "#f5eddf",
+                            background: "#fff8f0",
+                            "on-primary-fixed-variant": "#852400",
+                            "primary-fixed": "#ffdbd0",
+                            primary: "#ae3200",
+                            "on-secondary-container": "#525f7e",
+                            "surface-container-lowest": "#ffffff",
+                            "outline-variant": "#e4beb3",
+                            "on-primary": "#ffffff",
+                            "on-secondary-fixed-variant": "#3a4664",
+                            "surface-bright": "#fff8f0",
+                            "tertiary-container": "#27a577",
+                            "on-surface-variant": "#5b4038",
+                            tertiary: "#006c4a",
+                            "inverse-surface": "#343027",
+                            "primary-container": "#ff5a1f",
+                            "secondary-fixed": "#d9e2ff",
+                            "surface-container-high": "#efe7d9",
+                            "on-tertiary-fixed": "#002114",
+                            "on-background": "#1e1b13",
+                            "on-primary-fixed": "#3a0b00",
+                            "surface-variant": "#e9e2d4",
+                            error: "#ba1a1a",
+                            "secondary-container": "#cdd9fe",
+                            "primary-fixed-dim": "#ffb59e",
+                            "on-tertiary-fixed-variant": "#005137",
+                            surface: "#fff8f0",
+                            "inverse-on-surface": "#f8f0e2",
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "space-xl": "2.5rem",
+                            "space-lg": "1.5rem",
+                            margin: "2rem",
+                            "space-xs": "0.25rem",
+                            "gutter-mobile": "0.75rem",
+                            gutter: "1.5rem",
+                            "margin-mobile": "1rem",
+                            "space-md": "1rem",
+                            "space-sm": "0.5rem",
+                        },
+                        fontFamily: {
+                            "label-code-md": ["JetBrains Mono"],
+                            "body-lg": ["IBM Plex Sans"],
+                            "body-sm": ["IBM Plex Sans"],
+                            "headline-lg": ["IBM Plex Sans"],
+                            "headline-lg-mobile": ["IBM Plex Sans"],
+                            "headline-sm": ["IBM Plex Sans"],
+                            "headline-xl-mobile": ["IBM Plex Sans"],
+                            "headline-xl": ["IBM Plex Sans"],
+                            "headline-md": ["IBM Plex Sans"],
+                            "label-code-sm": ["JetBrains Mono"],
+                            "body-md": ["IBM Plex Sans"],
+                            "label-code-lg": ["JetBrains Mono"],
+                        },
+                        fontSize: {
+                            "label-code-md": [
+                                "11px",
+                                {
+                                    lineHeight: "14px",
+                                    letterSpacing: "0.06em",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "body-lg": [
+                                "18px",
+                                { lineHeight: "28px", fontWeight: "400" },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                { lineHeight: "20px", fontWeight: "400" },
+                            ],
+                            "headline-lg": [
+                                "32px",
+                                { lineHeight: "44px", fontWeight: "700" },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                { lineHeight: "34px", fontWeight: "700" },
+                            ],
+                            "headline-sm": [
+                                "20px",
+                                { lineHeight: "28px", fontWeight: "600" },
+                            ],
+                            "headline-xl-mobile": [
+                                "28px",
+                                { lineHeight: "38px", fontWeight: "700" },
+                            ],
+                            "headline-xl": [
+                                "40px",
+                                { lineHeight: "52px", fontWeight: "700" },
+                            ],
+                            "headline-md": [
+                                "24px",
+                                { lineHeight: "34px", fontWeight: "600" },
+                            ],
+                            "label-code-sm": [
+                                "10px",
+                                {
+                                    lineHeight: "12px",
+                                    letterSpacing: "0.08em",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-md": [
+                                "15px",
+                                { lineHeight: "24px", fontWeight: "400" },
+                            ],
+                            "label-code-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0.04em",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body
+        class="bg-surface font-body-md text-on-surface antialiased min-h-screen selection:bg-primary selection:text-on-primary"
+    >
+        <main class="w-full min-h-screen bg-surface">
+            <div class="flex flex-col w-full">
+                <div
+                    class="w-full min-h-screen lg:h-screen lg:overflow-hidden flex flex-col md:flex-row bg-surface"
+                >
+                    <!-- RIGHT HALF (RTL First): Login Form Container -->
+                    <div
+                        class="w-full md:w-3/5 lg:w-1/2 bg-surface-container-lowest flex flex-col justify-between p-6 sm:p-10 lg:p-14 relative overflow-y-auto z-10"
+                    >
+                        <!-- Top Mobile Accent Strip -->
+                        <div
+                            class="h-1.5 bg-primary-container md:hidden absolute top-0 left-0 right-0"
+                        ></div>
+                        <!-- Telemetry Header Line (Survey Cadastral Stamp) -->
+                        <div
+                            class="w-full flex items-center justify-between pb-6"
+                        >
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="w-2 h-2 rounded-full bg-primary-container animate-ping"
+                                ></span>
+                                <span
+                                    class="font-label-code-sm text-label-code-sm text-secondary tracking-widest uppercase"
+                                    >PORTAL // AUTH_SYS_v2.4</span
+                                >
+                            </div>
+                            <div
+                                class="font-label-code-sm text-label-code-sm text-secondary bg-surface-container px-2.5 py-1 rounded"
+                            >
+                                ZONE: 36N CAIRO
+                            </div>
+                        </div>
+                        <!-- Main Login Center Stack -->
+                        <div class="max-w-md w-full mx-auto my-auto py-4">
+                            <!-- Logo & Registry Tag -->
+                            <div
+                                class="flex items-center justify-between gap-3 mb-8"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="text-primary-container text-2xl font-bold leading-none select-none"
+                                        >◆</span
+                                    >
+                                    <span
+                                        class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight"
+                                        >مَسّاح</span
+                                    >
+                                </div>
+                                <span
+                                    class="font-label-code-sm text-label-code-sm text-secondary bg-surface-container-high px-2 py-1 rounded border border-surface-container-highest"
+                                >
+                                    [EGY-SURVEY-EQUIP]
+                                </span>
+                            </div>
+                            <!-- Form Headings -->
+                            <div class="mb-8">
+                                <h1
+                                    class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-normal"
+                                >
+                                    تسجيل الدخول
+                                </h1>
+                                <p
+                                    class="font-body-md text-body-md text-secondary mt-1.5"
+                                >
+                                    سجّل دخولك للوصول إلى سوق المعدات المساحية
+                                    والشبكة الهندسية
+                                </p>
+                            </div>
+                            <!-- Form Elements -->
+                            <form
+                                class="space-y-5"
+                                onsubmit="event.preventDefault()"
+                            >
+                                <!-- Field 1: Email -->
+                                <div class="flex flex-col space-y-1.5">
+                                    <div
+                                        class="flex items-center justify-between"
+                                    >
+                                        <label
+                                            class="font-label-code-md text-label-code-md text-secondary"
+                                            for="email_input"
+                                        >
+                                            البريد الإلكتروني المهني
+                                        </label>
+                                        <span
+                                            class="font-label-code-sm text-label-code-sm text-primary"
+                                            >FIELD_ID: USR_EMAIL</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="relative flex items-center bg-surface-container-low rounded-lg transition-all focus-within:ring-2 focus-within:ring-primary-container focus-within:bg-surface-container-lowest"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-secondary absolute right-3.5 select-none pointer-events-none text-xl"
+                                        >
+                                            mail
+                                        </span>
+                                        <input
+                                            class="w-full bg-transparent py-3.5 pr-11 pl-4 text-on-surface font-body-md text-body-md placeholder:text-secondary/50 focus:outline-none"
+                                            dir="rtl"
+                                            id="email_input"
+                                            placeholder="name@engineering-firm.com"
+                                            required=""
+                                            type="email"
+                                        />
+                                    </div>
+                                </div>
+                                <!-- Field 2: Password -->
+                                <div class="flex flex-col space-y-1.5">
+                                    <div
+                                        class="flex items-center justify-between"
+                                    >
+                                        <label
+                                            class="font-label-code-md text-label-code-md text-secondary"
+                                            for="password_input"
+                                        >
+                                            كلمة المرور
+                                        </label>
+                                        <span
+                                            class="font-label-code-sm text-label-code-sm text-secondary"
+                                            >AES-256</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="relative flex items-center bg-surface-container-low rounded-lg transition-all focus-within:ring-2 focus-within:ring-primary-container focus-within:bg-surface-container-lowest"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-secondary absolute right-3.5 select-none pointer-events-none text-xl"
+                                        >
+                                            lock
+                                        </span>
+                                        <input
+                                            class="w-full bg-transparent py-3.5 pr-11 pl-11 text-on-surface font-body-md text-body-md placeholder:text-secondary/50 focus:outline-none"
+                                            dir="rtl"
+                                            id="password_input"
+                                            placeholder="أدخل كلمة المرور الخاصة بك"
+                                            required=""
+                                            type="password"
+                                        />
+                                        <button
+                                            aria-label="تبديل إظهار كلمة المرور"
+                                            class="absolute left-3 p-1 rounded hover:bg-surface-container text-secondary transition-colors"
+                                            id="pwd_toggle_btn"
+                                            type="button"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-xl leading-none"
+                                                id="pwd_toggle_icon"
+                                            >
+                                                visibility
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Utility Bar: Remember & Forgot -->
+                                <div
+                                    class="flex items-center justify-between pt-1"
+                                >
+                                    <label
+                                        class="flex items-center gap-2.5 cursor-pointer group select-none"
+                                    >
+                                        <div class="relative flex items-center">
+                                            <input
+                                                class="peer sr-only"
+                                                id="remember_checkbox"
+                                                type="checkbox"
+                                            />
+                                            <div
+                                                class="w-5 h-5 bg-surface-container-high rounded transition-all peer-checked:bg-primary-container peer-checked:text-on-primary flex items-center justify-center"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-sm font-bold opacity-0 peer-checked:opacity-100 transition-opacity"
+                                                >
+                                                    check
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="font-body-sm text-body-sm text-secondary group-hover:text-on-surface transition-colors"
+                                        >
+                                            تذكر جلستي في هذا المتصفح
+                                        </span>
+                                    </label>
+                                    <a
+                                        class="font-label-code-sm text-label-code-sm text-primary hover:text-primary-container transition-colors"
+                                        href="#"
+                                    >
+                                        استعادة كلمة المرور؟
+                                    </a>
+                                </div>
+                                <!-- CTA Primary Button -->
+                                <button
+                                    class="w-full bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm py-3.5 px-6 rounded-lg shadow-sm hover:shadow transition-all duration-150 flex items-center justify-center gap-3 mt-4 active:translate-y-0.5"
+                                    type="submit"
+                                >
+                                    <span>تسجيل الدخول</span>
+                                    <span
+                                        class="material-symbols-outlined text-xl"
+                                    >
+                                        login
+                                    </span>
+                                </button>
+                            </form>
+                            <!-- Divider with Survey Station Ticks -->
+                            <div
+                                class="relative my-7 flex items-center justify-center"
+                            >
+                                <div
+                                    class="w-full h-px bg-surface-container-highest"
+                                ></div>
+                                <span
+                                    class="bg-surface-container-lowest px-4 font-label-code-sm text-label-code-sm text-secondary uppercase tracking-widest relative z-10"
+                                >
+                                    أو عبر الربط الفوري
+                                </span>
+                            </div>
+                            <!-- Google OAuth Option -->
+                            <button
+                                class="w-full bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md py-3.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-3 active:scale-[0.99]"
+                                type="button"
+                            >
+                                <svg
+                                    class="w-5 h-5 shrink-0"
+                                    viewbox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                        fill="#4285F4"
+                                    ></path>
+                                    <path
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                        fill="#34A853"
+                                    ></path>
+                                    <path
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                                        fill="#FBBC05"
+                                    ></path>
+                                    <path
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                                        fill="#EA4335"
+                                    ></path>
+                                </svg>
+                                <span class="font-medium"
+                                    >المتابعة بحساب Google</span
+                                >
+                            </button>
+                            <!-- Redirect to Registration -->
+                            <p
+                                class="font-body-md text-body-md text-secondary text-center mt-8"
+                            >
+                                مهندس أو مزوّد جديد؟
+                                <a
+                                    class="text-primary hover:text-primary-container font-semibold transition-colors mr-1"
+                                    href="#"
+                                >
+                                    أنشئ حساباً معتمداً الآن
+                                </a>
+                            </p>
+                        </div>
+                        <!-- Form Bottom Cadastral Stamp -->
+                        <div
+                            class="pt-6 mt-4 flex items-center justify-between text-secondary/60"
+                        >
+                            <span class="font-label-code-sm text-label-code-sm">
+                                © مَسّاح ٢٠٢٥ · جمهورية مصر العربية
+                            </span>
+                            <div
+                                class="flex items-center gap-1.5 font-label-code-sm text-label-code-sm"
+                            >
+                                <span
+                                    class="w-1.5 h-1.5 rounded-full bg-tertiary"
+                                ></span>
+                                <span>SYSTEM ONLINE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- LEFT HALF: Utilitarian Survey Field Aesthetic & Geodetic Telemetry -->
+                    <div
+                        class="hidden md:flex md:w-2/5 lg:w-1/2 relative bg-inverse-surface p-8 lg:p-14 flex-col justify-between items-center text-center overflow-hidden"
+                    >
+                        <!-- Visual Grid Pattern Overlay -->
+                        <div
+                            class="absolute inset-0 pointer-events-none opacity-10"
+                            style="
+                                background-image: radial-gradient(
+                                    #ffffff 1px,
+                                    transparent 1px
+                                );
+                                background-size: 24px 24px;
+                            "
+                        ></div>
+                        <!-- Radial Warm Core Accent -->
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] bg-primary-container/10 rounded-full blur-3xl pointer-events-none"
+                        ></div>
+                        <!-- Top Geodetic Status Notation -->
+                        <div
+                            class="w-full flex items-center justify-between z-10 font-label-code-sm text-label-code-sm text-surface-container-highest tracking-widest"
+                        >
+                            <div class="flex items-center gap-2">
+                                <span class="text-primary-container">◆</span>
+                                <span>DATUM: EGY-WGS84 // UTM 36N</span>
+                            </div>
+                            <span
+                                class="bg-surface-container-highest/10 px-3 py-1 rounded text-tertiary-fixed font-bold tracking-wider"
+                            >
+                                VERIFIED HARDWARE REGISTRY
+                            </span>
+                        </div>
+                        <!-- Center Hero Showcase -->
+                        <div
+                            class="max-w-lg mx-auto z-10 py-6 my-auto flex flex-col items-center"
+                        >
+                            <!-- Large Instrument Reticle Graphic (CSS SVG inline) -->
+                            <div
+                                class="relative w-28 h-28 mb-8 flex items-center justify-center"
+                            >
+                                <div
+                                    class="absolute inset-0 rounded-full border border-primary-container/40 animate-ping opacity-25"
+                                ></div>
+                                <div
+                                    class="absolute inset-2 rounded-full border border-surface-container-highest/20"
+                                ></div>
+                                <div
+                                    class="absolute inset-6 rounded-full border border-dashed border-primary-container/60"
+                                ></div>
+                                <span
+                                    class="material-symbols-outlined text-4xl text-primary-container"
+                                >
+                                    filter_center_focus
+                                </span>
+                                <!-- Coordinate Crosshairs -->
+                                <div
+                                    class="absolute w-full h-[1px] bg-surface-container-highest/20"
+                                ></div>
+                                <div
+                                    class="absolute h-full w-[1px] bg-surface-container-highest/20"
+                                ></div>
+                            </div>
+                            <h2
+                                class="font-headline-xl text-headline-xl text-surface-container-lowest font-bold leading-tight mb-4 tracking-normal"
+                            >
+                                مرحباً بك في شبكة مَسّاح
+                            </h2>
+                            <p
+                                class="font-body-lg text-body-lg text-surface-container-high max-w-md mx-auto leading-relaxed mb-10"
+                            >
+                                المنصة الوطنية المتخصصة في سوق محطات الرصد
+                                المتكاملة (Total Stations)، أجهزة GNSS/RTK،
+                                وموازين القامة الرقمية المعتمدة هندسياً.
+                            </p>
+                            <!-- 4 Dynamic Architectural Utility Cards -->
+                            <div
+                                class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-md"
+                            >
+                                <!-- Card 1 -->
+                                <div
+                                    class="bg-surface-container-highest/10 backdrop-blur-sm p-4 rounded-xl flex flex-col items-center justify-center gap-2 text-surface-container-lowest shadow transition-transform hover:-translate-y-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary-container text-2xl"
+                                    >
+                                        precision_manufacturing
+                                    </span>
+                                    <span
+                                        class="font-label-code-sm text-label-code-sm text-surface-container-high"
+                                    >
+                                        معدات معتمدة
+                                    </span>
+                                </div>
+                                <!-- Card 2 -->
+                                <div
+                                    class="bg-surface-container-highest/10 backdrop-blur-sm p-4 rounded-xl flex flex-col items-center justify-center gap-2 text-surface-container-lowest shadow transition-transform hover:-translate-y-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary-container text-2xl"
+                                    >
+                                        groups
+                                    </span>
+                                    <span
+                                        class="font-label-code-sm text-label-code-sm text-surface-container-high"
+                                    >
+                                        شبكة مهندسين
+                                    </span>
+                                </div>
+                                <!-- Card 3 -->
+                                <div
+                                    class="bg-surface-container-highest/10 backdrop-blur-sm p-4 rounded-xl flex flex-col items-center justify-center gap-2 text-surface-container-lowest shadow transition-transform hover:-translate-y-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-tertiary-fixed text-2xl"
+                                    >
+                                        verified
+                                    </span>
+                                    <span
+                                        class="font-label-code-sm text-label-code-sm text-surface-container-high"
+                                    >
+                                        فحص ومعايرة
+                                    </span>
+                                </div>
+                                <!-- Card 4 -->
+                                <div
+                                    class="bg-surface-container-highest/10 backdrop-blur-sm p-4 rounded-xl flex flex-col items-center justify-center gap-2 text-surface-container-lowest shadow transition-transform hover:-translate-y-1"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary-container text-2xl"
+                                    >
+                                        explore
+                                    </span>
+                                    <span
+                                        class="font-label-code-sm text-label-code-sm text-surface-container-high"
+                                    >
+                                        فرص ومشاريع
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Telemetry Data Strip -->
+                            <div
+                                class="mt-10 inline-flex items-center gap-4 bg-surface-container-highest/5 px-4 py-2 rounded-full font-label-code-sm text-label-code-sm text-surface-container-high"
+                            >
+                                <span>LAT: 30°02'40"N</span>
+                                <span class="text-primary-container">•</span>
+                                <span>LON: 31°14'08"E</span>
+                                <span class="text-primary-container">•</span>
+                                <span>ELEV: 24.3m</span>
+                            </div>
+                        </div>
+                        <!-- Watermark Architectural Typography -->
+                        <div
+                            class="w-full flex items-center justify-between text-surface-container-highest/40 z-10"
+                        >
+                            <span class="font-label-code-sm text-label-code-sm"
+                                >CADASTRAL_INDEX // AR-EG</span
+                            >
+                            <span
+                                class="text-6xl font-black tracking-widest text-surface-container-highest/10 select-none pointer-events-none"
+                            >
+                                MASSAH
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    const pwdInput = document.getElementById("password_input");
+                    const pwdBtn = document.getElementById("pwd_toggle_btn");
+                    const pwdIcon = document.getElementById("pwd_toggle_icon");
+
+                    if (pwdBtn && pwdInput && pwdIcon) {
+                        pwdBtn.addEventListener("click", function () {
+                            const isPassword =
+                                pwdInput.getAttribute("type") === "password";
+                            pwdInput.setAttribute(
+                                "type",
+                                isPassword ? "text" : "password",
+                            );
+                            pwdIcon.textContent = isPassword
+                                ? "visibility_off"
+                                : "visibility";
+                        });
+                    }
+                })();
+            </script>
+        </main>
+    </body>
+</html>
