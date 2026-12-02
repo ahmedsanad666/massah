@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Settings\Business\Services;
+
+use Illuminate\Support\Facades\Cache;
+use Modules\Settings\Data\Enums\SettingKey;
+use Modules\Settings\Data\Models\SiteSetting;
+use Modules\Settings\DataAccess\Contracts\SettingsRepositoryInterface;
+
+// WHY: Reads and caching live in a Service so write-Actions stay small
+// and the future public site can reuse the same cached lookups.
+final class SettingsQueryService
+{
+    public const CACHE_KEY = 'site_settings.values';
+
+    public function __construct(
+        private readonly SettingsRepositoryInterface $settings,
+    ) {}
+
+    /**
+     * Everything the admin page needs: text values plus the current brand files.
+     *
+     * @return array{values: array<string, string|null>, media: array<string, array{url: string, name: string, size: int, mime: string}|null>}
+     */
+    public function forAdmin(): array
+    {
+        $rows = $this->settings->allKeyed();
+
+        $values = [];
+        foreach (SettingKey::textKeys() as $key) {
+            $values[$key->value] = $rows->get($key->value)?->value;
+        }
+
+        $media = [];
+        foreach (SettingKey::mediaKeys() as $key) {
+            $media[$key->value] = $this->mediaFor($rows->get($key->value), $key);
+        }
+
+        return ['values' => $values, 'media' => $media];
+    }
+
+    /**
+     * One cached text value, for the public site and emails later.
+     */
+    public function get(SettingKey $key): ?string
+    {
+        return $this->allValues()[$key->value] ?? null;
+    }
+
+    public function flushCache(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    private function allValues(): array
+    {
+        return Cache::rememberForever(
+            self::CACHE_KEY,
+            fn (): array => $this->settings->allKeyed()
+                ->map(fn (SiteSetting $row): ?string => $row->value)
+                ->all(),
+        );
+    }
+
+    /**
+     * @return array{url: string, name: string, size: int, mime: string}|null
+     */
+    private function mediaFor(?SiteSetting $row, SettingKey $key): ?array
+    {
+        $media = $row?->getFirstMedia($key->value);
+
+        if ($media === null) {
+            return null;
+        }
+
+        return [
+            'url' => $media->getUrl(),
+            'name' => $media->file_name,
+            'size' => (int) $media->size,
+            'mime' => (string) $media->mime_type,
+        ];
+    }
+}
