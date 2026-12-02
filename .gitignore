@@ -65,3 +65,6 @@ desktop.ini
 # Local env variants (keep only .env.example)
 .env.*
 !.env.example
+
+# Brand/logo AI prompt drafts (kept local, like other AI docs)
+/Theme/brand/
