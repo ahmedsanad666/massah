@@ -10,6 +10,8 @@ export type AdminUser = {
     name: string;
     email: string;
     roles: string[];
+    // Permission name (e.g. "listings.edit") to allowed. Only used to hide buttons; the server still authorises.
+    can: Record<string, boolean>;
 };
 
 export type Auth = {

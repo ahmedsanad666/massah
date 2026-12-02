@@ -3,6 +3,7 @@ import { Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import AdminHeader from '@/Components/Admin/AdminHeader.vue';
 import AdminSidebar from '@/Components/Admin/AdminSidebar.vue';
+import { useSidebarCollapsed } from '@/Composables/useSidebarCollapsed';
 import type { AdminNavGroup, BreadcrumbItem } from '@/types';
 
 const props = withDefaults(
@@ -37,6 +38,7 @@ const emit = defineEmits<{
 }>();
 
 const sidebarOpen = ref(false);
+const { collapsed } = useSidebarCollapsed();
 const dismissedFlash = ref<string | null>(null);
 
 const page = usePage();
@@ -70,8 +72,12 @@ function dismissFlash(message: string): void {
             @logout="emit('logout')"
         />
 
-        <div class="flex min-h-screen flex-col bg-surface lg:ms-[260px]">
+        <div
+            class="flex min-h-screen flex-col bg-surface transition-[margin] duration-200"
+            :class="collapsed ? 'lg:ms-[72px]' : 'lg:ms-[260px]'"
+        >
             <AdminHeader
+                :collapsed="collapsed"
                 :breadcrumbs="breadcrumbs"
                 :search="search"
                 :search-placeholder="searchPlaceholder"

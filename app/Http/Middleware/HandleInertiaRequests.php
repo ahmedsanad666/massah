@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Admins\Data\Models\Admin;
+use Modules\Core\Enums\Permission;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -56,6 +57,8 @@ class HandleInertiaRequests extends Middleware
                     'name' => $admin->name,
                     'email' => $admin->email,
                     'roles' => $admin->getRoleNames()->values()->all(),
+                    // WHY: The page uses this only to hide buttons. The server still authorises every request.
+                    'can' => $this->permissionMap($admin),
                 ] : null,
             ],
             'flash' => [
@@ -63,5 +66,24 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn (): mixed => $request->session()->get('error'),
             ],
         ];
+    }
+
+    /**
+     * Every permission mapped to true/false for this admin.
+     *
+     * WHY: can() runs through Gate::before, so a Super Admin gets true everywhere.
+     * Reading the permission list directly would show a Super Admin nothing.
+     *
+     * @return array<string, bool>
+     */
+    private function permissionMap(Admin $admin): array
+    {
+        $map = [];
+
+        foreach (Permission::cases() as $permission) {
+            $map[$permission->value] = $admin->can($permission->value);
+        }
+
+        return $map;
     }
 }

@@ -8,8 +8,10 @@ const props = withDefaults(
         search?: string;
         searchPlaceholder?: string;
         hasUnreadNotifications?: boolean;
+        collapsed?: boolean;
     }>(),
     {
+        collapsed: false,
         breadcrumbs: () => [
             { label: 'الرئيسية', href: '#' },
             { label: 'لوحة التحكم والمراقبة' },
@@ -38,7 +40,8 @@ function onSearchSubmit(): void {
 
 <template>
     <header
-        class="fixed start-0 end-0 top-0 z-40 flex h-14 items-center justify-between gap-space-md border-b-[1.5px] border-sand-tint bg-surface-container-lowest px-space-md shadow-[0_1px_4px_rgba(0,0,0,0.03)] lg:start-[260px] lg:px-space-lg"
+        class="fixed start-0 end-0 top-0 z-40 flex h-14 items-center justify-between gap-space-md border-b-[1.5px] border-sand-tint bg-surface-container-lowest px-space-md shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-[inset-inline-start] duration-200 lg:px-space-lg"
+        :class="collapsed ? 'lg:start-[72px]' : 'lg:start-[260px]'"
     >
         <!-- Mobile Sidebar Trigger + Breadcrumbs -->
         <div class="flex min-w-0 items-center gap-space-sm">

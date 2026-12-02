@@ -56,11 +56,12 @@ final class ListingController extends Controller
     public function store(StoreListingRequest $request, CreateListingAction $create): RedirectResponse
     {
         try {
-            $create->execute(CreateListingData::fromRequest($request));
+            $listing = $create->execute(CreateListingData::fromRequest($request));
         } catch (ListingRuleException $exception) {
             throw $this->validationError($exception);
         }
 
+        // WHY: After a successful save the admin goes back to the list, where the flash message confirms it.
         return redirect()->route('admin.listings.index')->with('success', 'تم إنشاء الإعلان بنجاح.');
     }
 
@@ -82,7 +83,8 @@ final class ListingController extends Controller
     ): RedirectResponse {
         $update->execute($listing, UpdateListingData::fromRequest($request));
 
-        return redirect()->back()->with('success', 'تم تحديث الإعلان بنجاح.');
+        // WHY: Same as create: a saved edit returns to the list instead of staying on the form.
+        return redirect()->route('admin.listings.index')->with('success', 'تم تحديث الإعلان بنجاح.');
     }
 
     public function moderate(

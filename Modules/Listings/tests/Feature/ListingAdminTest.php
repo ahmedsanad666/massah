@@ -102,12 +102,14 @@ final class ListingAdminTest extends TestCase
         $admin = $this->superAdmin();
         $account = $this->account('seller@massah.test');
 
-        $this->actingAs($admin, 'admin')
-            ->post(route('admin.listings.store'), $this->payload(['account_public_id' => $account->public_id]))
-            ->assertRedirect(route('admin.listings.index'))
-            ->assertSessionHas('success', 'تم إنشاء الإعلان بنجاح.');
+        $response = $this->actingAs($admin, 'admin')
+            ->post(route('admin.listings.store'), $this->payload(['account_public_id' => $account->public_id]));
 
         $listing = EquipmentListing::query()->firstOrFail();
+
+        // After creating, the admin goes back to the list.
+        $response->assertRedirect(route('admin.listings.index'))
+            ->assertSessionHas('success', 'تم إنشاء الإعلان بنجاح.');
 
         $this->assertSame('leica-ts16-total-station', $listing->slug);
         $this->assertSame(26, strlen($listing->public_id));
@@ -280,7 +282,8 @@ final class ListingAdminTest extends TestCase
                 'account_public_id' => $this->account('thief@massah.test')->public_id,
                 'status' => 'hidden',
             ]))
-            ->assertRedirect()
+            // After saving an edit, the admin goes back to the list.
+            ->assertRedirect(route('admin.listings.index'))
             ->assertSessionHas('success', 'تم تحديث الإعلان بنجاح.');
 
         $listing->refresh();

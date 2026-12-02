@@ -9,6 +9,7 @@ use Modules\Listings\DataAccess\Contracts\ListingPhotoRepositoryInterface;
 use Modules\Listings\DataAccess\Contracts\ListingRepositoryInterface;
 use Modules\Listings\DataAccess\Repositories\EloquentListingPhotoRepository;
 use Modules\Listings\DataAccess\Repositories\EloquentListingRepository;
+use Modules\Listings\Presentation\Console\FetchDemoImagesCommand;
 
 final class ListingsServiceProvider extends ServiceProvider
 {
@@ -24,5 +25,9 @@ final class ListingsServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/Data/database/migrations');
         $this->loadRoutesFrom(__DIR__.'/Presentation/routes/admin.php');
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([FetchDemoImagesCommand::class]);
+        }
     }
 }

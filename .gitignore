@@ -62,6 +62,9 @@ desktop.ini
 /storage/app/public/*
 !/storage/app/public/.gitignore
 
+# Demo listing photos downloaded by `php artisan massah:fetch-demo-images` (local testing only)
+/Modules/Listings/Data/database/seeders/images/
+
 # Local env variants (keep only .env.example)
 .env.*
 !.env.example
