@@ -26,6 +26,12 @@ final class EloquentBrandRepository implements BrandRepositoryInterface
         return EquipmentBrand::query()->ordered()->get();
     }
 
+    public function listOrderedWithListingsCount(): Collection
+    {
+        // WHY: withCount adds listings_count in the same query, so the admin table has no N+1.
+        return EquipmentBrand::query()->withCount('listings')->ordered()->get();
+    }
+
     public function listActive(): Collection
     {
         return EquipmentBrand::query()->active()->ordered()->get();

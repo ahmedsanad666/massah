@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Catalog\Data\Enums\CategoryIcon;
+use Modules\Listings\Data\Models\EquipmentListing;
 
 /**
  * @property int $id
@@ -19,10 +21,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $slug
  * @property bool $is_active
  * @property int $sort_order
+ * @property CategoryIcon $icon
  * @property-read EquipmentCategory|null $parent
  * @property-read Collection<int, EquipmentCategory> $children
+ * @property-read Collection<int, EquipmentListing> $listings
  */
-#[Fillable(['parent_id', 'name_ar', 'name_en', 'slug', 'is_active', 'sort_order'])]
+#[Fillable(['parent_id', 'name_ar', 'name_en', 'slug', 'is_active', 'sort_order', 'icon'])]
 class EquipmentCategory extends Model
 {
     // WHY: The ERD defines categories as lookup rows with no timestamps.
@@ -38,6 +42,7 @@ class EquipmentCategory extends Model
         return [
             'is_active' => 'boolean',
             'sort_order' => 'integer',
+            'icon' => CategoryIcon::class,
         ];
     }
 
@@ -55,6 +60,17 @@ class EquipmentCategory extends Model
     public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id')->ordered();
+    }
+
+    /**
+     * WHY: A read across modules. Delete checks this before the listings
+     * foreign key would turn the request into a 500.
+     *
+     * @return HasMany<EquipmentListing, $this>
+     */
+    public function listings(): HasMany
+    {
+        return $this->hasMany(EquipmentListing::class, 'category_id');
     }
 
     /**

@@ -8,6 +8,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Modules\Catalog\Data\database\seeders\GovernorateSeeder;
+use Modules\Catalog\Data\Enums\CategoryIcon;
 use Modules\Catalog\DataAccess\Contracts\BrandRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\CategoryRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\GovernorateRepositoryInterface;
@@ -26,7 +27,7 @@ final class CatalogSchemaTest extends TestCase
             'id', 'name', 'slug', 'is_active',
         ]));
         $this->assertTrue(Schema::hasColumns('equipment_categories', [
-            'id', 'parent_id', 'name_ar', 'name_en', 'slug', 'is_active', 'sort_order',
+            'id', 'parent_id', 'name_ar', 'name_en', 'slug', 'is_active', 'sort_order', 'icon',
         ]));
 
         $this->assertFalse(Schema::hasColumn('governorates', 'created_at'));
@@ -62,6 +63,7 @@ final class CatalogSchemaTest extends TestCase
             'slug' => 'total-stations',
             'is_active' => true,
             'sort_order' => 1,
+            'icon' => CategoryIcon::Compass->value,
         ]);
 
         $child = $categories->create([
@@ -70,6 +72,7 @@ final class CatalogSchemaTest extends TestCase
             'slug' => 'robotic-total-stations',
             'is_active' => true,
             'sort_order' => 1,
+            'icon' => CategoryIcon::Level->value,
             'parent_id' => $parent->id,
         ]);
 
@@ -87,6 +90,7 @@ final class CatalogSchemaTest extends TestCase
             'slug' => 'surveying-instruments',
             'is_active' => true,
             'sort_order' => 0,
+            'icon' => CategoryIcon::Ruler->value,
         ]);
 
         $categories->create([
@@ -95,6 +99,7 @@ final class CatalogSchemaTest extends TestCase
             'slug' => 'levels',
             'is_active' => true,
             'sort_order' => 0,
+            'icon' => CategoryIcon::Tripod->value,
             'parent_id' => $parent->id,
         ]);
 

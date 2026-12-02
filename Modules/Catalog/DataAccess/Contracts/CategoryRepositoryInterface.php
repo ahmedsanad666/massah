@@ -21,6 +21,13 @@ interface CategoryRepositoryInterface extends RepositoryInterface
     public function listOrdered(): Collection;
 
     /**
+     * Ordered rows with the parent loaded, for the admin table.
+     *
+     * @return Collection<int, EquipmentCategory>
+     */
+    public function listOrderedWithParent(): Collection;
+
+    /**
      * @return Collection<int, EquipmentCategory>
      */
     public function listActive(): Collection;
