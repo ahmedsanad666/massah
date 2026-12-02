@@ -242,17 +242,23 @@ massah/
 
 ## Roadmap
 
-- [ ] **Phase 1 — Foundation** _(in progress)_
+- [x] **Phase 1 — Foundation**
     - [x] Project setup, modular structure, PSR-4 module autoloading, CI pipeline
     - [x] Core contracts and `Permission` enum
     - [x] Catalog data layer (governorates, brands, categories) and Admins data layer (admins, RBAC seeding, activity log)
     - [x] Accounts data layer (accounts, individual / organization profiles, organization types; `web` guard)
     - [x] Listings data layer (equipment listings with direction, deal type, condition and status enums; ULID `public_id`, soft deletes)
-    - [ ] Settings data layer
-    - [ ] Base layouts (Auth, Admin, Public) and SSR setup
-- [ ] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
-- [ ] **Phase 3 — Admin core:** dashboard stats, catalog CRUD, site settings
-- [ ] **Phase 4 — Listings and users:** listing CRUD with media, account verification, roles UI, activity log viewer
+    - [x] Settings data layer
+    - [x] Base layouts (Auth, Admin, Public) and RTL design system
+- [x] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
+- [ ] **Phase 3 — Admin core** _(in progress)_
+    - [x] Catalog CRUD (categories, brands)
+    - [x] Site settings
+    - [ ] Dashboard stats (layout shell in place)
+- [ ] **Phase 4 — Listings and users** _(in progress)_
+    - [x] Admin listing management backend: create/edit, moderation, soft delete and restore, photo upload/reorder/remove
+    - [ ] Admin listing pages (Vue)
+    - [ ] Account verification, roles UI, activity log viewer
 - [ ] **Phase 5 — Public site:** home page, search and filters, listing detail, profiles
 - [ ] **Phase 6 — SEO and polish:** SSR, JSON-LD, Open Graph, sitemap, caching
 - [ ] **Phase 7 — API:** versioned REST API (`/api/v1`) for a future mobile app
