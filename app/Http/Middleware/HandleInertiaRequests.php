@@ -1,9 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Modules\Accounts\Data\Models\Account;
+use Modules\Admins\Data\Models\Admin;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -35,11 +39,28 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $account = $request->user('web');
+        $admin = $request->user('admin');
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                // WHY: Never expose internal bigint id; public_id (ULID) is the external identifier.
+                'user' => $account instanceof Account ? [
+                    'public_id' => $account->public_id,
+                    'email' => $account->email,
+                    'account_type' => $account->account_type->value,
+                ] : null,
+                'admin' => $admin instanceof Admin ? [
+                    'name' => $admin->name,
+                    'email' => $admin->email,
+                    'roles' => $admin->getRoleNames()->values()->all(),
+                ] : null,
+            ],
+            'flash' => [
+                'success' => fn (): mixed => $request->session()->get('success'),
+                'error' => fn (): mixed => $request->session()->get('error'),
             ],
         ];
     }

@@ -3,9 +3,348 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme inline {
-    --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+/* WHY: One family, three files. Weight 500 reuses SemiBold because there is no medium cut. */
+@font-face {
+    font-family: 'Lama Sans';
+    src: url('../../public/fonts/LamaSans-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lama Sans';
+    src: url('../../public/fonts/LamaSans-SemiBold.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lama Sans';
+    src: url('../../public/fonts/LamaSans-SemiBold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Lama Sans';
+    src: url('../../public/fonts/LamaSans-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    /* === Typography === */
+    --font-sans: 'Lama Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Lama Sans', ui-sans-serif, system-ui, sans-serif;
+    /* WHY: JetBrains Mono has no Arabic glyphs. Without 'Lama Sans' next in line, Arabic text
+       inside `font-mono` labels fell back to Courier New. Latin and digits still use JetBrains Mono. */
+    --font-mono:
+        'JetBrains Mono', 'Lama Sans', ui-monospace, SFMono-Regular, monospace;
+
+    /* === Type Scale === */
+    --text-headline-xl: 40px;
+    --text-headline-xl--line-height: 52px;
+    --text-headline-xl--font-weight: 700;
+
+    --text-headline-xl-mobile: 28px;
+    --text-headline-xl-mobile--line-height: 38px;
+    --text-headline-xl-mobile--font-weight: 700;
+
+    --text-headline-lg: 32px;
+    --text-headline-lg--line-height: 44px;
+    --text-headline-lg--font-weight: 700;
+
+    --text-headline-lg-mobile: 24px;
+    --text-headline-lg-mobile--line-height: 34px;
+    --text-headline-lg-mobile--font-weight: 700;
+
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 34px;
+    --text-headline-md--font-weight: 600;
+
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-headline-sm--font-weight: 600;
+
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 28px;
+    --text-body-lg--font-weight: 400;
+
+    --text-body-md: 15px;
+    --text-body-md--line-height: 24px;
+    --text-body-md--font-weight: 400;
+
+    --text-body-sm: 13px;
+    --text-body-sm--line-height: 20px;
+    --text-body-sm--font-weight: 400;
+
+    --text-label-code-lg: 14px;
+    --text-label-code-lg--line-height: 18px;
+    --text-label-code-lg--font-weight: 600;
+    --text-label-code-lg--letter-spacing: 0.04em;
+
+    --text-label-code-md: 11px;
+    --text-label-code-md--line-height: 14px;
+    --text-label-code-md--font-weight: 600;
+    --text-label-code-md--letter-spacing: 0.06em;
+
+    --text-label-code-sm: 10px;
+    --text-label-code-sm--line-height: 12px;
+    --text-label-code-sm--font-weight: 400;
+    --text-label-code-sm--letter-spacing: 0.08em;
+
+    /* === M3 Primary === */
+    --color-primary: #ae3200;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #ff5a1f;
+    --color-on-primary-container: #541400;
+    --color-primary-fixed: #ffdbd0;
+    --color-primary-fixed-dim: #ffb59e;
+    --color-on-primary-fixed: #3a0b00;
+    --color-on-primary-fixed-variant: #852400;
+    --color-inverse-primary: #ffb59e;
+
+    /* === M3 Secondary === */
+    --color-secondary: #525e7d;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #cdd9fe;
+    --color-on-secondary-container: #525f7e;
+    --color-secondary-fixed: #d9e2ff;
+    --color-secondary-fixed-dim: #b9c6ea;
+    --color-on-secondary-fixed: #0d1b36;
+    --color-on-secondary-fixed-variant: #3a4664;
+
+    /* === M3 Tertiary === */
+    --color-tertiary: #006c4a;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #27a577;
+    --color-on-tertiary-container: #003220;
+    --color-tertiary-fixed: #85f8c4;
+    --color-tertiary-fixed-dim: #68dba9;
+    --color-on-tertiary-fixed: #002114;
+    --color-on-tertiary-fixed-variant: #005137;
+
+    /* === M3 Error === */
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+
+    /* === M3 Surface System === */
+    --color-surface: #fff8f0;
+    --color-surface-dim: #e1d9cb;
+    --color-surface-bright: #fff8f0;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #fbf3e5;
+    --color-surface-container: #f5eddf;
+    --color-surface-container-high: #efe7d9;
+    --color-surface-container-highest: #e9e2d4;
+    --color-surface-variant: #e9e2d4;
+    --color-surface-tint: #ae3200;
+    --color-on-surface: #1e1b13;
+    --color-on-surface-variant: #5b4038;
+    --color-inverse-surface: #343027;
+    --color-inverse-on-surface: #f8f0e2;
+
+    /* === M3 Outline === */
+    --color-outline: #8f7067;
+    --color-outline-variant: #e4beb3;
+
+    /* === Friendly Brand Aliases === */
+    --color-survey-orange: #ff5a1f;
+    --color-survey-orange-hover: #e04812;
+    --color-survey-orange-soft: #ffe7df;
+    --color-ink: #14213d;
+    --color-ink-muted: #344464;
+    --color-sand: #f3ebdd;
+    --color-sand-tint: #e8dfcf;
+    --color-whatsapp-green: #25d366;
+    --color-verified-green: #059669;
+
+    /* === Shapes & Radius === */
+    --radius-sm: 0.25rem;
+    --radius: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* === Spacing & Layout === */
+    --spacing-space-xs: 0.25rem;
+    --spacing-space-sm: 0.5rem;
+    --spacing-space-md: 1rem;
+    --spacing-space-lg: 1.5rem;
+    --spacing-space-xl: 2.5rem;
+    --spacing-gutter: 1.5rem;
+    --spacing-gutter-mobile: 0.75rem;
+    --spacing-margin: 2rem;
+    --spacing-margin-mobile: 1rem;
+
+    --container-canvas: 1360px;
+
+    /* === Elevation === */
+    --shadow-card-hover:
+        0 12px 24px -4px rgba(20, 33, 61, 0.08),
+        0 4px 8px -2px rgba(20, 33, 61, 0.04);
+}
+
+@layer base {
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        overscroll-behavior: none;
+    }
+
+    /* WHY: Chrome drops ::-webkit-scrollbar when scrollbar-width is set, so Firefox gets its own rule. */
+    @supports not selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-outline) transparent;
+        }
+    }
+
+    *::-webkit-scrollbar {
+        width: 3px;
+        height: 3px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: var(--color-outline);
+        border-radius: var(--radius-full);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-survey-orange);
+    }
+}
+
+/*
+ * === Dropdowns (every native <select> in the app) ===
+ * WHY: One global style instead of per-component arrow and appearance classes.
+ * These rules are intentionally unlayered so they beat Tailwind utilities such as
+ * `px-3` / `pe-3` on a select; otherwise the chevron could overlap the text.
+ */
+:root {
+    /* Chevron in --color-ink-muted (#344464); an SVG data URI cannot read CSS variables. */
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23344464' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Closed state: works in every browser. */
+select:not([multiple]):not([size]) {
+    appearance: none;
+    cursor: pointer;
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-size: 1.25rem 1.25rem;
+    /* Background positions have no logical keywords, so RTL gets its own side below. */
+    background-position: right 0.75rem center;
+    padding-inline-end: 2.5rem;
+}
+
+select:not([multiple]):not([size]):dir(rtl) {
+    background-position: left 0.75rem center;
+}
+
+select:not([multiple]):not([size]):disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/*
+ * Open panel: Chrome and Edge only (customizable select).
+ * Firefox and Safari keep their own open list; the closed state above still matches.
+ */
+@supports (appearance: base-select) {
+    select:not([multiple]):not([size]),
+    select:not([multiple]):not([size])::picker(select) {
+        appearance: base-select;
+    }
+
+    select:not([multiple]):not([size]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        /* The chevron is now ::picker-icon, so the background one is dropped. */
+        background-image: none;
+        padding-inline-end: 0.75rem;
+    }
+
+    select:not([multiple]):not([size])::picker-icon {
+        content: '';
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-image: var(--select-chevron);
+        background-repeat: no-repeat;
+        background-size: contain;
+        transition: rotate 150ms ease;
+    }
+
+    select:not([multiple]):not([size]):open::picker-icon {
+        rotate: 180deg;
+    }
+
+    select:not([multiple]):not([size])::picker(select) {
+        box-sizing: border-box;
+        min-inline-size: anchor-size(width);
+        max-block-size: 18rem;
+        margin-block: 0.5rem;
+        padding: 0.375rem;
+        overflow-y: auto;
+        /* WHY: the global `*::-webkit-scrollbar` rule does not reach the picker popover. */
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-outline) transparent;
+        font-family: var(--font-sans);
+        background: var(--color-surface-container-lowest);
+        border: 1.5px solid var(--color-sand-tint);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card-hover);
+    }
+
+    select:not([multiple]):not([size]) option {
+        display: flex;
+        align-items: center;
+        padding: 0.625rem 0.875rem;
+        border-inline-start: 3px solid transparent;
+        border-radius: var(--radius);
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+        color: var(--color-ink);
+        cursor: pointer;
+    }
+
+    select:not([multiple]):not([size]) option:hover,
+    select:not([multiple]):not([size]) option:focus-visible {
+        background: var(--color-surface-container-low);
+    }
+
+    /* The selected row: bold text, light fill and a survey-orange bar on the start edge. */
+    select:not([multiple]):not([size]) option:checked {
+        background: var(--color-surface-container-low);
+        border-inline-start-color: var(--color-survey-orange);
+        font-weight: 600;
+    }
+
+    select:not([multiple]):not([size]) option::checkmark {
+        display: none;
+    }
+}
+
+.dot-pattern {
+    background-image: radial-gradient(circle, #e8dfcf 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.35;
 }

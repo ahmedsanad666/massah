@@ -1,0 +1,1354 @@
+<!doctype html>
+
+<html dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="web_dashboard" name="shell-type" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            @layer base {
+                html,
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+                body {
+                    overscroll-behavior: none;
+                }
+                main > :first-child {
+                    margin-top: 0 !important;
+                }
+                main > :last-child {
+                    margin-bottom: 0 !important;
+                }
+            }
+            ::-webkit-scrollbar {
+                display: none;
+            }
+            body {
+                font-family: "IBM Plex Sans Arabic", sans-serif;
+            }
+        </style>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "secondary-fixed": "#d9e2ff",
+                            "tertiary-fixed": "#85f8c4",
+                            "secondary-fixed-dim": "#b9c6ea",
+                            "inverse-on-surface": "#f8f0e2",
+                            "surface-bright": "#fff8f0",
+                            "on-primary-container": "#541400",
+                            "on-tertiary-container": "#003220",
+                            "surface-dim": "#e1d9cb",
+                            "tertiary-fixed-dim": "#68dba9",
+                            "inverse-primary": "#ffb59e",
+                            outline: "#8f7067",
+                            "primary-container": "#ff5a1f",
+                            "tertiary-container": "#27a577",
+                            "on-background": "#1e1b13",
+                            "on-secondary-fixed-variant": "#3a4664",
+                            "on-tertiary-fixed": "#002114",
+                            "surface-variant": "#e9e2d4",
+                            "on-primary": "#ffffff",
+                            "on-tertiary": "#ffffff",
+                            "on-secondary-fixed": "#0d1b36",
+                            error: "#ba1a1a",
+                            "inverse-surface": "#343027",
+                            "surface-container-high": "#efe7d9",
+                            "outline-variant": "#e4beb3",
+                            "on-primary-fixed-variant": "#852400",
+                            "on-surface": "#1e1b13",
+                            "secondary-container": "#cdd9fe",
+                            "primary-fixed": "#ffdbd0",
+                            "error-container": "#ffdad6",
+                            primary: "#ae3200",
+                            background: "#fff8f0",
+                            "on-surface-variant": "#5b4038",
+                            "surface-container-highest": "#e9e2d4",
+                            "on-secondary-container": "#525f7e",
+                            "surface-container-low": "#fbf3e5",
+                            "on-error": "#ffffff",
+                            "primary-fixed-dim": "#ffb59e",
+                            "on-secondary": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "surface-container-lowest": "#ffffff",
+                            surface: "#fff8f0",
+                            "on-primary-fixed": "#3a0b00",
+                            "on-tertiary-fixed-variant": "#005137",
+                            "surface-tint": "#ae3200",
+                            secondary: "#525e7d",
+                            "surface-container": "#f5eddf",
+                            tertiary: "#006c4a",
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            "space-xl": "2.5rem",
+                            margin: "2rem",
+                            "space-xs": "0.25rem",
+                            "space-md": "1rem",
+                            "space-lg": "1.5rem",
+                            "margin-mobile": "1rem",
+                            "gutter-mobile": "0.75rem",
+                            gutter: "1.5rem",
+                            "space-sm": "0.5rem",
+                        },
+                        fontFamily: {
+                            "label-code-sm": ["JetBrains Mono"],
+                            "label-code-lg": ["JetBrains Mono"],
+                            "label-code-md": ["JetBrains Mono"],
+                            "headline-xl-mobile": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "headline-md": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "body-sm": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "headline-xl": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "headline-sm": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "body-md": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "body-lg": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "headline-lg-mobile": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                            "headline-lg": [
+                                "IBM Plex Sans Arabic",
+                                "IBM Plex Sans",
+                            ],
+                        },
+                        fontSize: {
+                            "label-code-sm": [
+                                "10px",
+                                {
+                                    lineHeight: "12px",
+                                    letterSpacing: "0.08em",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "label-code-lg": [
+                                "14px",
+                                {
+                                    lineHeight: "18px",
+                                    letterSpacing: "0.04em",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "label-code-md": [
+                                "11px",
+                                {
+                                    lineHeight: "14px",
+                                    letterSpacing: "0.06em",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-xl-mobile": [
+                                "28px",
+                                { lineHeight: "38px", fontWeight: "700" },
+                            ],
+                            "headline-md": [
+                                "24px",
+                                { lineHeight: "34px", fontWeight: "600" },
+                            ],
+                            "body-sm": [
+                                "13px",
+                                { lineHeight: "20px", fontWeight: "400" },
+                            ],
+                            "headline-xl": [
+                                "40px",
+                                { lineHeight: "52px", fontWeight: "700" },
+                            ],
+                            "headline-sm": [
+                                "20px",
+                                { lineHeight: "28px", fontWeight: "600" },
+                            ],
+                            "body-md": [
+                                "15px",
+                                { lineHeight: "24px", fontWeight: "400" },
+                            ],
+                            "body-lg": [
+                                "18px",
+                                { lineHeight: "28px", fontWeight: "400" },
+                            ],
+                            "headline-lg-mobile": [
+                                "24px",
+                                { lineHeight: "34px", fontWeight: "700" },
+                            ],
+                            "headline-lg": [
+                                "32px",
+                                { lineHeight: "44px", fontWeight: "700" },
+                            ],
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body
+        class="bg-surface font-body-md text-on-surface antialiased min-h-screen relative selection:bg-primary-fixed selection:text-on-primary-fixed"
+    >
+        <aside
+            class="fixed right-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between border-l-[1.5px] border-surface-variant shadow-[0_1px_8px_rgba(0,0,0,0.02)] select-none"
+        >
+            <div class="flex flex-col h-full overflow-y-auto">
+                <div
+                    class="h-14 px-space-md border-b-[1.5px] border-surface-variant flex items-center justify-between bg-surface-container-lowest"
+                >
+                    <div class="flex items-center gap-space-xs">
+                        <span class="text-primary text-headline-sm leading-none"
+                            >◆</span
+                        ><span
+                            class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold"
+                            >مَسّاح</span
+                        >
+                    </div>
+                    <span
+                        class="font-label-code-sm text-label-code-sm text-primary px-space-xs py-0.5 rounded bg-primary-fixed border border-outline-variant font-semibold"
+                        >ADMIN_CONSOLE</span
+                    >
+                </div>
+                <div class="flex-1 px-space-xs py-space-sm space-y-space-md">
+                    <div class="space-y-1">
+                        <div
+                            class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider"
+                        >
+                            الرئيسية
+                        </div>
+                        <nav
+                            class="flex flex-col space-y-1"
+                            data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                        >
+                            <a
+                                class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="dashboard"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >grid_view</span
+                                    ><span>لوحة التحكم</span>
+                                </div></a
+                            ><a
+                                class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="marketplace"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >storefront</span
+                                    ><span>السوق الميداني</span>
+                                </div>
+                                <span
+                                    class="material-symbols-outlined text-[16px] text-secondary"
+                                    >open_in_new</span
+                                ></a
+                            >
+                        </nav>
+                    </div>
+                    <div class="space-y-1">
+                        <div
+                            class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider"
+                        >
+                            المحتوى والتجهيزات
+                        </div>
+                        <nav
+                            class="flex flex-col space-y-1"
+                            data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                        >
+                            <a
+                                class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="equipment-listings"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >precision_manufacturing</span
+                                    ><span>الإعلانات والمعدات</span>
+                                </div>
+                                <span
+                                    class="font-label-code-sm text-label-code-sm bg-primary-container text-on-primary px-space-xs py-0.5 rounded-full font-bold"
+                                    >128</span
+                                ></a
+                            ><a
+                                aria-current="page"
+                                class="flex items-center px-space-sm py-2 rounded-lg transition-colors bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                                data-path="categories"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >category</span
+                                    ><span>التصنيفات الهندسية</span>
+                                </div></a
+                            ><a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="brands"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >verified</span
+                                    ><span>الماركات والوكلاء</span>
+                                </div></a
+                            ><a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="governorates"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >map</span
+                                    ><span>المحافظات ومواقع العمل</span>
+                                </div></a
+                            >
+                        </nav>
+                    </div>
+                    <div class="space-y-1">
+                        <div
+                            class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider"
+                        >
+                            المستخدمين والشركات
+                        </div>
+                        <nav
+                            class="flex flex-col space-y-1"
+                            data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                        >
+                            <a
+                                class="flex items-center justify-between px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="accounts"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >group</span
+                                    ><span>الحسابات المسجلة</span>
+                                </div>
+                                <span
+                                    class="font-label-code-sm text-label-code-sm bg-surface-variant text-secondary px-space-xs py-0.5 rounded-full font-bold"
+                                    >84</span
+                                ></a
+                            ><a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="company-types"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >corporate_fare</span
+                                    ><span>أنواع الشركاء والمكاتب</span>
+                                </div></a
+                            >
+                        </nav>
+                    </div>
+                    <div class="space-y-1">
+                        <div
+                            class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider"
+                        >
+                            الإدارة والنظام
+                        </div>
+                        <nav
+                            class="flex flex-col space-y-1"
+                            data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                        >
+                            <a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="administrators"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >admin_panel_settings</span
+                                    ><span>المشرفون والأدوار</span>
+                                </div></a
+                            ><a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="audit-logs"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >receipt_long</span
+                                    ><span>سجل النشاط الميداني</span>
+                                </div></a
+                            >
+                        </nav>
+                    </div>
+                    <div class="space-y-1">
+                        <div
+                            class="px-space-sm py-1 font-label-code-sm text-label-code-sm text-secondary font-semibold uppercase tracking-wider"
+                        >
+                            الإعدادات
+                        </div>
+                        <nav
+                            class="flex flex-col space-y-1"
+                            data-active-classes="bg-primary-fixed text-primary font-bold border-r-[3px] border-primary-container shadow-sm"
+                        >
+                            <a
+                                class="flex items-center px-space-sm py-2 rounded-lg text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm"
+                                data-path="site-settings"
+                                href="#"
+                                ><div class="flex items-center gap-space-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >tune</span
+                                    ><span>إعدادات البوابة والمنظومة</span>
+                                </div></a
+                            >
+                        </nav>
+                    </div>
+                </div>
+                <div
+                    class="p-space-sm border-t-[1.5px] border-surface-variant bg-surface-container-low"
+                >
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-space-xs">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary font-label-code-sm text-label-code-md border border-outline-variant shadow-sm"
+                            >
+                                أ.م
+                            </div>
+                            <div class="flex flex-col">
+                                <span
+                                    class="font-body-sm text-body-sm font-bold text-on-surface leading-tight"
+                                    >أحمد محمد</span
+                                ><span
+                                    class="font-label-code-sm text-label-code-sm text-primary font-semibold tracking-wide"
+                                    >SUPER ADMIN</span
+                                >
+                            </div>
+                        </div>
+                        <button
+                            class="p-1.5 rounded-lg text-secondary hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                            title="تسجيل الخروج"
+                            type="button"
+                        >
+                            <span class="material-symbols-outlined text-[20px]"
+                                >logout</span
+                            >
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="mr-[260px] min-h-screen flex flex-col bg-surface">
+            <header
+                class="fixed top-0 right-[260px] left-0 h-14 bg-surface-container-lowest border-b-[1.5px] border-surface-variant z-40 px-space-lg flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+            >
+                <div
+                    class="flex items-center gap-space-xs font-body-sm text-body-sm text-secondary"
+                >
+                    <span class="font-semibold text-on-surface-variant"
+                        >الرئيسية</span
+                    ><span
+                        class="material-symbols-outlined text-[16px] text-outline-variant"
+                        >chevron_left</span
+                    ><span class="text-primary font-bold">التصنيفات</span>
+                </div>
+                <div class="flex items-center gap-space-md">
+                    <div class="relative w-[320px]">
+                        <input
+                            class="w-full h-9 pr-9 pl-space-sm bg-surface-container-low border-[1.5px] border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container transition-all"
+                            placeholder="بحث في المعدات، الأعضاء، السجلات..."
+                            type="text"
+                        /><span
+                            class="material-symbols-outlined absolute right-2.5 top-2 text-[20px] text-secondary"
+                            >search</span
+                        >
+                    </div>
+                    <div class="relative">
+                        <button
+                            class="relative w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-surface-variant bg-surface-container-lowest text-secondary hover:bg-surface-container hover:text-on-surface transition-colors"
+                            title="الإشعارات والعمليات"
+                            type="button"
+                        >
+                            <span class="material-symbols-outlined text-[20px]"
+                                >notifications</span
+                            ><span
+                                class="absolute top-2 left-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"
+                            ></span>
+                        </button>
+                    </div>
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+                    >
+                        <span
+                            class="material-symbols-outlined text-on-primary text-[18px]"
+                            >person</span
+                        >
+                    </div>
+                </div>
+            </header>
+            <main
+                class="relative pt-14 px-space-lg py-space-lg w-full max-w-[1440px] mx-auto min-h-[calc(100vh-56px)] bg-surface"
+            >
+                <div class="flex flex-col w-full space-y-space-lg">
+                    <!-- Page Header Row -->
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-6"
+                    >
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="text-[#FF5A1F] text-[22px] font-bold leading-none"
+                                    >◆</span
+                                >
+                                <h1
+                                    class="font-headline-lg text-[28px] font-semibold text-[#14213D] tracking-tight leading-tight"
+                                >
+                                    التصنيفات
+                                </h1>
+                                <span
+                                    class="font-label-code-sm text-label-code-sm bg-surface-variant text-secondary px-2 py-0.5 rounded font-semibold tracking-wider mr-2"
+                                    >CAT_SCHEMA_v3</span
+                                >
+                            </div>
+                            <p class="font-body-sm text-body-sm text-[#344464]">
+                                إدارة تصنيفات المعدات الرئيسية والفرعية
+                                ومواصفاتها المساحية والميدانية
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center gap-space-sm flex-shrink-0"
+                        >
+                            <button
+                                class="h-[44px] px-5 bg-[#FF5A1F] hover:bg-[#ae3200] text-[#FFFFFF] rounded-lg font-headline-sm text-body-sm font-semibold flex items-center gap-2 transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+                                type="button"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px]"
+                                    >add</span
+                                >
+                                <span>إضافة تصنيف</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Filter Section Card -->
+                    <div
+                        class="bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] p-5 shadow-xs mb-6"
+                    >
+                        <form
+                            class="flex flex-wrap items-end gap-3 w-full"
+                            onsubmit="return false;"
+                        >
+                            <!-- 1. Search Input -->
+                            <div class="flex-1 min-w-[240px] flex flex-col">
+                                <label
+                                    class="font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold mb-1.5 flex items-center gap-1"
+                                >
+                                    <span>بحث</span>
+                                </label>
+                                <div class="relative w-full h-[44px]">
+                                    <input
+                                        class="w-full h-full pr-10 pl-4 bg-[#FFF8F0] border-[1.5px] border-[#E8DFCF] rounded-lg font-body-sm text-body-sm text-[#14213D] placeholder:text-secondary focus:outline-none focus:border-[#FF5A1F] transition-all"
+                                        placeholder="اسم التصنيف..."
+                                        type="text"
+                                    />
+                                    <span
+                                        class="material-symbols-outlined absolute right-3 top-3 text-[20px] text-[#344464] pointer-events-none"
+                                        >search</span
+                                    >
+                                </div>
+                            </div>
+                            <!-- 2. Parent Category Dropdown -->
+                            <div
+                                class="w-full sm:w-[200px] flex flex-col flex-shrink-0"
+                            >
+                                <label
+                                    class="font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold mb-1.5"
+                                >
+                                    <span>التصنيف الأب</span>
+                                </label>
+                                <div class="relative h-[44px]">
+                                    <select
+                                        class="w-full h-full appearance-none bg-[#FFF8F0] border-[1.5px] border-[#E8DFCF] rounded-lg px-3.5 pr-3 pl-8 font-body-sm text-body-sm text-[#14213D] focus:outline-none focus:border-[#FF5A1F] transition-all cursor-pointer"
+                                    >
+                                        <option selected="" value="all">
+                                            الكل
+                                        </option>
+                                        <option value="total_stations">
+                                            محطات رصد متكاملة (Total Stations)
+                                        </option>
+                                        <option value="gnss">
+                                            مستقبلات GNSS / RTK
+                                        </option>
+                                        <option value="levels">
+                                            موازين قامة بصرية ورقمية
+                                        </option>
+                                        <option value="lasers">
+                                            أجهزة المسح بالليزر (LiDAR)
+                                        </option>
+                                        <option value="accessories">
+                                            حوامل ومستلزمات مساحية
+                                        </option>
+                                    </select>
+                                    <span
+                                        class="material-symbols-outlined absolute left-2.5 top-3 text-[18px] text-[#344464] pointer-events-none"
+                                        >expand_more</span
+                                    >
+                                </div>
+                            </div>
+                            <!-- 3. Status Dropdown -->
+                            <div
+                                class="w-full sm:w-[160px] flex flex-col flex-shrink-0"
+                            >
+                                <label
+                                    class="font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold mb-1.5"
+                                >
+                                    <span>الحالة</span>
+                                </label>
+                                <div class="relative h-[44px]">
+                                    <select
+                                        class="w-full h-full appearance-none bg-[#FFF8F0] border-[1.5px] border-[#E8DFCF] rounded-lg px-3.5 pr-3 pl-8 font-body-sm text-body-sm text-[#14213D] focus:outline-none focus:border-[#FF5A1F] transition-all cursor-pointer"
+                                    >
+                                        <option selected="" value="all">
+                                            الكل
+                                        </option>
+                                        <option value="active">مفعّل</option>
+                                        <option value="inactive">معطّل</option>
+                                    </select>
+                                    <span
+                                        class="material-symbols-outlined absolute left-2.5 top-3 text-[18px] text-[#344464] pointer-events-none"
+                                        >expand_more</span
+                                    >
+                                </div>
+                            </div>
+                            <!-- 4. Reset Button -->
+                            <div class="flex-shrink-0">
+                                <button
+                                    class="h-[44px] inline-flex items-center gap-1.5 px-4 bg-transparent hover:bg-[#F5EDDF] text-[#344464] hover:text-[#14213D] rounded-lg font-body-sm text-body-sm font-medium transition-colors cursor-pointer"
+                                    type="button"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[18px]"
+                                        >refresh</span
+                                    >
+                                    <span>مسح الفلاتر</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Cadastral Ticks Metric Divider -->
+                    <div
+                        class="relative w-full py-1 select-none flex items-center justify-between my-2"
+                    >
+                        <div class="absolute inset-0 flex items-center">
+                            <div
+                                class="w-full h-[1px] bg-surface-variant"
+                            ></div>
+                        </div>
+                        <div
+                            class="relative bg-surface px-3 font-label-code-sm text-label-code-sm text-secondary"
+                        >
+                            0.00m
+                        </div>
+                        <div
+                            class="relative bg-surface px-3 font-label-code-sm text-label-code-sm text-secondary"
+                        >
+                            25.00m
+                        </div>
+                        <div
+                            class="relative bg-surface px-3 font-label-code-sm text-label-code-sm text-primary font-bold"
+                        >
+                            ◆ 50.00m المركز المساحي للتصنيفات
+                        </div>
+                        <div
+                            class="relative bg-surface px-3 font-label-code-sm text-label-code-sm text-secondary"
+                        >
+                            75.00m
+                        </div>
+                        <div
+                            class="relative bg-surface px-3 font-label-code-sm text-label-code-sm text-secondary"
+                        >
+                            100.00m
+                        </div>
+                    </div>
+                    <!-- Placeholder Canvas Guide for Categories Tree / Table (Prompt 2/2) -->
+                    <!-- Categories Data Table Card -->
+                    <div
+                        class="w-full bg-[#FFFFFF] border-[1.5px] border-[#E8DFCF] rounded-[12px] overflow-hidden shadow-xs mb-6"
+                    >
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr
+                                        class="bg-[#FBF3E5] border-b border-[#E8DFCF]"
+                                    >
+                                        <th
+                                            class="px-5 py-3.5 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold"
+                                            scope="col"
+                                        >
+                                            التصنيف
+                                        </th>
+                                        <th
+                                            class="px-5 py-3.5 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold"
+                                            scope="col"
+                                        >
+                                            التصنيف الأب
+                                        </th>
+                                        <th
+                                            class="px-5 py-3.5 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold text-center"
+                                            scope="col"
+                                        >
+                                            الترتيب
+                                        </th>
+                                        <th
+                                            class="px-5 py-3.5 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold"
+                                            scope="col"
+                                        >
+                                            الحالة
+                                        </th>
+                                        <th
+                                            class="px-5 py-3.5 font-label-code-md text-label-code-md uppercase tracking-wider text-[#344464] font-bold text-center"
+                                            scope="col"
+                                        >
+                                            الإجراءات
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E8DFCF]">
+                                    <!-- Row 1 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >أجهزة المساحة</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >Survey Instruments</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/survey-instruments</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >1</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#166534] ml-1.5"
+                                                ></span>
+                                                مفعّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 2 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex flex-col gap-0.5 pr-3 border-r-2 border-primary-container"
+                                            >
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >أجهزة قياس المسافات</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >Distance Meters</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/distance-meters</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-1 text-[#14213D] font-medium"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined text-[16px] text-primary"
+                                                    >subdirectory_arrow_left</span
+                                                >
+                                                أجهزة المساحة
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >2</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#166534] ml-1.5"
+                                                ></span>
+                                                مفعّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 3 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >أجهزة تحديد المواقع</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >GNSS/GPS</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/gnss-gps</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >3</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#166534] ml-1.5"
+                                                ></span>
+                                                مفعّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 4 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >ميزان قامة</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >Levels</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/levels</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >4</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#166534] ml-1.5"
+                                                ></span>
+                                                مفعّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 5 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >الدرونز</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >Drones</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/drones</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >5</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#991B1B] ml-1.5"
+                                                ></span>
+                                                معطّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility_off</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- Row 6 -->
+                                    <tr
+                                        class="hover:bg-[#FBF3E5] transition-colors duration-150"
+                                    >
+                                        <td class="px-5 py-3.5">
+                                            <div class="flex flex-col gap-0.5">
+                                                <span
+                                                    class="font-headline-sm text-body-md font-semibold text-[#14213D]"
+                                                    >إكسسوارات</span
+                                                >
+                                                <span
+                                                    class="font-label-code-md text-[12px] text-[#344464]"
+                                                    dir="ltr"
+                                                    >Accessories</span
+                                                >
+                                                <span
+                                                    class="font-label-code-sm text-[11px] text-[#94A3B8]"
+                                                    dir="ltr"
+                                                    >/categories/accessories</span
+                                                >
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-5 py-3.5 font-body-sm text-[14px] text-[#344464]"
+                                        >
+                                            —
+                                        </td>
+                                        <td class="px-5 py-3.5 text-center">
+                                            <span
+                                                class="font-label-code-md text-[14px] font-semibold text-[#14213D]"
+                                                >6</span
+                                            >
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-medium bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]"
+                                            >
+                                                <span
+                                                    class="w-1.5 h-1.5 rounded-full bg-[#166534] ml-1.5"
+                                                ></span>
+                                                مفعّل
+                                            </span>
+                                        </td>
+                                        <td class="px-5 py-3.5">
+                                            <div
+                                                class="flex items-center justify-center gap-2"
+                                            >
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعديل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >edit</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#344464] hover:bg-[#F5EDDF] hover:text-[#14213D] transition-colors"
+                                                    title="تعطيل / تفعيل"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >visibility</span
+                                                    >
+                                                </button>
+                                                <button
+                                                    class="w-8 h-8 rounded-lg flex items-center justify-center text-[#DC2626] hover:bg-[#FEE2E2] transition-colors"
+                                                    title="حذف"
+                                                    type="button"
+                                                >
+                                                    <span
+                                                        class="material-symbols-outlined text-[18px]"
+                                                        >delete</span
+                                                    >
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Bar -->
+                        <div
+                            class="border-t border-[#E8DFCF] px-5 py-4 flex flex-col sm:flex-row justify-between items-center gap-3 bg-[#FFFFFF]"
+                        >
+                            <div
+                                class="font-body-sm text-[14px] text-[#344464]"
+                            >
+                                عرض
+                                <span class="font-semibold text-[#14213D]"
+                                    >1-6</span
+                                >
+                                من
+                                <span class="font-semibold text-[#14213D]"
+                                    >24</span
+                                >
+                                تصنيف
+                            </div>
+                            <div class="flex items-center gap-1.5 select-none">
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    title="البداية"
+                                    type="button"
+                                >
+                                    «
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    title="السابق"
+                                    type="button"
+                                >
+                                    ‹
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg bg-[#FF5A1F] text-[#FFFFFF] font-bold shadow-xs"
+                                    type="button"
+                                >
+                                    1
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    type="button"
+                                >
+                                    2
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    type="button"
+                                >
+                                    3
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    type="button"
+                                >
+                                    4
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    title="التالي"
+                                    type="button"
+                                >
+                                    ›
+                                </button>
+                                <button
+                                    class="w-9 h-9 flex items-center justify-center rounded-lg border-[1.5px] border-[#E8DFCF] bg-[#FFFFFF] text-[#344464] hover:bg-[#F5EDDF] transition-colors font-semibold"
+                                    title="النهاية"
+                                    type="button"
+                                >
+                                    »
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Empty State Reference Card -->
+                    <div
+                        class="w-full bg-[#FFFFFF] border-[1.5px] border-dashed border-[#E8DFCF] rounded-[12px] p-12 text-center flex flex-col items-center justify-center gap-3 relative"
+                    >
+                        <span
+                            class="font-label-code-sm text-[11px] uppercase tracking-wider text-[#344464] bg-[#FBF3E5] px-3 py-1 rounded-full border border-[#E8DFCF] font-semibold mb-2"
+                        >
+                            معاينة حالة عدم وجود بيانات (Empty State Reference)
+                        </span>
+                        <div
+                            class="w-[72px] h-[72px] rounded-full bg-[#FBF3E5] border border-[#E8DFCF] flex items-center justify-center text-[#E8DFCF]"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[48px] text-[#ae3200]/40"
+                                >category</span
+                            >
+                        </div>
+                        <h3
+                            class="font-headline-sm text-[18px] font-bold text-[#344464] mt-1"
+                        >
+                            لا توجد تصنيفات
+                        </h3>
+                        <p
+                            class="font-body-sm text-[14px] text-[#94A3B8] max-w-md"
+                        >
+                            ابدأ بإضافة أول تصنيف للمعدات المساحية لتنظيم
+                            الكتالوج
+                        </p>
+                        <button
+                            class="h-10 px-5 bg-[#FF5A1F] hover:bg-[#ae3200] text-[#FFFFFF] rounded-lg font-headline-sm text-body-sm font-semibold flex items-center gap-2 transition-all shadow-sm active:scale-[0.98] cursor-pointer mt-2"
+                            type="button"
+                        >
+                            <span class="material-symbols-outlined text-[18px]"
+                                >add</span
+                            >
+                            <span>إضافة تصنيف</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>

@@ -1,14 +1,23 @@
-export type User = {
-    id: number;
+export type AccountTypeValue = 'individual' | 'organization';
+
+export type AccountUser = {
+    public_id: string;
+    email: string;
+    account_type: AccountTypeValue;
+};
+
+export type AdminUser = {
     name: string;
     email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
+    roles: string[];
 };
 
 export type Auth = {
-    user: User;
+    user: AccountUser | null;
+    admin: AdminUser | null;
+};
+
+export type Flash = {
+    success: string | null;
+    error: string | null;
 };
