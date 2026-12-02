@@ -131,7 +131,7 @@ onMounted(async () => {
 const highlights = [
     { icon: 'add_circle', title: 'أضف معداتك', caption: 'توتال ستيشن' },
     { icon: 'verified', title: 'معايرة موثقة', caption: 'حسابات معتمدة' },
-    { icon: 'engineering', title: 'شبكة مهندسين', caption: '٢٧ محافظة' },
+    { icon: 'engineering', title: 'شبكة مهندسين', caption: '27 محافظة' },
     { icon: 'shield', title: 'تواصل مباشر', caption: 'عبر واتساب' },
 ];
 </script>
