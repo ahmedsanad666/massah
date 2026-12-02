@@ -7,6 +7,8 @@ namespace Modules\Catalog\Data\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Listings\Data\Models\EquipmentListing;
 
 /**
  * @property int $id
@@ -30,6 +32,17 @@ class EquipmentBrand extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * WHY: A read across modules. Delete checks this before the database
+     * would silently null brand_id on live listings.
+     *
+     * @return HasMany<EquipmentListing, $this>
+     */
+    public function listings(): HasMany
+    {
+        return $this->hasMany(EquipmentListing::class, 'brand_id');
     }
 
     /**

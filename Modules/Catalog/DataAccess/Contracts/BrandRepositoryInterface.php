@@ -21,6 +21,13 @@ interface BrandRepositoryInterface extends RepositoryInterface
     public function listOrdered(): Collection;
 
     /**
+     * Every brand with a listings_count column, for the admin table.
+     *
+     * @return Collection<int, EquipmentBrand>
+     */
+    public function listOrderedWithListingsCount(): Collection;
+
+    /**
      * @return Collection<int, EquipmentBrand>
      */
     public function listActive(): Collection;

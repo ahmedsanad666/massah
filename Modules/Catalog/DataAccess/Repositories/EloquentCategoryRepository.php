@@ -26,6 +26,16 @@ final class EloquentCategoryRepository implements CategoryRepositoryInterface
         return EquipmentCategory::query()->ordered()->get();
     }
 
+    public function listOrderedWithParent(): Collection
+    {
+        // WHY: withCount adds listings_count in the same query, so the admin tree has no N+1.
+        return EquipmentCategory::query()
+            ->with('parent')
+            ->withCount('listings')
+            ->ordered()
+            ->get();
+    }
+
     public function listActive(): Collection
     {
         return EquipmentCategory::query()->active()->ordered()->get();
