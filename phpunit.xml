@@ -16,6 +16,9 @@
             <directory>Modules/Admins/tests</directory>
             <directory>Modules/Accounts/tests</directory>
             <directory>Modules/Listings/tests</directory>
+            <directory>Modules/Settings/tests</directory>
+            <directory>Modules/Core/tests</directory>
+            <directory>Modules/Auth/tests</directory>
         </testsuite>
     </testsuites>
     <source>

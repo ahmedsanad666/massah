@@ -3,9 +3,12 @@
 use App\Providers\AppServiceProvider;
 use Modules\Accounts\AccountsServiceProvider;
 use Modules\Admins\AdminsServiceProvider;
+use Modules\Auth\AuthServiceProvider;
 use Modules\Catalog\CatalogServiceProvider;
 use Modules\Core\CoreServiceProvider;
+use Modules\Dashboard\DashboardServiceProvider;
 use Modules\Listings\ListingsServiceProvider;
+use Modules\Settings\SettingsServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -14,4 +17,7 @@ return [
     AdminsServiceProvider::class,
     AccountsServiceProvider::class,
     ListingsServiceProvider::class,
+    SettingsServiceProvider::class,
+    AuthServiceProvider::class,
+    DashboardServiceProvider::class,
 ];
