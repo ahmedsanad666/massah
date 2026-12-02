@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cables & Chargers / Battery -->
+  <rect x="6" y="2" width="12" height="20" rx="2"/>
+  <line x1="10" y1="2" x2="10" y2="0.5"/>
+  <line x1="14" y1="2" x2="14" y2="0.5"/>
+  <rect x="8" y="12" width="8" height="8" rx="1" fill="currentColor" opacity="0.15"/>
+  <line x1="12" y1="14" x2="12" y2="18"/>
+  <line x1="10" y1="16" x2="14" y2="16"/>
+  <path d="M13 7 L11 10.5 h2.5 L11 15" stroke-width="1.5"/>
+</svg>

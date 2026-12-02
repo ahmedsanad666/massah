@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none">
+  <!-- Survey Drone -->
+  <!-- Body -->
+  <rect x="60" y="40" width="40" height="24" rx="6" fill="currentColor"/>
+  <!-- Camera/sensor underneath -->
+  <rect x="72" y="64" width="16" height="10" rx="3" fill="currentColor" opacity="0.7"/>
+  <circle cx="80" cy="78" r="4" fill="currentColor" opacity="0.5"/>
+  <!-- Arms -->
+  <line x1="60" y1="48" x2="25" y2="30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="48" x2="135" y2="30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="56" x2="25" y2="70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="56" x2="135" y2="70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <!-- Motors -->
+  <circle cx="25" cy="30" r="5" fill="currentColor"/>
+  <circle cx="135" cy="30" r="5" fill="currentColor"/>
+  <circle cx="25" cy="70" r="5" fill="currentColor"/>
+  <circle cx="135" cy="70" r="5" fill="currentColor"/>
+  <!-- Propellers -->
+  <ellipse cx="25" cy="30" rx="18" ry="4" fill="currentColor" opacity="0.3"/>
+  <ellipse cx="135" cy="30" rx="18" ry="4" fill="currentColor" opacity="0.3"/>
+  <ellipse cx="25" cy="70" rx="18" ry="4" fill="currentColor" opacity="0.3"/>
+  <ellipse cx="135" cy="70" rx="18" ry="4" fill="currentColor" opacity="0.3"/>
+  <!-- Landing gear -->
+  <line x1="68" y1="64" x2="65" y2="80" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="92" y1="64" x2="95" y2="80" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="62" y1="80" x2="68" y2="80" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="92" y1="80" x2="98" y2="80" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- GPS antenna -->
+  <line x1="80" y1="40" x2="80" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="80" cy="30" r="3" fill="currentColor" opacity="0.6"/>
+</svg>

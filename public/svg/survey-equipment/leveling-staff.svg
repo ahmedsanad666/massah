@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 180" fill="none">
+  <!-- Leveling Staff / Rod (قامة) -->
+  <!-- Main staff body -->
+  <rect x="14" y="5" width="12" height="170" rx="2" fill="currentColor" opacity="0.3"/>
+  <rect x="14" y="5" width="12" height="170" rx="2" stroke="currentColor" stroke-width="2"/>
+  <!-- Measurement markings -->
+  <line x1="14" y1="20" x2="26" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+  <line x1="14" y1="35" x2="22" y2="35" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <line x1="14" y1="50" x2="26" y2="50" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+  <line x1="14" y1="65" x2="22" y2="65" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <line x1="14" y1="80" x2="26" y2="80" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+  <line x1="14" y1="95" x2="22" y2="95" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <line x1="14" y1="110" x2="26" y2="110" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+  <line x1="14" y1="125" x2="22" y2="125" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <line x1="14" y1="140" x2="26" y2="140" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+  <line x1="14" y1="155" x2="22" y2="155" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+  <!-- E-pattern marks (classic leveling rod) -->
+  <rect x="16" y="22" width="8" height="12" rx="1" fill="currentColor" opacity="0.5"/>
+  <rect x="16" y="52" width="8" height="12" rx="1" fill="currentColor" opacity="0.5"/>
+  <rect x="16" y="82" width="8" height="12" rx="1" fill="currentColor" opacity="0.5"/>
+  <rect x="16" y="112" width="8" height="12" rx="1" fill="currentColor" opacity="0.5"/>
+  <rect x="16" y="142" width="8" height="12" rx="1" fill="currentColor" opacity="0.5"/>
+  <!-- Top cap -->
+  <rect x="12" y="3" width="16" height="5" rx="2" fill="currentColor"/>
+  <!-- Bottom foot -->
+  <rect x="10" y="173" width="20" height="4" rx="1" fill="currentColor"/>
+</svg>

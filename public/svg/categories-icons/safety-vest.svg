@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Safety Vest / ملابس أمان -->
+  <path d="M6 3 L4 6 L2 10 L4 22 L10 22 L10 12 L14 12 L14 22 L20 22 L22 10 L20 6 L18 3"/>
+  <path d="M6 3 Q9 1 12 2 Q15 1 18 3"/>
+  <line x1="4" y1="14" x2="10" y2="14" opacity="0.4"/>
+  <line x1="14" y1="14" x2="20" y2="14" opacity="0.4"/>
+  <line x1="4" y1="18" x2="10" y2="18" opacity="0.4"/>
+  <line x1="14" y1="18" x2="20" y2="18" opacity="0.4"/>
+  <path d="M10 3 V12 M14 3 V12" opacity="0.3"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 150" fill="none">
+  <!-- Survey Stake with Flag -->
+  <!-- Stake pole -->
+  <line x1="15" y1="10" x2="15" y2="148" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pointed bottom -->
+  <path d="M15 148 L11 150 L19 150 Z" fill="currentColor"/>
+  <!-- Flag -->
+  <path d="M15 10 L45 20 L15 35 Z" fill="currentColor" opacity="0.5"/>
+  <path d="M15 10 L45 20 L15 35 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+  <!-- Striping on pole (alternating) -->
+  <rect x="12" y="45" width="6" height="12" fill="currentColor" opacity="0.5"/>
+  <rect x="12" y="69" width="6" height="12" fill="currentColor" opacity="0.5"/>
+  <rect x="12" y="93" width="6" height="12" fill="currentColor" opacity="0.5"/>
+  <rect x="12" y="117" width="6" height="12" fill="currentColor" opacity="0.5"/>
+</svg>
