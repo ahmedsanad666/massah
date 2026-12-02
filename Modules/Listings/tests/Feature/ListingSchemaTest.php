@@ -127,6 +127,7 @@ final class ListingSchemaTest extends TestCase
             'slug' => 'total-stations',
             'is_active' => true,
             'sort_order' => 1,
+            'icon' => 'compass',
         ]);
     }
 

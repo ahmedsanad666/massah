@@ -19,6 +19,10 @@ use Modules\Listings\Data\Enums\DealType;
 use Modules\Listings\Data\Enums\ListingCondition;
 use Modules\Listings\Data\Enums\ListingDirection;
 use Modules\Listings\Data\Enums\ListingStatus;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * @property int $id
@@ -73,9 +77,18 @@ use Modules\Listings\Data\Enums\ListingStatus;
     'published_at',
     'content_updated_at',
 ])]
-class EquipmentListing extends Model
+class EquipmentListing extends Model implements HasMedia
 {
+    use InteractsWithMedia;
     use SoftDeletes;
+
+    public const PHOTOS = 'photos';
+
+    // WHY: One number for the collection limit, the validation and the Action, so they cannot drift apart.
+    public const PHOTO_LIMIT = 10;
+
+    /** @var list<string> */
+    private const IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
     protected $table = 'equipment_listings';
 
@@ -147,5 +160,28 @@ class EquipmentListing extends Model
     public function moderatedBy(): BelongsTo
     {
         return $this->belongsTo(Admin::class, 'moderated_by_admin_id');
+    }
+
+    public function registerMediaCollections(): void
+    {
+        // WARNING: onlyKeepLatest silently deletes the oldest photo past the limit.
+        // AddListingPhotosAction rejects the upload first, so this is only a safety net.
+        $this->addMediaCollection(self::PHOTOS)
+            ->acceptsMimeTypes(self::IMAGE_MIME_TYPES)
+            ->onlyKeepLatest(self::PHOTO_LIMIT);
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        // WHY: nonQueued writes the thumb during the upload. Shared hosting has no queue worker.
+        $this->addMediaConversion('thumb')
+            ->performOnCollections(self::PHOTOS)
+            ->nonQueued()
+            ->fit(Fit::Crop, 300, 300);
+
+        $this->addMediaConversion('medium')
+            ->performOnCollections(self::PHOTOS)
+            ->nonQueued()
+            ->fit(Fit::Contain, 800, 600);
     }
 }
