@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Modules\Listings\DataAccess\Repositories;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Listings\Business\DTOs\ListingFiltersData;
+use Modules\Listings\Data\Enums\ListingStatus;
 use Modules\Listings\Data\Enums\TrashedFilter;
 use Modules\Listings\Data\Models\EquipmentListing;
 use Modules\Listings\DataAccess\Contracts\ListingRepositoryInterface;
@@ -98,6 +100,42 @@ final class EloquentListingRepository implements ListingRepositoryInterface
             ->orderByDesc('id')
             ->paginate($perPage)
             ->withQueryString();
+    }
+
+    public function getLatestActive(int $limit = 6): Collection
+    {
+        // WHY: Load the photos collection and pick the first in the mapper.
+        // A limit() inside eager load caps the whole query, not one photo per listing.
+        return $this->activePublished()
+            ->with([
+                'account.organizationProfile',
+                'account.individualProfile',
+                'category',
+                'brand',
+                'governorate',
+                'media',
+            ])
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function countActive(): int
+    {
+        return $this->activePublished()->count();
+    }
+
+    /**
+     * @return Builder<EquipmentListing>
+     */
+    private function activePublished(): Builder
+    {
+        return EquipmentListing::query()
+            ->where('status', ListingStatus::Active)
+            ->whereNotNull('published_at')
+            // WHY: A soft-deleted seller loads as null, and the public card needs the seller.
+            ->whereHas('account');
     }
 
     /**

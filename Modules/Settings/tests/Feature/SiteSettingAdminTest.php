@@ -170,8 +170,10 @@ final class SiteSettingAdminTest extends TestCase
         $this->assertSame('مساحة', $query->get(SettingKey::SiteNameAr));
         $this->assertSame('مساحة', $query->forPublicBrand()['name_ar']);
         $this->assertNull($query->forPublicBrand()['logo_url']);
+        $this->assertSame('مساحة — سوق معدات المساحة في مصر', $query->forPublicSeo()['title']);
         $this->assertTrue(Cache::has(SettingsQueryService::CACHE_KEY));
         $this->assertTrue(Cache::has(SettingsQueryService::BRAND_CACHE_KEY));
+        $this->assertTrue(Cache::has(SettingsQueryService::SEO_CACHE_KEY));
 
         $this->actingAs($this->superAdmin(), 'admin')
             ->post(route('admin.settings.update'), $this->payload(['site_name_ar' => 'مساحة الجديدة']))
@@ -179,6 +181,7 @@ final class SiteSettingAdminTest extends TestCase
 
         $this->assertFalse(Cache::has(SettingsQueryService::CACHE_KEY));
         $this->assertFalse(Cache::has(SettingsQueryService::BRAND_CACHE_KEY));
+        $this->assertFalse(Cache::has(SettingsQueryService::SEO_CACHE_KEY));
         $this->assertSame('مساحة الجديدة', $query->get(SettingKey::SiteNameAr));
         $this->assertSame('مساحة الجديدة', $query->forPublicBrand()['name_ar']);
     }

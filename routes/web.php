@@ -1,5 +1,3 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-Route::inertia('/', 'Public/Home')->name('home');
+// Public pages are registered by their modules. The homepage lives in Listings.

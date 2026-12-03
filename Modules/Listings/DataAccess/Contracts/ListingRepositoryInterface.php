@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Listings\DataAccess\Contracts;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Core\Contracts\RepositoryInterface;
 use Modules\Listings\Business\DTOs\ListingFiltersData;
@@ -37,4 +38,13 @@ interface ListingRepositoryInterface extends RepositoryInterface
      * @return LengthAwarePaginator<int, EquipmentListing>
      */
     public function paginateFiltered(ListingFiltersData $filters, int $perPage = 15): LengthAwarePaginator;
+
+    /**
+     * Newest published, active listings for the public homepage.
+     *
+     * @return Collection<int, EquipmentListing>
+     */
+    public function getLatestActive(int $limit = 6): Collection;
+
+    public function countActive(): int;
 }

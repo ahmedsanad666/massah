@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Catalog\Data\Models\Governorate;
 use Modules\Catalog\DataAccess\Contracts\GovernorateRepositoryInterface;
+use Modules\Listings\Data\Enums\ListingStatus;
 
 final class EloquentGovernorateRepository implements GovernorateRepositoryInterface
 {
@@ -35,6 +36,16 @@ final class EloquentGovernorateRepository implements GovernorateRepositoryInterf
     public function listActive(): Collection
     {
         return Governorate::query()->active()->ordered()->get();
+    }
+
+    public function countWithListings(): int
+    {
+        return Governorate::query()
+            ->active()
+            ->whereHas('listings', fn ($query) => $query
+                ->where('status', ListingStatus::Active)
+                ->whereNotNull('published_at'))
+            ->count();
     }
 
     public function create(array $attributes): Governorate
