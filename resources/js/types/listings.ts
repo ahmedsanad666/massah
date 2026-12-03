@@ -14,12 +14,29 @@ export type ListingPhoto = {
     position: number;
 };
 
+// One accessory on a listing, with the quantity from the pivot table.
+export type ListingAccessory = {
+    id: number;
+    name_ar: string;
+    name_en: string;
+    quantity: number;
+};
+
 // One row of the admin listings table (matches ListingResource).
 export type ListingItem = {
     public_id: string;
     slug: string;
     title: string;
+    // Display name: the catalog model when set, otherwise the free-text "other".
     model_name: string | null;
+    model_id: number | null;
+    model_other: string | null;
+    // Present only for admins who can view listings; never part of a public response.
+    serial_number?: string | null;
+    has_calibration_certificate: boolean;
+    has_warranty: boolean;
+    // Loaded on the edit page only.
+    accessories?: ListingAccessory[];
     description: string | null;
     seo_description: string | null;
     direction: ListingDirection;
@@ -83,6 +100,13 @@ export type ListingCategoryOption = {
 export type ListingOptions = {
     categories: ListingCategoryOption[];
     brands: { id: number; name: string }[];
+    models: {
+        id: number;
+        name: string;
+        brand_id: number;
+        category_id: number;
+    }[];
+    accessories: { id: number; name_ar: string; name_en: string }[];
     governorates: { id: number; name_ar: string; name_en: string }[];
     directions: ListingDirection[];
     deal_types: ListingDealType[];
@@ -132,14 +156,19 @@ export type ListingFormData = {
     deal_type: ListingDealType | '';
     category_id: number | '';
     brand_id: number | '';
-    model_name: string;
+    model_id: number | '';
+    model_other: string;
+    serial_number: string;
     title: string;
     description: string;
     seo_description: string;
     condition: ListingCondition | '';
     manufacture_year: number | '';
+    has_calibration_certificate: boolean;
+    has_warranty: boolean;
     governorate_id: number | '';
     whatsapp_number: string;
+    accessories: { id: number; quantity: number }[];
     photos: File[];
 };
 

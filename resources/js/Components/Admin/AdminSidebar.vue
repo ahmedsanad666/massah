@@ -94,6 +94,24 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 href: '/admin/brands',
             },
             {
+                key: 'models',
+                label: 'الموديلات',
+                icon: 'deployed_code',
+                href: '/admin/models',
+            },
+            {
+                key: 'accessories',
+                label: 'الملحقات',
+                icon: 'extension',
+                href: '/admin/accessories',
+            },
+            {
+                key: 'calibration-centers',
+                label: 'مراكز المعايرة',
+                icon: 'compass_calibration',
+                href: '/admin/calibration-centers',
+            },
+            {
                 key: 'governorates',
                 label: 'المحافظات ومواقع العمل',
                 icon: 'map',

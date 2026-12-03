@@ -171,12 +171,6 @@ onBeforeUnmount(() => {
                 <p class="truncate text-body-md font-semibold text-ink">
                     {{ selected.display_name }}
                 </p>
-                <p
-                    class="w-fit max-w-full truncate text-body-sm text-ink-muted"
-                    dir="ltr"
-                >
-                    {{ selected.email }}
-                </p>
             </div>
             <span
                 class="shrink-0 rounded-full border border-sand-tint bg-surface px-2.5 py-0.5 text-label-code-md text-ink-muted"
@@ -209,7 +203,7 @@ onBeforeUnmount(() => {
                     aria-autocomplete="list"
                     :aria-expanded="open"
                     :aria-controls="`${id}-list`"
-                    placeholder="ابحث بالاسم أو البريد الإلكتروني..."
+                    placeholder="ابحث باسم الحساب..."
                     :class="[inputClass(error), 'ps-11']"
                     @input="onInput"
                     @keydown="onKeydown"
@@ -256,12 +250,6 @@ onBeforeUnmount(() => {
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-body-md font-semibold text-ink">
                             {{ account.display_name }}
-                        </p>
-                        <p
-                            class="w-fit max-w-full truncate text-body-sm text-ink-muted"
-                            dir="ltr"
-                        >
-                            {{ account.email }}
                         </p>
                     </div>
                     <span class="shrink-0 text-label-code-md text-ink-muted">

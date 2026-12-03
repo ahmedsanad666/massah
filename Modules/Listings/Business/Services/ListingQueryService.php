@@ -7,9 +7,11 @@ namespace Modules\Listings\Business\Services;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Accounts\DataAccess\Contracts\AccountRepositoryInterface;
 use Modules\Catalog\Data\Models\EquipmentCategory;
+use Modules\Catalog\DataAccess\Contracts\AccessoryRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\BrandRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\CategoryRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\GovernorateRepositoryInterface;
+use Modules\Catalog\DataAccess\Contracts\ModelRepositoryInterface;
 use Modules\Listings\Business\DTOs\ListingFiltersData;
 use Modules\Listings\Data\Enums\DealType;
 use Modules\Listings\Data\Enums\ListingCondition;
@@ -29,6 +31,8 @@ final class ListingQueryService
         private readonly ListingRepositoryInterface $listings,
         private readonly CategoryRepositoryInterface $categories,
         private readonly BrandRepositoryInterface $brands,
+        private readonly ModelRepositoryInterface $models,
+        private readonly AccessoryRepositoryInterface $accessories,
         private readonly GovernorateRepositoryInterface $governorates,
         private readonly AccountRepositoryInterface $accounts,
     ) {}
@@ -52,6 +56,8 @@ final class ListingQueryService
             'account.organizationProfile',
             'category',
             'brand',
+            'model',
+            'accessories',
             'governorate',
             'media',
         ]);
@@ -63,6 +69,8 @@ final class ListingQueryService
      * @return array{
      *     categories: list<array{id: int, label: string, depth: int}>,
      *     brands: list<array{id: int, name: string}>,
+     *     models: list<array{id: int, name: string, brand_id: int, category_id: int}>,
+     *     accessories: list<array{id: int, name_ar: string, name_en: string}>,
      *     governorates: list<array{id: int, name_ar: string, name_en: string}>,
      *     directions: list<string>,
      *     deal_types: list<string>,
@@ -79,6 +87,28 @@ final class ListingQueryService
             $brands[] = ['id' => $brand->id, 'name' => $brand->name];
         }
 
+        // WHY: The form filters models by the chosen brand in the browser, so it gets every active model once.
+        $models = [];
+
+        foreach ($this->models->listActive() as $model) {
+            $models[] = [
+                'id' => $model->id,
+                'name' => $model->name,
+                'brand_id' => $model->brand_id,
+                'category_id' => $model->category_id,
+            ];
+        }
+
+        $accessories = [];
+
+        foreach ($this->accessories->listActive() as $accessory) {
+            $accessories[] = [
+                'id' => $accessory->id,
+                'name_ar' => $accessory->name_ar,
+                'name_en' => $accessory->name_en,
+            ];
+        }
+
         $governorates = [];
 
         foreach ($this->governorates->listActive() as $governorate) {
@@ -92,6 +122,8 @@ final class ListingQueryService
         return [
             'categories' => $this->categoryOptions(),
             'brands' => $brands,
+            'models' => $models,
+            'accessories' => $accessories,
             'governorates' => $governorates,
             'directions' => array_column(ListingDirection::cases(), 'value'),
             'deal_types' => array_column(DealType::cases(), 'value'),

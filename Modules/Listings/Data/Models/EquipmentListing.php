@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace Modules\Listings\Data\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Admins\Data\Models\Admin;
+use Modules\Catalog\Data\Models\Accessory;
 use Modules\Catalog\Data\Models\EquipmentBrand;
 use Modules\Catalog\Data\Models\EquipmentCategory;
+use Modules\Catalog\Data\Models\EquipmentModel;
 use Modules\Catalog\Data\Models\Governorate;
 use Modules\Listings\Data\Enums\DealType;
 use Modules\Listings\Data\Enums\ListingCondition;
@@ -33,7 +37,11 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property DealType $deal_type
  * @property int $category_id
  * @property int|null $brand_id
- * @property string|null $model_name
+ * @property int|null $model_id
+ * @property string|null $model_other
+ * @property string|null $serial_number
+ * @property bool $has_calibration_certificate
+ * @property bool $has_warranty
  * @property string $title
  * @property string|null $description
  * @property string|null $seo_description
@@ -52,6 +60,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property-read Account $account
  * @property-read EquipmentCategory $category
  * @property-read EquipmentBrand|null $brand
+ * @property-read EquipmentModel|null $model
+ * @property-read Collection<int, Accessory> $accessories
  * @property-read Governorate $governorate
  * @property-read Admin|null $moderatedBy
  */
@@ -63,12 +73,16 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
     'deal_type',
     'category_id',
     'brand_id',
-    'model_name',
+    'model_id',
+    'model_other',
+    'serial_number',
     'title',
     'description',
     'seo_description',
     'condition',
     'manufacture_year',
+    'has_calibration_certificate',
+    'has_warranty',
     'governorate_id',
     'whatsapp_number',
     'status',
@@ -114,6 +128,8 @@ class EquipmentListing extends Model implements HasMedia
             'deal_type' => DealType::class,
             'condition' => ListingCondition::class,
             'manufacture_year' => 'integer',
+            'has_calibration_certificate' => 'boolean',
+            'has_warranty' => 'boolean',
             'status' => ListingStatus::class,
             'published_at' => 'datetime',
             'content_updated_at' => 'datetime',
@@ -142,6 +158,27 @@ class EquipmentListing extends Model implements HasMedia
     public function brand(): BelongsTo
     {
         return $this->belongsTo(EquipmentBrand::class, 'brand_id');
+    }
+
+    /**
+     * @return BelongsTo<EquipmentModel, $this>
+     */
+    public function model(): BelongsTo
+    {
+        return $this->belongsTo(EquipmentModel::class, 'model_id');
+    }
+
+    /**
+     * WHY: Many-to-many with a quantity on the pivot (2 batteries, 1 tripod).
+     *
+     * @return BelongsToMany<Accessory, $this, ListingAccessory>
+     */
+    public function accessories(): BelongsToMany
+    {
+        return $this->belongsToMany(Accessory::class, 'equipment_listing_accessory', 'listing_id', 'accessory_id')
+            ->using(ListingAccessory::class)
+            ->withPivot('quantity')
+            ->withTimestamps();
     }
 
     /**

@@ -95,7 +95,7 @@ flowchart LR
 | **Data access**    | `{Noun}RepositoryInterface` + `Eloquent{Noun}Repository`   | Reads and writes data only; no side effects or events            |
 | **Data**           | Models, backed enums, migrations, seeders, factories       | No business logic in models                                      |
 
-**Modules:** `Core` (shared contracts, used by all) · `Auth` · `Accounts` · `Catalog` · `Listings` · `Admins` · `Settings` · `Dashboard`
+**Modules:** `Core` (shared contracts, used by all) · `Auth` · `Accounts` · `Catalog` · `Listings` · `Calibration` · `Admins` · `Settings` · `Dashboard`
 
 **Key design decisions**
 
@@ -221,7 +221,7 @@ php artisan test       # tests only
 massah/
 ├── Modules/                    # Business modules (modular monolith)
 │   ├── Core/                   #   shared contracts, Permission enum
-│   ├── Catalog/                #   categories, brands, governorates
+│   ├── Catalog/                #   categories, brands, models, accessories, governorates
 │   ├── Admins/                 #   admin users, roles, permissions, audit log
 │   └── {Module}/
 │       ├── Presentation/       #   controllers, requests, resources, routes
@@ -252,12 +252,13 @@ massah/
     - [x] Base layouts (Auth, Admin, Public) and RTL design system
 - [x] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
 - [ ] **Phase 3 — Admin core** _(in progress)_
-    - [x] Catalog CRUD (categories, brands)
+    - [x] Catalog CRUD (categories, brands, equipment models, accessories)
+    - [x] Calibration centers directory (admin)
     - [x] Site settings
     - [ ] Dashboard stats (layout shell in place)
 - [ ] **Phase 4 — Listings and users** _(in progress)_
     - [x] Admin listing management backend: create/edit, moderation, soft delete and restore, photo upload/reorder/remove
-    - [ ] Admin listing pages (Vue)
+    - [x] Admin listing pages (Vue), with catalog models, accessories, serial number and warranty / calibration flags
     - [ ] Account verification, roles UI, activity log viewer
 - [ ] **Phase 5 — Public site:** home page, search and filters, listing detail, profiles
 - [ ] **Phase 6 — SEO and polish:** SSR, JSON-LD, Open Graph, sitemap, caching

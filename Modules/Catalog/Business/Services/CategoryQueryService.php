@@ -49,6 +49,42 @@ final class CategoryQueryService
     }
 
     /**
+     * Active categories as an indented flat list, for selects (a child under an inactive parent is left out).
+     *
+     * @return list<array{id: int, label: string, depth: int}>
+     */
+    public function activeOptions(): array
+    {
+        /** @var array<int, list<EquipmentCategory>> $byParent */
+        $byParent = [];
+
+        foreach ($this->categories->listActive() as $category) {
+            $byParent[$category->parent_id ?? 0][] = $category;
+        }
+
+        return $this->walk($byParent, 0, 0);
+    }
+
+    /**
+     * @param  array<int, list<EquipmentCategory>>  $byParent
+     * @return list<array{id: int, label: string, depth: int}>
+     */
+    private function walk(array $byParent, int $parentId, int $depth): array
+    {
+        $options = [];
+
+        foreach ($byParent[$parentId] ?? [] as $category) {
+            $options[] = ['id' => $category->id, 'label' => $category->name_ar, 'depth' => $depth];
+
+            foreach ($this->walk($byParent, $category->id, $depth + 1) as $child) {
+                $options[] = $child;
+            }
+        }
+
+        return $options;
+    }
+
+    /**
      * @return list<string>
      */
     public function iconKeys(): array

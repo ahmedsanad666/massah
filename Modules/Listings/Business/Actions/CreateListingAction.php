@@ -7,6 +7,7 @@ namespace Modules\Listings\Business\Actions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Modules\Accounts\DataAccess\Contracts\AccountRepositoryInterface;
+use Modules\Catalog\Business\Actions\FindOrCreateModelAction;
 use Modules\Listings\Business\DTOs\AddListingPhotosData;
 use Modules\Listings\Business\DTOs\CreateListingData;
 use Modules\Listings\Business\Events\ListingPublished;
@@ -21,6 +22,7 @@ final class CreateListingAction
         private readonly ListingRepositoryInterface $listings,
         private readonly AccountRepositoryInterface $accounts,
         private readonly AddListingPhotosAction $addPhotos,
+        private readonly FindOrCreateModelAction $findOrCreateModel,
     ) {}
 
     public function execute(CreateListingData $data): EquipmentListing
@@ -45,12 +47,15 @@ final class CreateListingAction
                 'deal_type' => $data->dealType,
                 'category_id' => $data->categoryId,
                 'brand_id' => $data->brandId,
-                'model_name' => $data->modelName,
+                ...$this->modelFields($data),
+                'serial_number' => $data->serialNumber,
                 'title' => $data->title,
                 'description' => $data->description,
                 'seo_description' => $data->seoDescription,
                 'condition' => $data->condition,
                 'manufacture_year' => $data->manufactureYear,
+                'has_calibration_certificate' => $data->hasCalibrationCertificate,
+                'has_warranty' => $data->hasWarranty,
                 'governorate_id' => $data->governorateId,
                 'whatsapp_number' => $data->whatsappNumber,
                 'status' => $data->status,
@@ -58,6 +63,8 @@ final class CreateListingAction
                 'published_at' => $isActive ? $now : null,
                 'content_updated_at' => $now,
             ]);
+
+            $this->listings->syncAccessories($listing, $data->accessories);
 
             $this->addPhotos->execute($listing, new AddListingPhotosData($data->photos));
 
@@ -70,6 +77,24 @@ final class CreateListingAction
         }
 
         return $listing;
+    }
+
+    /**
+     * Typed model text becomes a catalog model under the listing's brand, so the next listing can pick it.
+     * WHY: Runs inside the listing transaction, so a rolled-back listing never leaves a model behind.
+     *
+     * @return array{model_id: ?int, model_other: ?string}
+     */
+    private function modelFields(CreateListingData $data): array
+    {
+        // WHY: A model belongs to a brand, so text without a brand stays as free text.
+        if ($data->brandId === null || $data->modelId !== null || $data->modelOther === null) {
+            return ['model_id' => $data->modelId, 'model_other' => $data->modelOther];
+        }
+
+        $model = $this->findOrCreateModel->execute($data->brandId, $data->categoryId, $data->modelOther);
+
+        return ['model_id' => $model->id, 'model_other' => null];
     }
 
     private function uniqueSlug(string $title): string
