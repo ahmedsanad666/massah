@@ -134,12 +134,16 @@ final class AccessoryAdminTest extends TestCase
         $this->assertGreaterThan(0, $count);
 
         $first = Accessory::query()->firstOrFail();
-        $first->update(['is_active' => false]);
+        $first->update(['name_ar' => 'اسم معدّل', 'name_en' => 'Renamed', 'sort_order' => 99, 'is_active' => false]);
 
         $this->seed(AccessorySeeder::class);
 
         $this->assertSame($count, Accessory::query()->count());
-        $this->assertFalse($first->refresh()->is_active);
+        $first->refresh();
+        $this->assertSame('اسم معدّل', $first->name_ar);
+        $this->assertSame('Renamed', $first->name_en);
+        $this->assertSame(99, $first->sort_order);
+        $this->assertFalse($first->is_active);
     }
 
     // --------------------------------------------------------------- helpers
