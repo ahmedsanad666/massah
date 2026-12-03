@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Catalog\Presentation\Http\Controllers\Web\Admin\AccessoryController;
 use Modules\Catalog\Presentation\Http\Controllers\Web\Admin\BrandController;
 use Modules\Catalog\Presentation\Http\Controllers\Web\Admin\CategoryController;
+use Modules\Catalog\Presentation\Http\Controllers\Web\Admin\GovernorateController;
 use Modules\Catalog\Presentation\Http\Controllers\Web\Admin\ModelController;
 
 Route::middleware(['web', 'auth:admin'])
@@ -35,4 +36,9 @@ Route::middleware(['web', 'auth:admin'])
         Route::put('accessories/{accessory:slug}', [AccessoryController::class, 'update'])->name('accessories.update');
         Route::patch('accessories/{accessory:slug}/active', [AccessoryController::class, 'activate'])->name('accessories.active');
         Route::delete('accessories/{accessory:slug}', [AccessoryController::class, 'destroy'])->name('accessories.destroy');
+
+        // WHY: No store or destroy. The seeder owns the 27 rows, and the only permissions are view and edit.
+        Route::get('governorates', [GovernorateController::class, 'index'])->name('governorates.index');
+        Route::put('governorates/{governorate:slug}', [GovernorateController::class, 'update'])->name('governorates.update');
+        Route::patch('governorates/{governorate:slug}/active', [GovernorateController::class, 'activate'])->name('governorates.active');
     });

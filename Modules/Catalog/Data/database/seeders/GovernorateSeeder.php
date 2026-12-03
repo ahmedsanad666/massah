@@ -12,9 +12,9 @@ class GovernorateSeeder extends Seeder
     public function run(): void
     {
         foreach (self::definitions() as $governorate) {
-            // WHY: Match on slug so running the seeder again updates names
-            // without resetting is_active, which an admin may have turned off.
-            Governorate::query()->updateOrCreate(
+            // WHY: Admins can rename or deactivate a governorate, so running the seeder again
+            // only adds missing rows and never overwrites an existing one.
+            Governorate::query()->firstOrCreate(
                 ['slug' => $governorate['slug']],
                 [
                     'name_ar' => $governorate['name_ar'],

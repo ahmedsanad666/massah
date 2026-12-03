@@ -115,7 +115,7 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 key: 'governorates',
                 label: 'المحافظات ومواقع العمل',
                 icon: 'map',
-                href: '#',
+                href: '/admin/governorates',
             },
         ],
     },

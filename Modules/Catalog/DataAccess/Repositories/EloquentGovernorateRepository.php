@@ -26,6 +26,12 @@ final class EloquentGovernorateRepository implements GovernorateRepositoryInterf
         return Governorate::query()->ordered()->get();
     }
 
+    public function listForAdmin(): Collection
+    {
+        // WHY: withCount loads the number in the same query, so the table does not query once per row.
+        return Governorate::query()->withCount('listings')->ordered()->get();
+    }
+
     public function listActive(): Collection
     {
         return Governorate::query()->active()->ordered()->get();

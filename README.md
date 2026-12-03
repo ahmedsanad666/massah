@@ -252,7 +252,7 @@ massah/
     - [x] Base layouts (Auth, Admin, Public) and RTL design system
 - [x] **Phase 2 — Auth:** admin login (separate guard), account registration (individual / organization), email verification
 - [ ] **Phase 3 — Admin core** _(in progress)_
-    - [x] Catalog CRUD (categories, brands, equipment models, accessories)
+    - [x] Catalog CRUD (categories, brands, equipment models, accessories, governorates)
     - [x] Calibration centers directory (admin)
     - [x] Site settings
     - [ ] Dashboard stats (layout shell in place)

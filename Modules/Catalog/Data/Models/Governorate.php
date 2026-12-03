@@ -7,6 +7,8 @@ namespace Modules\Catalog\Data\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Listings\Data\Models\EquipmentListing;
 
 /**
  * @property int $id
@@ -14,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $name_en
  * @property string $slug
  * @property bool $is_active
+ * @property-read int $listings_count
  */
 #[Fillable(['name_ar', 'name_en', 'slug', 'is_active'])]
 class Governorate extends Model
@@ -31,6 +34,16 @@ class Governorate extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * WHY: A read across modules, so the admin table can show how many listings use this governorate.
+     *
+     * @return HasMany<EquipmentListing, $this>
+     */
+    public function listings(): HasMany
+    {
+        return $this->hasMany(EquipmentListing::class, 'governorate_id');
     }
 
     /**
