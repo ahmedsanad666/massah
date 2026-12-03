@@ -4,6 +4,7 @@ use App\Providers\AppServiceProvider;
 use Modules\Accounts\AccountsServiceProvider;
 use Modules\Admins\AdminsServiceProvider;
 use Modules\Auth\AuthServiceProvider;
+use Modules\Calibration\CalibrationServiceProvider;
 use Modules\Catalog\CatalogServiceProvider;
 use Modules\Core\CoreServiceProvider;
 use Modules\Dashboard\DashboardServiceProvider;
@@ -17,6 +18,7 @@ return [
     AdminsServiceProvider::class,
     AccountsServiceProvider::class,
     ListingsServiceProvider::class,
+    CalibrationServiceProvider::class,
     SettingsServiceProvider::class,
     AuthServiceProvider::class,
     DashboardServiceProvider::class,
