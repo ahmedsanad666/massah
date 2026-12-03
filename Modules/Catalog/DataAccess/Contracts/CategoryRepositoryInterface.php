@@ -38,4 +38,11 @@ interface CategoryRepositoryInterface extends RepositoryInterface
      * @return Collection<int, EquipmentCategory>
      */
     public function listRoots(): Collection;
+
+    /**
+     * Active root categories with a count of published, active listings.
+     *
+     * @return Collection<int, EquipmentCategory>
+     */
+    public function getParentCategoriesWithCount(): Collection;
 }

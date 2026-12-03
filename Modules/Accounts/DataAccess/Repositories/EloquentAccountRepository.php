@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Modules\Accounts\Business\DTOs\AccountFiltersData;
+use Modules\Accounts\Data\Enums\AccountType;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Accounts\DataAccess\Contracts\AccountRepositoryInterface;
 
@@ -85,6 +86,35 @@ final class EloquentAccountRepository implements AccountRepositoryInterface
         }
 
         return $query->paginate($perPage)->withQueryString();
+    }
+
+    public function getVerifiedOrganizations(int $limit = 8): Collection
+    {
+        return $this->verifiedOrganizations()
+            ->with([
+                'organizationProfile.organizationType',
+                'organizationProfile.governorate',
+                'organizationProfile.media',
+            ])
+            ->orderByDesc('verified_at')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function countVerifiedOrganizations(): int
+    {
+        return $this->verifiedOrganizations()->count();
+    }
+
+    /**
+     * @return Builder<Account>
+     */
+    private function verifiedOrganizations(): Builder
+    {
+        return Account::query()
+            ->where('account_type', AccountType::Organization)
+            ->whereNotNull('verified_at')
+            ->where('is_active', true);
     }
 
     public function create(array $attributes): Account

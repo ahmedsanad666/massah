@@ -24,6 +24,7 @@ final class ListingsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/Data/database/migrations');
+        $this->loadRoutesFrom(__DIR__.'/Presentation/routes/web.php');
         $this->loadRoutesFrom(__DIR__.'/Presentation/routes/admin.php');
 
         if ($this->app->runningInConsole()) {

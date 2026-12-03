@@ -261,7 +261,9 @@ massah/
     - [x] Admin listing pages (Vue), with catalog models, accessories, serial number and warranty / calibration flags
     - [x] Account management (verify, deactivate), organization types, admins and roles UI
     - [ ] Activity log viewer
-- [ ] **Phase 5 — Public site:** home page, search and filters, listing detail, profiles
+- [ ] **Phase 5 — Public site** _(in progress)_
+    - [x] Home page with live data and server-rendered SEO tags
+    - [ ] Search and filters, listing detail, profiles
 - [ ] **Phase 6 — SEO and polish:** SSR, JSON-LD, Open Graph, sitemap, caching
 - [ ] **Phase 7 — API:** versioned REST API (`/api/v1`) for a future mobile app
 

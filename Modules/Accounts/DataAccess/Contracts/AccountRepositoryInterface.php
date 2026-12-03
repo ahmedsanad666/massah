@@ -33,4 +33,13 @@ interface AccountRepositoryInterface extends RepositoryInterface
      * @return LengthAwarePaginator<int, Account>
      */
     public function paginateForAdmin(AccountFiltersData $filters, int $perPage = 15): LengthAwarePaginator;
+
+    /**
+     * Active, verified organizations, newest verification first.
+     *
+     * @return Collection<int, Account>
+     */
+    public function getVerifiedOrganizations(int $limit = 8): Collection;
+
+    public function countVerifiedOrganizations(): int;
 }

@@ -31,4 +31,6 @@ interface GovernorateRepositoryInterface extends RepositoryInterface
      * @return Collection<int, Governorate>
      */
     public function listActive(): Collection;
+
+    public function countWithListings(): int;
 }

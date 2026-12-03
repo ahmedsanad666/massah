@@ -17,6 +17,8 @@ final class SettingsQueryService
 
     public const BRAND_CACHE_KEY = 'site_settings.public_brand';
 
+    public const SEO_CACHE_KEY = 'site_settings.public_seo';
+
     public function __construct(
         private readonly SettingsRepositoryInterface $settings,
     ) {}
@@ -68,10 +70,27 @@ final class SettingsQueryService
         ]);
     }
 
+    /**
+     * Arabic SEO text plus the OG image URL, for the Blade head.
+     *
+     * @return array{title: string|null, description: string|null, keywords: string|null, og_image: string|null}
+     */
+    public function forPublicSeo(): array
+    {
+        /** @var array{title: string|null, description: string|null, keywords: string|null, og_image: string|null} */
+        return Cache::rememberForever(self::SEO_CACHE_KEY, fn (): array => [
+            'title' => $this->get(SettingKey::MetaTitleAr),
+            'description' => $this->get(SettingKey::MetaDescriptionAr),
+            'keywords' => $this->get(SettingKey::MetaKeywordsAr),
+            'og_image' => $this->mediaUrl(SettingKey::OgImage),
+        ]);
+    }
+
     public function flushCache(): void
     {
         Cache::forget(self::CACHE_KEY);
         Cache::forget(self::BRAND_CACHE_KEY);
+        Cache::forget(self::SEO_CACHE_KEY);
     }
 
     /**
@@ -89,9 +108,14 @@ final class SettingsQueryService
 
     private function logoUrl(): ?string
     {
+        return $this->mediaUrl(SettingKey::Logo);
+    }
+
+    private function mediaUrl(SettingKey $key): ?string
+    {
         $url = $this->settings
-            ->findByKey(SettingKey::Logo->value)
-            ?->getFirstMedia(SettingKey::Logo->value)
+            ->findByKey($key->value)
+            ?->getFirstMedia($key->value)
             ?->getUrl();
 
         return is_string($url) && $url !== '' ? $url : null;
