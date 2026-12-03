@@ -273,6 +273,16 @@ final class BrandAdminTest extends TestCase
                 ->where('brands.0.listings_count', 0));
     }
 
+    public function test_running_the_seeder_again_keeps_a_renamed_brand(): void
+    {
+        $this->seed(BrandSeeder::class);
+        EquipmentBrand::query()->where('slug', 'leica-geosystems')->update(['name' => 'Leica']);
+
+        $this->seed(BrandSeeder::class);
+
+        $this->assertSame('Leica', EquipmentBrand::query()->where('slug', 'leica-geosystems')->value('name'));
+    }
+
     public function test_the_seeder_is_idempotent_and_keeps_a_deactivated_brand_off(): void
     {
         $this->seed(BrandSeeder::class);

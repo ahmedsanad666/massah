@@ -12,9 +12,9 @@ class AccessorySeeder extends Seeder
     public function run(): void
     {
         foreach (self::definitions() as $index => $accessory) {
-            // WHY: Match on slug and never write is_active on an existing row,
-            // so running the seeder again does not reactivate an accessory an admin disabled.
-            Accessory::query()->updateOrCreate(
+            // WHY: Admins can rename, reorder or deactivate an accessory, so running the seeder again
+            // only adds missing rows and never overwrites an existing one.
+            Accessory::query()->firstOrCreate(
                 ['slug' => $accessory['slug']],
                 [
                     'name_ar' => $accessory['name_ar'],

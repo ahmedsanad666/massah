@@ -12,9 +12,9 @@ class BrandSeeder extends Seeder
     public function run(): void
     {
         foreach (self::definitions() as $brand) {
-            // WHY: Match on slug and only write the name, so running the seeder again
-            // never turns back on a brand an admin deactivated.
-            EquipmentBrand::query()->updateOrCreate(
+            // WHY: Admins can rename or deactivate a brand, so running the seeder again
+            // only adds missing rows and never overwrites an existing one.
+            EquipmentBrand::query()->firstOrCreate(
                 ['slug' => $brand['slug']],
                 ['name' => $brand['name']],
             );
