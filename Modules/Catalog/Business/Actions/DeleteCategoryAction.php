@@ -23,6 +23,15 @@ final class DeleteCategoryAction
             );
         }
 
+        // WHY: equipment_models.category_id cascades on delete, so removing the category
+        // would silently wipe its models. We refuse and ask the admin to remove them first.
+        if ($category->models()->exists()) {
+            throw new CategoryRuleException(
+                'category',
+                'لا يمكن حذف تصنيف له موديلات. احذف الموديلات أولاً أو أخفِ التصنيف.',
+            );
+        }
+
         $this->categories->delete($category);
     }
 }

@@ -7,6 +7,7 @@ use Modules\Accounts\Data\database\seeders\DemoAccountSeeder;
 use Modules\Accounts\Data\database\seeders\OrganizationTypeSeeder;
 use Modules\Admins\Data\database\seeders\PermissionSeeder;
 use Modules\Admins\Data\database\seeders\RoleSeeder;
+use Modules\Catalog\Data\database\seeders\AccessorySeeder;
 use Modules\Catalog\Data\database\seeders\BrandSeeder;
 use Modules\Catalog\Data\database\seeders\CategorySeeder;
 use Modules\Catalog\Data\database\seeders\GovernorateSeeder;
@@ -26,6 +27,7 @@ class DatabaseSeeder extends Seeder
             GovernorateSeeder::class,
             BrandSeeder::class,
             CategorySeeder::class,
+            AccessorySeeder::class,
             PermissionSeeder::class,
             RoleSeeder::class,
             OrganizationTypeSeeder::class,

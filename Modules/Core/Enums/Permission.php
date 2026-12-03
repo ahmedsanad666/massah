@@ -27,6 +27,24 @@ enum Permission: string
     case GovernoratesView = 'governorates.view';
     case GovernoratesEdit = 'governorates.edit';
 
+    // Catalog: equipment models
+    case ModelsView = 'models.view';
+    case ModelsCreate = 'models.create';
+    case ModelsEdit = 'models.edit';
+    case ModelsDelete = 'models.delete';
+
+    // Catalog: accessories
+    case AccessoriesView = 'accessories.view';
+    case AccessoriesCreate = 'accessories.create';
+    case AccessoriesEdit = 'accessories.edit';
+    case AccessoriesDelete = 'accessories.delete';
+
+    // Calibration: centers
+    case CalibrationCentersView = 'calibration_centers.view';
+    case CalibrationCentersCreate = 'calibration_centers.create';
+    case CalibrationCentersEdit = 'calibration_centers.edit';
+    case CalibrationCentersDelete = 'calibration_centers.delete';
+
     case AccountsView = 'accounts.view';
     case AccountsVerify = 'accounts.verify';
     case AccountsDeactivate = 'accounts.deactivate';

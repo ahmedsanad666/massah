@@ -46,6 +46,14 @@ class EquipmentBrand extends Model
     }
 
     /**
+     * @return HasMany<EquipmentModel, $this>
+     */
+    public function models(): HasMany
+    {
+        return $this->hasMany(EquipmentModel::class, 'brand_id');
+    }
+
+    /**
      * @param  Builder<EquipmentBrand>  $query
      * @return Builder<EquipmentBrand>
      */

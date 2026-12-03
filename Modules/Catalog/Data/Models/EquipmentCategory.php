@@ -74,6 +74,14 @@ class EquipmentCategory extends Model
     }
 
     /**
+     * @return HasMany<EquipmentModel, $this>
+     */
+    public function models(): HasMany
+    {
+        return $this->hasMany(EquipmentModel::class, 'category_id');
+    }
+
+    /**
      * @param  Builder<EquipmentCategory>  $query
      * @return Builder<EquipmentCategory>
      */

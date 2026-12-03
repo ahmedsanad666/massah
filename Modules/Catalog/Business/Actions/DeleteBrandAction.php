@@ -25,6 +25,15 @@ final class DeleteBrandAction
             );
         }
 
+        // WHY: equipment_models.brand_id cascades on delete, so removing the brand
+        // would silently wipe its models. We refuse and ask the admin to remove them first.
+        if ($brand->models()->exists()) {
+            throw new BrandRuleException(
+                'brand',
+                'لا يمكن حذف ماركة لها موديلات. احذف الموديلات أولاً أو عطّل الماركة.',
+            );
+        }
+
         $this->brands->delete($brand);
     }
 }
