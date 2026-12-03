@@ -119,6 +119,21 @@ export type CalibrationCenterOptions = {
     governorates: { id: number; name_ar: string; name_en: string }[];
 };
 
+export type GovernorateItem = {
+    id: number;
+    name_ar: string;
+    name_en: string;
+    slug: string;
+    is_active: boolean;
+    listings_count: number;
+};
+
+export type GovernorateFormData = {
+    name_ar: string;
+    name_en: string;
+    is_active: boolean;
+};
+
 export type CalibrationCenterFormData = {
     name_ar: string;
     name_en: string;

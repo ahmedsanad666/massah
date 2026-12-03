@@ -21,6 +21,13 @@ interface GovernorateRepositoryInterface extends RepositoryInterface
     public function listOrdered(): Collection;
 
     /**
+     * Every governorate with a listings_count column, for the admin table.
+     *
+     * @return Collection<int, Governorate>
+     */
+    public function listForAdmin(): Collection;
+
+    /**
      * @return Collection<int, Governorate>
      */
     public function listActive(): Collection;
