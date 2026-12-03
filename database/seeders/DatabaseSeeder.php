@@ -7,6 +7,7 @@ use Modules\Accounts\Data\database\seeders\DemoAccountSeeder;
 use Modules\Accounts\Data\database\seeders\OrganizationTypeSeeder;
 use Modules\Admins\Data\database\seeders\PermissionSeeder;
 use Modules\Admins\Data\database\seeders\RoleSeeder;
+use Modules\Calibration\Data\database\seeders\CalibrationCenterSeeder;
 use Modules\Catalog\Data\database\seeders\AccessorySeeder;
 use Modules\Catalog\Data\database\seeders\BrandSeeder;
 use Modules\Catalog\Data\database\seeders\CategorySeeder;
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             GovernorateSeeder::class,
+            CalibrationCenterSeeder::class,
             BrandSeeder::class,
             CategorySeeder::class,
             AccessorySeeder::class,

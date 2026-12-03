@@ -3,58 +3,55 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import type { PublicNavItem } from '@/types';
 
-const props = withDefaults(
+// Pages for these paths are not built yet. One list, so the href changes in one place later.
+const NAV_ITEMS: PublicNavItem[] = [
+    { key: 'home', label: 'الرئيسية', href: '/' },
+    { key: 'marketplace', label: 'سوق المعدات', href: '/equipment' },
+    { key: 'verified-dealers', label: 'الشركات المعتمدة', href: '/companies' },
+    {
+        key: 'calibration',
+        label: 'مراكز المعايرة',
+        href: '/calibration-centers',
+    },
+    { key: 'field-guide', label: 'دليل المستخدم', href: '/guide' },
+];
+
+const LISTING_CREATE_HREF = '/equipment/create';
+const LOGIN_HREF = '/login';
+const FALLBACK_SITE_NAME = 'مَسّاح';
+
+withDefaults(
     defineProps<{
-        activeKey?: string;
-        navItems?: PublicNavItem[];
-        search?: string;
-        postAdHref?: string;
-        loginHref?: string;
         profileHref?: string;
     }>(),
     {
-        activeKey: 'marketplace',
-        navItems: undefined,
-        search: '',
-        postAdHref: '#',
-        loginHref: '/login',
         profileHref: '#',
     },
 );
 
-const emit = defineEmits<{
-    'update:search': [value: string];
-    searchSubmit: [value: string];
-}>();
-
 const mobileMenuOpen = ref(false);
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const siteName = computed(
+    () => page.props.site.name_ar?.trim() || FALLBACK_SITE_NAME,
+);
+const slogan = computed(() => page.props.site.slogan_ar?.trim() ?? '');
+const logoUrl = computed(() => page.props.site.logo_url);
+const postAdHref = computed(() =>
+    user.value ? LISTING_CREATE_HREF : LOGIN_HREF,
+);
 
-const defaultNavItems: PublicNavItem[] = [
-    { key: 'marketplace', label: 'سوق المعدات', href: '/' },
-    { key: 'categories', label: 'التصنيفات', href: '#' },
-    { key: 'verified-dealers', label: 'الشركات المعتمدة', href: '#' },
-    { key: 'field-guide', label: 'دليل الاستخدام', href: '#' },
-];
-
-const items = computed(() => props.navItems ?? defaultNavItems);
+const currentPath = computed(() => page.url.split('?')[0] ?? '/');
 
 function isItemActive(item: PublicNavItem): boolean {
-    if (typeof item.active === 'boolean') {
-        return item.active;
+    if (item.href === '/') {
+        return currentPath.value === '/';
     }
 
-    return item.key === props.activeKey;
-}
-
-function onSearchInput(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    emit('update:search', target.value);
-}
-
-function onSearchSubmit(): void {
-    emit('searchSubmit', props.search);
+    return (
+        currentPath.value === item.href ||
+        currentPath.value.startsWith(`${item.href}/`)
+    );
 }
 
 function logout(): void {
@@ -70,41 +67,44 @@ function logout(): void {
             class="mx-auto flex h-20 max-w-canvas items-center justify-between gap-space-md px-margin-mobile md:px-6 lg:px-margin"
         >
             <!-- Brand + Primary Navigation -->
-            <div class="flex items-center gap-8">
-                <Link href="/" class="group flex items-center gap-3">
+            <div class="flex min-w-0 items-center gap-8">
+                <Link href="/" class="group flex min-w-0 items-center gap-3">
+                    <img
+                        v-if="logoUrl"
+                        :src="logoUrl"
+                        :alt="siteName"
+                        class="h-9 w-auto max-w-16 object-contain"
+                    />
                     <div
-                        class="flex h-9 w-9 items-center justify-center rounded bg-survey-orange font-mono text-lg font-bold text-on-primary shadow-xs transition-colors group-hover:bg-survey-orange-hover"
+                        v-else
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-survey-orange font-mono text-lg font-bold text-on-primary shadow-xs transition-colors group-hover:bg-survey-orange-hover"
                     >
                         <span class="material-symbols-outlined text-[22px]"
                             >polyline</span
                         >
                     </div>
-                    <div class="flex flex-col">
-                        <div class="flex items-center gap-1.5">
-                            <span
-                                class="text-headline-md leading-none font-bold tracking-tight text-ink"
-                                >مَسّاح</span
-                            >
-                            <span
-                                class="inline-block h-1.5 w-1.5 rounded-full bg-survey-orange"
-                            />
-                        </div>
+                    <div class="flex min-w-0 flex-col">
                         <span
-                            class="mt-0.5 font-mono text-label-code-md tracking-wider text-ink-muted uppercase"
-                            dir="ltr"
+                            class="truncate text-headline-md leading-none font-bold tracking-tight text-ink"
                         >
-                            EGY-SURVEY-EQUIP
+                            {{ siteName }}
+                        </span>
+                        <span
+                            v-if="slogan"
+                            class="mt-0.5 truncate text-body-sm text-ink-muted"
+                        >
+                            {{ slogan }}
                         </span>
                     </div>
                 </Link>
 
                 <nav class="hidden items-center gap-7 xl:flex">
                     <Link
-                        v-for="item in items"
+                        v-for="item in NAV_ITEMS"
                         :key="item.key"
                         :href="item.href"
                         :aria-current="isItemActive(item) ? 'page' : undefined"
-                        class="text-body-sm transition-colors"
+                        class="text-body-sm whitespace-nowrap transition-colors"
                         :class="
                             isItemActive(item)
                                 ? 'border-b-2 border-survey-orange pb-1 font-bold text-survey-orange'
@@ -116,28 +116,8 @@ function logout(): void {
                 </nav>
             </div>
 
-            <!-- Search + CTA + Auth Controls -->
-            <div
-                class="flex flex-1 items-center justify-end gap-3 md:max-w-lg md:gap-4"
-            >
-                <form
-                    class="relative hidden w-full max-w-xs md:block"
-                    @submit.prevent="onSearchSubmit"
-                >
-                    <input
-                        :value="search"
-                        type="text"
-                        placeholder="بحث عن طراز، محطة رصد، GPS..."
-                        class="w-full rounded border-[1.5px] border-sand-tint bg-sand-tint/60 py-2 ps-9 pe-3 font-sans text-body-sm text-ink placeholder-ink-muted/70 transition-colors focus:border-survey-orange focus:ring-1 focus:ring-survey-orange focus:outline-none"
-                        @input="onSearchInput"
-                    />
-                    <span
-                        class="material-symbols-outlined pointer-events-none absolute start-2.5 top-2.5 text-[18px] text-ink-muted"
-                    >
-                        search
-                    </span>
-                </form>
-
+            <!-- CTA + Auth Controls -->
+            <div class="flex shrink-0 items-center justify-end gap-3 md:gap-4">
                 <Link
                     :href="postAdHref"
                     class="inline-flex h-11 shrink-0 items-center gap-2 rounded bg-survey-orange px-4 text-body-sm font-bold text-on-primary shadow-xs transition-colors hover:bg-survey-orange-hover"
@@ -176,23 +156,13 @@ function logout(): void {
                     </button>
                 </template>
 
-                <template v-else>
-                    <Link
-                        :href="loginHref"
-                        class="hidden shrink-0 px-2 py-1 text-body-sm font-semibold text-ink-muted transition-colors hover:text-ink sm:inline-block"
-                    >
-                        تسجيل الدخول
-                    </Link>
-                    <Link
-                        :href="loginHref"
-                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-survey-orange text-on-primary transition-colors hover:bg-survey-orange-hover"
-                        aria-label="تسجيل الدخول"
-                    >
-                        <span class="material-symbols-outlined text-[18px]"
-                            >person</span
-                        >
-                    </Link>
-                </template>
+                <Link
+                    v-else
+                    :href="LOGIN_HREF"
+                    class="hidden shrink-0 px-2 py-1 text-body-sm font-semibold text-ink-muted transition-colors hover:text-ink sm:inline-block"
+                >
+                    تسجيل الدخول
+                </Link>
 
                 <!-- Mobile Menu Toggle -->
                 <button
@@ -214,27 +184,9 @@ function logout(): void {
             v-if="mobileMenuOpen"
             class="border-t border-sand-tint bg-sand px-margin-mobile py-space-md shadow-card-hover xl:hidden"
         >
-            <form
-                class="relative mb-space-md md:hidden"
-                @submit.prevent="onSearchSubmit"
-            >
-                <input
-                    :value="search"
-                    type="text"
-                    placeholder="بحث عن طراز، محطة رصد، GPS..."
-                    class="w-full rounded border-[1.5px] border-sand-tint bg-surface-container-lowest py-2.5 ps-9 pe-3 font-sans text-body-sm text-ink placeholder-ink-muted/70 focus:border-survey-orange focus:ring-1 focus:ring-survey-orange focus:outline-none"
-                    @input="onSearchInput"
-                />
-                <span
-                    class="material-symbols-outlined pointer-events-none absolute start-2.5 top-2.5 text-[18px] text-ink-muted"
-                >
-                    search
-                </span>
-            </form>
-
             <nav class="flex flex-col gap-1">
                 <Link
-                    v-for="item in items"
+                    v-for="item in NAV_ITEMS"
                     :key="item.key"
                     :href="item.href"
                     :aria-current="isItemActive(item) ? 'page' : undefined"
@@ -251,7 +203,7 @@ function logout(): void {
 
                 <Link
                     v-if="!user"
-                    :href="loginHref"
+                    :href="LOGIN_HREF"
                     class="mt-2 rounded border-[1.5px] border-sand-tint bg-surface-container-lowest px-3 py-2.5 text-center text-body-sm font-semibold text-ink sm:hidden"
                     @click="mobileMenuOpen = false"
                 >

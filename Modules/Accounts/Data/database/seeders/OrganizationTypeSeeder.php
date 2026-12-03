@@ -12,9 +12,9 @@ class OrganizationTypeSeeder extends Seeder
     public function run(): void
     {
         foreach (self::definitions() as $type) {
-            // WHY: Match on slug so running the seeder again updates names
-            // without resetting is_active, which an admin may have turned off.
-            OrganizationType::query()->updateOrCreate(
+            // WHY: Match on slug and only fill names when the row is new.
+            // Re-seeding must not undo a rename or an is_active change an admin saved.
+            OrganizationType::query()->firstOrCreate(
                 ['slug' => $type['slug']],
                 [
                     'name_ar' => $type['name_ar'],

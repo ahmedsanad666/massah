@@ -131,6 +131,7 @@ final class SiteSettingAdminTest extends TestCase
         $row = SiteSetting::query()->where('key', 'logo')->firstOrFail();
         $this->assertCount(1, $row->getMedia('logo'));
         $this->assertSame('logo.png', $row->getFirstMedia('logo')?->file_name);
+        $this->assertNotNull($this->app->make(SettingsQueryService::class)->forPublicBrand()['logo_url']);
 
         // Replacing keeps a single file (singleFile collection).
         $this->actingAs($admin, 'admin')
@@ -167,14 +168,19 @@ final class SiteSettingAdminTest extends TestCase
         $query = $this->app->make(SettingsQueryService::class);
 
         $this->assertSame('مساحة', $query->get(SettingKey::SiteNameAr));
+        $this->assertSame('مساحة', $query->forPublicBrand()['name_ar']);
+        $this->assertNull($query->forPublicBrand()['logo_url']);
         $this->assertTrue(Cache::has(SettingsQueryService::CACHE_KEY));
+        $this->assertTrue(Cache::has(SettingsQueryService::BRAND_CACHE_KEY));
 
         $this->actingAs($this->superAdmin(), 'admin')
             ->post(route('admin.settings.update'), $this->payload(['site_name_ar' => 'مساحة الجديدة']))
             ->assertRedirect();
 
         $this->assertFalse(Cache::has(SettingsQueryService::CACHE_KEY));
+        $this->assertFalse(Cache::has(SettingsQueryService::BRAND_CACHE_KEY));
         $this->assertSame('مساحة الجديدة', $query->get(SettingKey::SiteNameAr));
+        $this->assertSame('مساحة الجديدة', $query->forPublicBrand()['name_ar']);
     }
 
     /**

@@ -28,7 +28,13 @@ final class RegisterAccountRequest extends FormRequest
             'full_name' => ['required_if:account_type,individual', 'nullable', 'string', 'max:255'],
             'professional_title' => ['nullable', 'string', 'max:255'],
             'name' => ['required_if:account_type,organization', 'nullable', 'string', 'max:255'],
-            'organization_type_id' => ['required_if:account_type,organization', 'nullable', 'integer', 'exists:organization_types,id'],
+            'organization_type_id' => [
+                'required_if:account_type,organization',
+                'nullable',
+                'integer',
+                // WHY: listActive() hides inactive types from the dropdown. This stops a posted id from bypassing that.
+                Rule::exists('organization_types', 'id')->where('is_active', true),
+            ],
             'governorate_id' => [
                 Rule::requiredIf(fn (): bool => $this->input('account_type') === AccountType::Organization->value),
                 'nullable',

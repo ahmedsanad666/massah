@@ -3,33 +3,17 @@ import { Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import Footer from '@/Components/Public/Footer.vue';
 import Navbar from '@/Components/Public/Navbar.vue';
-import type { PublicNavItem } from '@/types';
 
 const props = withDefaults(
     defineProps<{
         title?: string;
-        activeNav?: string;
-        navItems?: PublicNavItem[];
-        search?: string;
-        postAdHref?: string;
-        loginHref?: string;
         profileHref?: string;
     }>(),
     {
         title: undefined,
-        activeNav: 'marketplace',
-        navItems: undefined,
-        search: '',
-        postAdHref: '#',
-        loginHref: '/login',
         profileHref: '#',
     },
 );
-
-const emit = defineEmits<{
-    'update:search': [value: string];
-    searchSubmit: [value: string];
-}>();
 
 const dismissedFlash = ref<string | null>(null);
 const page = usePage();
@@ -54,16 +38,7 @@ function dismissFlash(message: string): void {
     <div
         class="flex min-h-screen flex-col bg-sand font-sans text-ink antialiased"
     >
-        <Navbar
-            :active-key="activeNav"
-            :nav-items="navItems"
-            :search="search"
-            :post-ad-href="postAdHref"
-            :login-href="loginHref"
-            :profile-href="profileHref"
-            @update:search="emit('update:search', $event)"
-            @search-submit="emit('searchSubmit', $event)"
-        />
+        <Navbar :profile-href="profileHref" />
 
         <main class="min-h-[calc(100vh-5rem)] w-full flex-1 bg-sand pt-20">
             <div

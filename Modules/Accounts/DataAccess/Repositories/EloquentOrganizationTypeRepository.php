@@ -31,6 +31,11 @@ final class EloquentOrganizationTypeRepository implements OrganizationTypeReposi
         return OrganizationType::query()->active()->ordered()->get();
     }
 
+    public function listForAdmin(): Collection
+    {
+        return OrganizationType::query()->withCount('profiles')->ordered()->get();
+    }
+
     public function create(array $attributes): OrganizationType
     {
         return OrganizationType::query()->create($attributes);

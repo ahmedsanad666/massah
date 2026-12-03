@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admins\Data\database\seeders\PermissionSeeder;
 use Modules\Admins\Data\database\seeders\RoleSeeder;
 use Modules\Admins\Data\Models\Admin;
 use Modules\Admins\DataAccess\Contracts\AdminRepositoryInterface;
 use Modules\Core\Enums\Permission;
+use Modules\Settings\Business\Services\SettingsQueryService;
+use Modules\Settings\Data\database\seeders\SiteSettingSeeder;
 use Tests\TestCase;
 
 final class InertiaSharedPropsTest extends TestCase
@@ -51,8 +54,17 @@ final class InertiaSharedPropsTest extends TestCase
 
     public function test_guests_get_no_admin_block(): void
     {
+        $this->seed(SiteSettingSeeder::class);
+        // WHY: The array cache survives between tests, so a previous save could still be cached.
+        Cache::forget(SettingsQueryService::CACHE_KEY);
+        Cache::forget(SettingsQueryService::BRAND_CACHE_KEY);
+
         $this->get(route('admin.login'))
-            ->assertInertia(fn (Assert $page) => $page->where('auth.admin', null));
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('auth.admin', null)
+                ->where('site.name_ar', 'مساحة')
+                ->where('site.slogan_ar', null)
+                ->where('site.logo_url', null));
     }
 
     private function admin(string $email): Admin

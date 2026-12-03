@@ -248,6 +248,32 @@ final class AccountRegistrationTest extends TestCase
         $this->assertNull($account->email_verified_at);
     }
 
+    public function test_an_inactive_organization_type_is_rejected(): void
+    {
+        $ids = $this->referenceIds();
+
+        $type = $this->app->make(OrganizationTypeRepositoryInterface::class)
+            ->findBySlug('engineering-office');
+
+        $this->assertNotNull($type);
+        $type->forceFill(['is_active' => false])->save();
+
+        $this->post(route('register.store'), [
+            'account_type' => 'organization',
+            'name' => 'مكتب النيل',
+            'organization_type_id' => $ids['organization_type_id'],
+            'governorate_id' => $ids['governorate_id'],
+            'address_text' => 'شارع التحرير، القاهرة',
+            'email' => 'nile@massah.test',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+            'terms' => true,
+        ])->assertSessionHasErrors('organization_type_id');
+
+        $this->assertGuest('web');
+        $this->assertDatabaseMissing('accounts', ['email' => 'nile@massah.test']);
+    }
+
     public function test_authenticated_account_visiting_register_is_redirected_home(): void
     {
         $accounts = $this->app->make(AccountRepositoryInterface::class);

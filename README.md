@@ -259,7 +259,8 @@ massah/
 - [ ] **Phase 4 — Listings and users** _(in progress)_
     - [x] Admin listing management backend: create/edit, moderation, soft delete and restore, photo upload/reorder/remove
     - [x] Admin listing pages (Vue), with catalog models, accessories, serial number and warranty / calibration flags
-    - [ ] Account verification, roles UI, activity log viewer
+    - [x] Account management (verify, deactivate), organization types, admins and roles UI
+    - [ ] Activity log viewer
 - [ ] **Phase 5 — Public site:** home page, search and filters, listing detail, profiles
 - [ ] **Phase 6 — SEO and polish:** SSR, JSON-LD, Open Graph, sitemap, caching
 - [ ] **Phase 7 — API:** versioned REST API (`/api/v1`) for a future mobile app

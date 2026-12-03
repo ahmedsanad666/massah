@@ -1,6 +1,7 @@
 import type { createHeadManager, Page, Router } from '@inertiajs/core';
 import type { Directive } from 'vue';
 import type { Auth, Flash } from '@/types/auth';
+import type { PublicSiteBrand } from '@/types/settings';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -19,6 +20,7 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
+            site: PublicSiteBrand;
             auth: Auth;
             flash: Flash;
             [key: string]: unknown;

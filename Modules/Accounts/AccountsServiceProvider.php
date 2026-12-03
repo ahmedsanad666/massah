@@ -29,5 +29,6 @@ final class AccountsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/Data/database/migrations');
+        $this->loadRoutesFrom(__DIR__.'/Presentation/routes/admin.php');
     }
 }

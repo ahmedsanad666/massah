@@ -12,6 +12,8 @@ export type AdminNavItem = {
     external?: boolean;
     badge?: number | string;
     badgeVariant?: 'orange' | 'muted';
+    // Any one of these is enough to show the item. Omitted means everyone sees it.
+    permissions?: string[];
 };
 
 export type AdminNavGroup = {

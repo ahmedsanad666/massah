@@ -24,9 +24,8 @@ final class AdminAccessTest extends TestCase
     public function test_admin_tables_match_the_erd_and_installed_spatie_packages(): void
     {
         $this->assertTrue(Schema::hasColumns('admins', [
-            'id', 'name', 'email', 'password', 'is_active', 'last_login_at', 'created_at', 'updated_at',
+            'id', 'public_id', 'name', 'email', 'password', 'is_active', 'last_login_at', 'created_at', 'updated_at',
         ]));
-        $this->assertFalse(Schema::hasColumn('admins', 'public_id'));
         $this->assertFalse(Schema::hasColumn('admins', 'deleted_at'));
 
         $this->assertTrue(Schema::hasTable('permissions'));
