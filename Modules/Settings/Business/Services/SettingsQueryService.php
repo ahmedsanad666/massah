@@ -15,6 +15,8 @@ final class SettingsQueryService
 {
     public const CACHE_KEY = 'site_settings.values';
 
+    public const BRAND_CACHE_KEY = 'site_settings.public_brand';
+
     public function __construct(
         private readonly SettingsRepositoryInterface $settings,
     ) {}
@@ -49,9 +51,27 @@ final class SettingsQueryService
         return $this->allValues()[$key->value] ?? null;
     }
 
+    /**
+     * Brand slice shared with every public page (navbar).
+     *
+     * WHY: The logo file lives in the media table, so it cannot ride on the text-value cache.
+     *
+     * @return array{name_ar: string|null, slogan_ar: string|null, logo_url: string|null}
+     */
+    public function forPublicBrand(): array
+    {
+        /** @var array{name_ar: string|null, slogan_ar: string|null, logo_url: string|null} */
+        return Cache::rememberForever(self::BRAND_CACHE_KEY, fn (): array => [
+            'name_ar' => $this->get(SettingKey::SiteNameAr),
+            'slogan_ar' => $this->get(SettingKey::SloganAr),
+            'logo_url' => $this->logoUrl(),
+        ]);
+    }
+
     public function flushCache(): void
     {
         Cache::forget(self::CACHE_KEY);
+        Cache::forget(self::BRAND_CACHE_KEY);
     }
 
     /**
@@ -65,6 +85,16 @@ final class SettingsQueryService
                 ->map(fn (SiteSetting $row): ?string => $row->value)
                 ->all(),
         );
+    }
+
+    private function logoUrl(): ?string
+    {
+        $url = $this->settings
+            ->findByKey(SettingKey::Logo->value)
+            ?->getFirstMedia(SettingKey::Logo->value)
+            ?->getUrl();
+
+        return is_string($url) && $url !== '' ? $url : null;
     }
 
     /**

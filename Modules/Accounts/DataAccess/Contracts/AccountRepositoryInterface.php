@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Accounts\DataAccess\Contracts;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Modules\Accounts\Business\DTOs\AccountFiltersData;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Core\Contracts\RepositoryInterface;
 
@@ -24,4 +26,11 @@ interface AccountRepositoryInterface extends RepositoryInterface
      * @return Collection<int, Account>
      */
     public function searchActive(string $term, int $limit = 20): Collection;
+
+    /**
+     * Newest accounts first. Soft-deleted accounts stay hidden.
+     *
+     * @return LengthAwarePaginator<int, Account>
+     */
+    public function paginateForAdmin(AccountFiltersData $filters, int $perPage = 15): LengthAwarePaginator;
 }

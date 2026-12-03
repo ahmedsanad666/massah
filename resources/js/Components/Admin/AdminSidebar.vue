@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { usePermissions } from '@/Composables/usePermissions';
 import { useSidebarCollapsed } from '@/Composables/useSidebarCollapsed';
 import type { AdminNavGroup, AdminNavItem } from '@/types';
 
@@ -31,7 +32,17 @@ const emit = defineEmits<{
 const { collapsed, toggle } = useSidebarCollapsed();
 
 const page = usePage();
+const { can } = usePermissions();
 const admin = computed(() => page.props.auth.admin);
+
+// WHY: Hiding is enough. A disabled row would still advertise a page the server will reject.
+function canSee(item: AdminNavItem): boolean {
+    if (!item.permissions || item.permissions.length === 0) {
+        return true;
+    }
+
+    return item.permissions.some((permission) => can(permission));
+}
 
 const adminName = computed(() => admin.value?.name ?? 'مشرف النظام');
 const adminRole = computed(
@@ -60,6 +71,7 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 label: 'لوحة التحكم',
                 icon: 'grid_view',
                 href: '#',
+                permissions: ['dashboard.view'],
             },
             {
                 key: 'marketplace',
@@ -80,42 +92,80 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 href: '/admin/listings',
                 badge: props.listingsCount,
                 badgeVariant: 'orange',
+                permissions: [
+                    'listings.view',
+                    'listings.create',
+                    'listings.edit',
+                    'listings.delete',
+                    'listings.moderate',
+                ],
             },
             {
                 key: 'categories',
                 label: 'التصنيفات الهندسية',
                 icon: 'category',
                 href: '/admin/categories',
+                permissions: [
+                    'categories.view',
+                    'categories.create',
+                    'categories.edit',
+                    'categories.delete',
+                ],
             },
             {
                 key: 'brands',
                 label: 'الماركات',
                 icon: 'verified',
                 href: '/admin/brands',
+                permissions: [
+                    'brands.view',
+                    'brands.create',
+                    'brands.edit',
+                    'brands.delete',
+                ],
             },
             {
                 key: 'models',
                 label: 'الموديلات',
                 icon: 'deployed_code',
                 href: '/admin/models',
+                permissions: [
+                    'models.view',
+                    'models.create',
+                    'models.edit',
+                    'models.delete',
+                ],
             },
             {
                 key: 'accessories',
                 label: 'الملحقات',
                 icon: 'extension',
                 href: '/admin/accessories',
+                permissions: [
+                    'accessories.view',
+                    'accessories.create',
+                    'accessories.edit',
+                    'accessories.delete',
+                ],
             },
             {
                 key: 'calibration-centers',
                 label: 'مراكز المعايرة',
                 icon: 'compass_calibration',
                 href: '/admin/calibration-centers',
+                permissions: [
+                    'calibration_centers.view',
+                    'calibration_centers.create',
+                    'calibration_centers.edit',
+                    'calibration_centers.delete',
+                ],
             },
             {
                 key: 'governorates',
                 label: 'المحافظات ومواقع العمل',
                 icon: 'map',
                 href: '/admin/governorates',
+                permissions: ['governorates.view', 'governorates.edit'],
             },
         ],
     },
@@ -126,15 +176,26 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 key: 'accounts',
                 label: 'الحسابات المسجلة',
                 icon: 'group',
-                href: '#',
+                href: '/admin/accounts',
                 badge: props.accountsCount,
                 badgeVariant: 'muted',
+                permissions: [
+                    'accounts.view',
+                    'accounts.verify',
+                    'accounts.deactivate',
+                ],
             },
             {
                 key: 'organization-types',
                 label: 'أنواع الشركاء والمكاتب',
                 icon: 'corporate_fare',
-                href: '#',
+                href: '/admin/organization-types',
+                permissions: [
+                    'organization_types.view',
+                    'organization_types.create',
+                    'organization_types.edit',
+                    'organization_types.delete',
+                ],
             },
         ],
     },
@@ -145,13 +206,24 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 key: 'admins',
                 label: 'المشرفون والأدوار',
                 icon: 'admin_panel_settings',
-                href: '#',
+                href:
+                    can('admins.view') || !can('roles.manage')
+                        ? '/admin/admins'
+                        : '/admin/roles',
+                permissions: [
+                    'admins.view',
+                    'admins.create',
+                    'admins.edit',
+                    'admins.delete',
+                    'roles.manage',
+                ],
             },
             {
                 key: 'activity-log',
                 label: 'سجل النشاط الميداني',
                 icon: 'receipt_long',
                 href: '#',
+                permissions: ['activity_log.view'],
             },
         ],
     },
@@ -163,12 +235,22 @@ const defaultGroups = computed<AdminNavGroup[]>(() => [
                 label: 'إعدادات البوابة والمنظومة',
                 icon: 'tune',
                 href: '/admin/settings',
+                permissions: ['settings.edit'],
             },
         ],
     },
 ]);
 
-const navGroups = computed(() => props.groups ?? defaultGroups.value);
+const navGroups = computed(() => {
+    const source = props.groups ?? defaultGroups.value;
+
+    return source
+        .map((group) => ({
+            ...group,
+            items: group.items.filter(canSee),
+        }))
+        .filter((group) => group.items.length > 0);
+});
 
 function isItemActive(item: AdminNavItem): boolean {
     if (typeof item.active === 'boolean') {

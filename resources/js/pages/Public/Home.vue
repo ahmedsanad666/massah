@@ -199,30 +199,8 @@ function search(): void {
 <template>
     <PublicLayout title="سوق المعدات المساحية">
         <div class="bg-sand text-ink">
-            <div
-                class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-tint bg-sand-tint px-margin-mobile py-2 font-mono text-body-sm text-ink-muted md:px-6 lg:px-margin"
-            >
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="flex items-center gap-1.5 font-bold text-ink">
-                        <span
-                            class="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-survey-orange"
-                        />
-                        سجل الميدان الإلكتروني: مِصْر
-                    </span>
-                    <span class="hidden md:inline" dir="ltr">EGS-CAD-2025</span>
-                    <span class="hidden sm:inline" dir="ltr"
-                        >UTM Zone 36N (WGS84)</span
-                    >
-                </div>
-                <span
-                    class="rounded border border-sand-tint bg-surface px-2 py-0.5 font-bold text-survey-orange"
-                >
-                    بدون أسعار علنية (تواصل مباشر)
-                </span>
-            </div>
-
             <section
-                class="relative overflow-hidden border-b border-sand-tint px-margin-mobile py-10 md:px-6 lg:px-margin"
+                class="relative overflow-hidden border-b border-sand-tint px-margin-mobile py-24 md:px-6 lg:px-margin"
             >
                 <div class="dot-pattern pointer-events-none absolute inset-0" />
                 <div class="relative mx-auto max-w-canvas">
@@ -237,9 +215,6 @@ function search(): void {
                                 المنصة المساحية للمعدات والحلول الجيوديسية في
                                 مصر
                             </span>
-                            <span class="font-bold text-survey-orange" dir="ltr"
-                                >BM 18.42m</span
-                            >
                         </div>
                         <h1
                             class="text-headline-lg-mobile font-bold text-ink md:text-headline-lg lg:text-headline-xl"
@@ -465,12 +440,6 @@ function search(): void {
                         <h2 class="text-headline-md font-bold text-ink">
                             التصنيفات المساحية الرئيسية
                         </h2>
-                        <span
-                            class="rounded bg-sand-tint px-2.5 py-0.5 font-mono text-label-code-md text-ink-muted"
-                            dir="ltr"
-                        >
-                            CAT_SPEC_V2
-                        </span>
                     </div>
                 </div>
                 <div

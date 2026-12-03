@@ -9,9 +9,14 @@ use Inertia\Middleware;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Admins\Data\Models\Admin;
 use Modules\Core\Enums\Permission;
+use Modules\Settings\Business\Services\SettingsQueryService;
 
 class HandleInertiaRequests extends Middleware
 {
+    public function __construct(
+        private readonly SettingsQueryService $siteSettings,
+    ) {}
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -46,6 +51,9 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            // WHY: The public layout reads this on every page, so it is shared once
+            // instead of each controller passing the logo, name and slogan.
+            'site' => $this->siteSettings->forPublicBrand(),
             'auth' => [
                 // WHY: Never expose internal bigint id; public_id (ULID) is the external identifier.
                 'user' => $account instanceof Account ? [

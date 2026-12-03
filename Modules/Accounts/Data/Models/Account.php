@@ -9,6 +9,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -18,6 +19,7 @@ use Illuminate\Support\Str;
 use Modules\Accounts\Business\Notifications\VerifyAccountEmail;
 use Modules\Accounts\Data\Enums\AccountType;
 use Modules\Admins\Data\Models\Admin;
+use Modules\Listings\Data\Models\EquipmentListing;
 
 /**
  * @property int $id
@@ -36,6 +38,7 @@ use Modules\Admins\Data\Models\Admin;
  * @property-read IndividualProfile|null $individualProfile
  * @property-read OrganizationProfile|null $organizationProfile
  * @property-read Admin|null $verifiedBy
+ * @property-read int $listings_count
  */
 #[Fillable([
     'public_id',
@@ -129,5 +132,16 @@ class Account extends Authenticatable implements MustVerifyEmailContract
     public function verifiedBy(): BelongsTo
     {
         return $this->belongsTo(Admin::class, 'verified_by_admin_id');
+    }
+
+    /**
+     * WHY: A read across modules, so the admin list can count this account's listings
+     * without the Accounts module writing to the listings table.
+     *
+     * @return HasMany<EquipmentListing, $this>
+     */
+    public function listings(): HasMany
+    {
+        return $this->hasMany(EquipmentListing::class, 'account_id');
     }
 }

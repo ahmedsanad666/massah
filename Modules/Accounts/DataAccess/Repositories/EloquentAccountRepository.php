@@ -7,6 +7,8 @@ namespace Modules\Accounts\DataAccess\Repositories;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Modules\Accounts\Business\DTOs\AccountFiltersData;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Accounts\DataAccess\Contracts\AccountRepositoryInterface;
 
@@ -43,6 +45,46 @@ final class EloquentAccountRepository implements AccountRepositoryInterface
             ->orderBy('email')
             ->limit($limit)
             ->get();
+    }
+
+    public function paginateForAdmin(AccountFiltersData $filters, int $perPage = 15): LengthAwarePaginator
+    {
+        // WHY: Eager-load what the table shows, so a page of rows costs a fixed number of queries.
+        $query = Account::query()
+            ->with([
+                'individualProfile.governorate',
+                'organizationProfile.governorate',
+            ])
+            ->withCount('listings')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
+
+        if ($filters->search !== null) {
+            // WHY: Escape % and _ so the term is matched literally.
+            $like = '%'.addcslashes($filters->search, '%_\\').'%';
+
+            $query->where(function (Builder $inner) use ($like): void {
+                $inner->where('email', 'like', $like)
+                    ->orWhereHas('individualProfile', fn (Builder $profile) => $profile->where('full_name', 'like', $like))
+                    ->orWhereHas('organizationProfile', fn (Builder $profile) => $profile->where('name', 'like', $like));
+            });
+        }
+
+        if ($filters->accountType !== null) {
+            $query->where('account_type', $filters->accountType);
+        }
+
+        if ($filters->verified === true) {
+            $query->whereNotNull('verified_at');
+        } elseif ($filters->verified === false) {
+            $query->whereNull('verified_at');
+        }
+
+        if ($filters->active !== null) {
+            $query->where('is_active', $filters->active);
+        }
+
+        return $query->paginate($perPage)->withQueryString();
     }
 
     public function create(array $attributes): Account

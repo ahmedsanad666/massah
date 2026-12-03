@@ -49,6 +49,11 @@ enum Permission: string
     case AccountsVerify = 'accounts.verify';
     case AccountsDeactivate = 'accounts.deactivate';
 
+    case OrganizationTypesView = 'organization_types.view';
+    case OrganizationTypesCreate = 'organization_types.create';
+    case OrganizationTypesEdit = 'organization_types.edit';
+    case OrganizationTypesDelete = 'organization_types.delete';
+
     case AdminsView = 'admins.view';
     case AdminsCreate = 'admins.create';
     case AdminsEdit = 'admins.edit';

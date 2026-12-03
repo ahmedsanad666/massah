@@ -1,6 +1,13 @@
 // Mirrors Modules/Settings SettingKey (text keys). Values arrive as string|null from SettingsQueryService::forAdmin().
 export type SettingsLocale = 'ar' | 'en';
 
+// Shared on every Inertia page for the public navbar. Mirrors SettingsQueryService::forPublicBrand().
+export type PublicSiteBrand = {
+    name_ar: string | null;
+    slogan_ar: string | null;
+    logo_url: string | null;
+};
+
 export type SettingsMediaKey = 'logo' | 'favicon' | 'og_image';
 
 export type SettingsTextValues = {

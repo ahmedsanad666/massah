@@ -24,4 +24,11 @@ interface OrganizationTypeRepositoryInterface extends RepositoryInterface
      * @return Collection<int, OrganizationType>
      */
     public function listActive(): Collection;
+
+    /**
+     * Every type with a profiles_count column, for the admin table.
+     *
+     * @return Collection<int, OrganizationType>
+     */
+    public function listForAdmin(): Collection;
 }

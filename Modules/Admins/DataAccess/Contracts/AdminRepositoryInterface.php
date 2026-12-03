@@ -19,4 +19,21 @@ interface AdminRepositoryInterface extends RepositoryInterface
      * @return Collection<int, Admin>
      */
     public function listOrdered(): Collection;
+
+    /**
+     * Every admin with roles eager-loaded, for the admin table.
+     *
+     * @return Collection<int, Admin>
+     */
+    public function listForAdmin(): Collection;
+
+    /**
+     * Active admins who currently hold the Super Admin role.
+     */
+    public function countActiveSuperAdmins(): int;
+
+    /**
+     * @param  list<string>  $roleNames
+     */
+    public function syncRoles(Admin $admin, array $roleNames): void;
 }
