@@ -298,12 +298,12 @@ final class ListingAdminTest extends TestCase
     public function test_update_can_clear_optional_fields(): void
     {
         $admin = $this->superAdmin();
-        $listing = $this->listing(['model_name' => 'TS16', 'manufacture_year' => 2020]);
+        $listing = $this->listing(['model_other' => 'TS16', 'manufacture_year' => 2020]);
 
         $this->actingAs($admin, 'admin')
             ->from(route('admin.listings.edit', $listing))
             ->put(route('admin.listings.update', $listing), $this->updatePayload([
-                'model_name' => '',
+                'model_other' => '',
                 'manufacture_year' => '',
                 'brand_id' => '',
                 'condition' => '',
@@ -312,7 +312,7 @@ final class ListingAdminTest extends TestCase
 
         $listing->refresh();
 
-        $this->assertNull($listing->model_name);
+        $this->assertNull($listing->model_other);
         $this->assertNull($listing->manufacture_year);
         $this->assertNull($listing->brand_id);
         $this->assertNull($listing->condition);
@@ -829,7 +829,7 @@ final class ListingAdminTest extends TestCase
             'deal_type' => 'sale',
             'category_id' => $this->category()->id,
             'brand_id' => null,
-            'model_name' => 'TS16',
+            'model_other' => 'TS16',
             'title' => 'Leica TS16 Total Station',
             'description' => 'Barely used.',
             'seo_description' => null,

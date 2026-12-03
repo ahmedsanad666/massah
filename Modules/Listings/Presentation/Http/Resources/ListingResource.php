@@ -6,6 +6,8 @@ namespace Modules\Listings\Presentation\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Catalog\Data\Models\Accessory;
+use Modules\Core\Enums\Permission;
 use Modules\Listings\Data\Models\EquipmentListing;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -29,7 +31,28 @@ final class ListingResource extends JsonResource
             'public_id' => $this->public_id,
             'slug' => $this->slug,
             'title' => $this->title,
-            'model_name' => $this->model_name,
+            // WHY: One display name for the table. A catalog model wins over the free-text "other".
+            'model_name' => $this->model->name ?? $this->model_other,
+            'model_id' => $this->model_id,
+            'model_other' => $this->model_other,
+            'has_calibration_certificate' => $this->has_calibration_certificate,
+            'has_warranty' => $this->has_warranty,
+            // WARNING: serial_number must never reach a public response. It is emitted only for admins
+            // who can view listings, so reusing this resource on a public page cannot leak it.
+            'serial_number' => $this->when(
+                $request->user('admin')?->can(Permission::ListingsView->value) ?? false,
+                fn (): ?string => $this->serial_number,
+            ),
+            // whenLoaded keeps the table query-free: only the edit page loads accessories.
+            'accessories' => $this->whenLoaded('accessories', fn (): array => $this->accessories
+                ->map(fn (Accessory $accessory): array => [
+                    'id' => $accessory->id,
+                    'name_ar' => $accessory->name_ar,
+                    'name_en' => $accessory->name_en,
+                    'quantity' => $accessory->pivot->quantity,
+                ])
+                ->values()
+                ->all()),
             'description' => $this->description,
             'seo_description' => $this->seo_description,
             'direction' => $this->direction->value,

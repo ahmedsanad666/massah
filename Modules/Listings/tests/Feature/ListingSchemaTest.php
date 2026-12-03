@@ -30,12 +30,15 @@ final class ListingSchemaTest extends TestCase
     {
         $this->assertTrue(Schema::hasColumns('equipment_listings', [
             'id', 'public_id', 'slug', 'account_id', 'direction', 'deal_type',
-            'category_id', 'brand_id', 'model_name', 'title', 'description',
+            'category_id', 'brand_id', 'model_id', 'model_other', 'serial_number',
+            'has_calibration_certificate', 'has_warranty', 'title', 'description',
             'seo_description', 'condition', 'manufacture_year', 'governorate_id',
             'whatsapp_number', 'status', 'moderated_by_admin_id', 'moderation_note',
             'published_at', 'content_updated_at', 'created_at', 'updated_at', 'deleted_at',
         ]));
         $this->assertFalse(Schema::hasColumn('equipment_listings', 'price'));
+        // V10: the free-text model_name moved to model_other.
+        $this->assertFalse(Schema::hasColumn('equipment_listings', 'model_name'));
     }
 
     public function test_creating_a_listing_fills_a_public_id_and_soft_delete_hides_it(): void

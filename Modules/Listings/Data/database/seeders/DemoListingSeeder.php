@@ -75,12 +75,17 @@ class DemoListingSeeder extends Seeder
                 brandId: $definition['brand'] === null
                     ? null
                     : EquipmentBrand::query()->where('slug', $definition['brand'])->value('id'),
-                modelName: $definition['model'],
+                // WHY: Demo models are free text ("other"), so the demo data does not depend on the model catalog.
+                modelId: null,
+                modelOther: $definition['model'],
+                serialNumber: null,
                 title: $definition['title'],
                 description: $definition['description'],
                 seoDescription: mb_substr(str_replace("\n", ' ', $definition['description']), 0, 160),
                 condition: $definition['condition'],
                 manufactureYear: $definition['year'],
+                hasCalibrationCertificate: false,
+                hasWarranty: false,
                 governorateId: (int) $governorateId,
                 whatsappNumber: $owner->individualProfile->whatsapp_number
                     ?? $owner->organizationProfile->whatsapp_number

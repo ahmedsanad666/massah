@@ -730,7 +730,7 @@ final class ListingPhotoAdminTest extends TestCase
             'deal_type' => 'sale',
             'category_id' => $this->category()->id,
             'brand_id' => null,
-            'model_name' => 'TS16',
+            'model_other' => 'TS16',
             'title' => 'Leica TS16 Total Station',
             'description' => 'Barely used.',
             'seo_description' => null,

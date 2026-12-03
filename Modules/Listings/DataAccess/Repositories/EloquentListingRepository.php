@@ -53,6 +53,18 @@ final class EloquentListingRepository implements ListingRepositoryInterface
         return $listing;
     }
 
+    public function syncAccessories(EquipmentListing $listing, array $accessories): void
+    {
+        $payload = [];
+
+        foreach ($accessories as $accessoryId => $quantity) {
+            $payload[$accessoryId] = ['quantity' => $quantity];
+        }
+
+        // WHY: sync() adds, updates and removes pivot rows in one call, so the set always matches the form.
+        $listing->accessories()->sync($payload);
+    }
+
     public function slugExists(string $slug): bool
     {
         return EquipmentListing::withTrashed()->where('slug', $slug)->exists();
@@ -67,6 +79,7 @@ final class EloquentListingRepository implements ListingRepositoryInterface
                 'account.organizationProfile',
                 'category',
                 'brand',
+                'model',
                 'governorate',
                 // WHY: The table shows the cover photo; with media loaded, getMedia() costs no extra query per row.
                 'media',
@@ -98,7 +111,8 @@ final class EloquentListingRepository implements ListingRepositoryInterface
 
             $query->where(function (Builder $builder) use ($term, $filters): void {
                 $builder->where('title', 'like', $term)
-                    ->orWhere('model_name', 'like', $term)
+                    ->orWhere('model_other', 'like', $term)
+                    ->orWhereHas('model', fn (Builder $model) => $model->where('name', 'like', $term))
                     ->orWhere('public_id', $filters->search);
             });
         }

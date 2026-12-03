@@ -21,6 +21,13 @@ interface ListingRepositoryInterface extends RepositoryInterface
 
     public function restore(EquipmentListing $listing): EquipmentListing;
 
+    /**
+     * Replace the listing's accessories with exactly this set.
+     *
+     * @param  array<int, int>  $accessories  accessory id => quantity
+     */
+    public function syncAccessories(EquipmentListing $listing, array $accessories): void;
+
     // Checks soft-deleted rows too, because the slug column is unique across all rows.
     public function slugExists(string $slug): bool;
 
