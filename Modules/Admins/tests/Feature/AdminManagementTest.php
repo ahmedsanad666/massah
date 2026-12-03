@@ -7,6 +7,7 @@ namespace Modules\Admins\Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Admins\Data\database\seeders\PermissionSeeder;
 use Modules\Admins\Data\database\seeders\RoleSeeder;
@@ -110,6 +111,8 @@ final class AdminManagementTest extends TestCase
 
     public function test_a_non_super_admin_cannot_edit_deactivate_or_delete_a_super_admin(): void
     {
+        // WHY: Generated, so secret scanners do not report a test value as a leaked password.
+        $newPassword = Str::password(16);
         $super = $this->superAdmin();
         // WHY: A second Super Admin, so the "last one" rule is not what blocks the request.
         $this->admin('second@massah.test')->assignRole(Admin::SUPER_ADMIN_ROLE);
@@ -121,8 +124,8 @@ final class AdminManagementTest extends TestCase
             ->put(route('admin.admins.update', $super), [
                 'name' => 'Owner',
                 'email' => 'taken-over@massah.test',
-                'password' => 'new-secret-1',
-                'password_confirmation' => 'new-secret-1',
+                'password' => $newPassword,
+                'password_confirmation' => $newPassword,
                 'is_active' => true,
                 'roles' => [Admin::SUPER_ADMIN_ROLE],
             ])
@@ -151,6 +154,8 @@ final class AdminManagementTest extends TestCase
 
     public function test_a_blank_password_on_edit_keeps_the_hash(): void
     {
+        // WHY: Generated, so secret scanners do not report a test value as a leaked password.
+        $newPassword = Str::password(16);
         $actor = $this->superAdmin();
         $this->editorRole();
         $target = $this->admin('editor@massah.test');
@@ -175,15 +180,15 @@ final class AdminManagementTest extends TestCase
             ->put(route('admin.admins.update', $target), [
                 'name' => 'Editor',
                 'email' => 'editor@massah.test',
-                'password' => 'new-secret-1',
-                'password_confirmation' => 'new-secret-1',
+                'password' => $newPassword,
+                'password_confirmation' => $newPassword,
                 'is_active' => true,
                 'roles' => ['Editor'],
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
-        $this->assertTrue(Hash::check('new-secret-1', $target->refresh()->password));
+        $this->assertTrue(Hash::check($newPassword, $target->refresh()->password));
     }
 
     public function test_an_admin_cannot_deactivate_or_delete_themselves(): void
