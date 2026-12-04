@@ -2,6 +2,7 @@
 import { Link, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import AppPagination from '@/Components/Shared/AppPagination.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { useAccountFilters } from '@/Composables/useAccountFilters';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { formatNumber } from '@/lib/format';
@@ -60,17 +61,7 @@ const headerCell =
         @logout="handleLogout"
     >
         <div class="space-y-1">
-            <div class="flex items-center gap-2">
-                <span
-                    class="text-[22px] leading-none font-bold text-survey-orange"
-                    >◆</span
-                >
-                <h1
-                    class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                >
-                    الحسابات المسجلة
-                </h1>
-            </div>
+            <SectionHeader as="h1">الحسابات المسجلة</SectionHeader>
             <p class="text-body-sm text-ink-muted">
                 المهندسون والمكاتب المسجّلة. التوثيق شارة، والإيقاف يمنع الدخول
                 ونشر إعلان جديد.

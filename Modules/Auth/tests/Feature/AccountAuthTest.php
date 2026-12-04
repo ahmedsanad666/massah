@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Auth\Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Accounts\Data\Enums\AccountType;
@@ -141,6 +142,22 @@ final class AccountAuthTest extends TestCase
         $response = $this->actingAs($account, 'web')->get(route('login'));
 
         $response->assertRedirect(route('home'));
+    }
+
+    public function test_admin_logout_keeps_the_account_logged_in(): void
+    {
+        $account = $this->createAccount();
+        $this->createAdmin();
+
+        $this->post(route('login.store'), ['email' => 'engineer@massah.test', 'password' => 'secret-password']);
+        $this->post(route('admin.login.store'), ['email' => 'admin@massah.test', 'password' => 'secret-password']);
+        $this->post(route('admin.logout'))->assertRedirect(route('admin.login'));
+
+        // WHY: Guards remember their user in memory. Forgetting them makes the checks read the session.
+        Auth::forgetGuards();
+
+        $this->assertGuest('admin');
+        $this->assertAuthenticatedAs($account, 'web');
     }
 
     public function test_authenticated_account_can_logout_without_ending_the_admin_session(): void

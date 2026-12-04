@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import OrganizationTypeFormDrawer from '@/Components/Admin/OrganizationTypes/OrganizationTypeFormDrawer.vue';
 import OrganizationTypeTableRow from '@/Components/Admin/OrganizationTypes/OrganizationTypeTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { useOrganizationTypeFilters } from '@/Composables/useOrganizationTypeFilters';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
@@ -121,17 +122,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        أنواع الشركاء والمكاتب
-                    </h1>
-                </div>
+                <SectionHeader as="h1">أنواع الشركاء والمكاتب</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     الأنواع التي يختارها المكتب أو الشركة عند إنشاء الحساب
                 </p>

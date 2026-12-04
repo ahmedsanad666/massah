@@ -1,4 +1,5 @@
-export type HomeListingSummary = {
+// One listing card, on any public page.
+export type ListingSummary = {
     public_id: string;
     slug: string;
     title: string;
@@ -8,8 +9,11 @@ export type HomeListingSummary = {
     manufacture_year: number | null;
     whatsapp_number: string;
     has_calibration_certificate: boolean;
+    has_warranty: boolean;
+    model_name: string | null;
+    accessories: string[];
     published_at: string | null;
-    photo_url: string | null;
+    photos: string[];
     account: {
         public_id: string;
         account_type: 'individual' | 'organization';
@@ -35,7 +39,7 @@ export type HomeCategory = {
     name_en: string;
     slug: string;
     icon: string;
-    listings_count: number;
+    children: { name_ar: string; slug: string }[];
 };
 
 export type HomeGovernorate = {
@@ -62,7 +66,7 @@ export type HomeStats = {
 };
 
 export type HomePageProps = {
-    latestListings: HomeListingSummary[];
+    latestListings: ListingSummary[];
     categories: HomeCategory[];
     governorates: HomeGovernorate[];
     verifiedOrganizations: HomeOrganization[];

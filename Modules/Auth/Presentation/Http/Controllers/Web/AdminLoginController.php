@@ -36,7 +36,8 @@ final class AdminLoginController extends Controller
     {
         Auth::guard('admin')->logout();
 
-        $request->session()->invalidate();
+        // WHY: invalidate() would log out the account guard too, because both guards share this session.
+        $request->session()->regenerate();
         $request->session()->regenerateToken();
 
         return redirect()->route('admin.login');

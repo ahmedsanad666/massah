@@ -41,14 +41,35 @@ export const trashedLabels: Record<ListingTrashed, string> = {
     only: 'المحذوفة فقط',
 };
 
-// "عرض بيع", "عرض إيجار", "طلب شراء", "طلب إيجار".
+// Worded from the equipment's side, like a newspaper ad.
+const typeLabels: Record<ListingDirection, Record<ListingDealType, string>> = {
+    offer: { sale: 'للبيع', rent: 'للإيجار' },
+    request: { sale: 'مطلوب للشراء', rent: 'مطلوب للإيجار' },
+};
+
 export function listingTypeLabel(
     direction: ListingDirection,
     dealType: ListingDealType,
 ): string {
-    if (direction === 'request' && dealType === 'sale') {
-        return 'طلب شراء';
-    }
-
-    return `${directionLabels[direction]} ${dealTypeLabels[dealType]}`;
+    return typeLabels[direction][dealType];
 }
+
+export type ListingTypeOption = {
+    direction: ListingDirection;
+    deal_type: ListingDealType;
+    label: string;
+};
+
+// WHY: The visitor picks one type, but the URL and the server keep two separate fields.
+export const listingTypeOptions: ListingTypeOption[] = (
+    [
+        ['offer', 'sale'],
+        ['offer', 'rent'],
+        ['request', 'sale'],
+        ['request', 'rent'],
+    ] as const
+).map(([direction, dealType]) => ({
+    direction,
+    deal_type: dealType,
+    label: listingTypeLabel(direction, dealType),
+}));

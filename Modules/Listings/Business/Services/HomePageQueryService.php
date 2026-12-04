@@ -13,11 +13,14 @@ use Modules\Catalog\DataAccess\Contracts\CategoryRepositoryInterface;
 use Modules\Catalog\DataAccess\Contracts\GovernorateRepositoryInterface;
 use Modules\Listings\Data\Models\EquipmentListing;
 use Modules\Listings\DataAccess\Contracts\ListingRepositoryInterface;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 // WHY: The homepage reads several modules. One service maps them to public
 // arrays so the controller stays a single call and internal ids never leave the server.
 final class HomePageQueryService
 {
+    private const CARD_PHOTO_LIMIT = 4;
+
     public function __construct(
         private readonly ListingRepositoryInterface $listings,
         private readonly CategoryRepositoryInterface $categories,
@@ -40,13 +43,18 @@ final class HomePageQueryService
      */
     public function categories(): array
     {
-        return array_values($this->categories->getParentCategoriesWithCount()
+        return array_values($this->categories->listActiveRoots()
             ->map(fn (EquipmentCategory $category): array => [
                 'name_ar' => $category->name_ar,
                 'name_en' => $category->name_en,
                 'slug' => $category->slug,
                 'icon' => $category->icon->value,
-                'listings_count' => (int) $category->listings_count,
+                'children' => array_values($category->children
+                    ->map(fn (EquipmentCategory $child): array => [
+                        'name_ar' => $child->name_ar,
+                        'slug' => $child->slug,
+                    ])
+                    ->all()),
             ])
             ->all());
     }
@@ -116,12 +124,6 @@ final class HomePageQueryService
      */
     private function listingSummary(EquipmentListing $listing): array
     {
-        $photo = $listing->getFirstMediaUrl(EquipmentListing::PHOTOS, 'medium');
-
-        if ($photo === '') {
-            $photo = $listing->getFirstMediaUrl(EquipmentListing::PHOTOS);
-        }
-
         $account = $listing->account;
 
         return [
@@ -134,8 +136,16 @@ final class HomePageQueryService
             'manufacture_year' => $listing->manufacture_year,
             'whatsapp_number' => $listing->whatsapp_number,
             'has_calibration_certificate' => $listing->has_calibration_certificate,
+            'has_warranty' => $listing->has_warranty,
+            // A catalog model wins over the free-text "other", same as the admin table.
+            'model_name' => $listing->model->name ?? $listing->model_other,
+            'accessories' => $listing->accessories->pluck('name_ar')->all(),
             'published_at' => $listing->published_at?->toIso8601String(),
-            'photo_url' => $photo !== '' ? $photo : null,
+            // getAvailableUrl falls back to the original when the medium size was not generated.
+            'photos' => array_values($listing->getMedia(EquipmentListing::PHOTOS)
+                ->take(self::CARD_PHOTO_LIMIT)
+                ->map(fn (Media $photo): string => $photo->getAvailableUrl(['medium']))
+                ->all()),
             'account' => [
                 'public_id' => $account->public_id,
                 'account_type' => $account->account_type->value,

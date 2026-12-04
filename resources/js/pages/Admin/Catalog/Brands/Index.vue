@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import BrandFormDrawer from '@/Components/Admin/Brands/BrandFormDrawer.vue';
 import BrandTableRow from '@/Components/Admin/Brands/BrandTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { useBrandFilters } from '@/Composables/useBrandFilters';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { BrandItem } from '@/types';
@@ -92,17 +93,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        الماركات
-                    </h1>
-                </div>
+                <SectionHeader as="h1">الماركات</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     إدارة الماركات والعلامات التجارية للمعدات
                 </p>

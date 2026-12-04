@@ -6,10 +6,9 @@ namespace Modules\Catalog\DataAccess\Repositories;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Catalog\Data\Models\EquipmentCategory;
 use Modules\Catalog\DataAccess\Contracts\CategoryRepositoryInterface;
-use Modules\Listings\Data\Enums\ListingStatus;
-use Modules\Listings\Data\Models\EquipmentListing;
 
 final class EloquentCategoryRepository implements CategoryRepositoryInterface
 {
@@ -53,28 +52,15 @@ final class EloquentCategoryRepository implements CategoryRepositoryInterface
             ->get();
     }
 
-    public function getParentCategoriesWithCount(): Collection
+    public function listActiveRoots(): Collection
     {
-        // WHY: A listing usually points at a child category. The homepage shows roots,
-        // so the count includes those children as well as a listing filed on the root itself.
-        $listings = EquipmentListing::query()
-            ->selectRaw('count(*)')
-            ->where('status', ListingStatus::Active)
-            ->whereNotNull('published_at')
-            ->where(function ($query): void {
-                $query->whereColumn('equipment_listings.category_id', 'equipment_categories.id')
-                    ->orWhereIn('equipment_listings.category_id', function ($children): void {
-                        $children->select('id')
-                            ->from('equipment_categories as child_categories')
-                            ->whereColumn('child_categories.parent_id', 'equipment_categories.id');
-                    });
-            });
-
+        // WHY: The homepage shows roots only. Children stay loaded so the search
+        // dropdown can nest them without a second query.
         return EquipmentCategory::query()
             ->whereNull('parent_id')
             ->active()
             ->select(['id', 'name_ar', 'name_en', 'slug', 'icon', 'sort_order'])
-            ->selectSub($listings, 'listings_count')
+            ->with(['children' => fn (HasMany $children) => $children->where('is_active', true)])
             ->ordered()
             ->get();
     }

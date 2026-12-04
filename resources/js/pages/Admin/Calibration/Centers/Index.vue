@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import CalibrationCenterFormDrawer from '@/Components/Admin/Calibration/CalibrationCenterFormDrawer.vue';
 import CalibrationCenterTableRow from '@/Components/Admin/Calibration/CalibrationCenterTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { CalibrationCenterItem, CalibrationCenterOptions } from '@/types';
@@ -120,17 +121,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        مراكز المعايرة
-                    </h1>
-                </div>
+                <SectionHeader as="h1">مراكز المعايرة</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     دليل مراكز معايرة أجهزة المساحة المعتمدة
                 </p>

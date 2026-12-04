@@ -685,19 +685,24 @@ final class ListingAdminTest extends TestCase
             ->json('data'));
     }
 
-    public function test_account_search_needs_at_least_two_characters(): void
+    public function test_account_search_without_a_term_returns_the_20_newest_active_accounts(): void
     {
         $admin = $this->superAdmin();
-        $this->account('ahmed@massah.test');
 
-        $this->assertSame([], $this->actingAs($admin, 'admin')
-            ->getJson(route('admin.listings.accounts.search', ['q' => 'a']))
-            ->assertOk()
-            ->json('data'));
-        $this->assertSame([], $this->actingAs($admin, 'admin')
+        foreach (range(1, 21) as $number) {
+            $this->account("user{$number}@massah.test");
+        }
+
+        $this->account('hidden@massah.test', active: false);
+
+        $emails = array_column($this->actingAs($admin, 'admin')
             ->getJson(route('admin.listings.accounts.search'))
             ->assertOk()
-            ->json('data'));
+            ->json('data'), 'email');
+
+        $this->assertCount(20, $emails);
+        $this->assertSame('user21@massah.test', $emails[0]);
+        $this->assertNotContains('user1@massah.test', $emails);
     }
 
     // --------------------------------------------------------------- helpers

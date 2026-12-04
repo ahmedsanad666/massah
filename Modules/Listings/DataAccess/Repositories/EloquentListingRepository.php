@@ -104,7 +104,7 @@ final class EloquentListingRepository implements ListingRepositoryInterface
 
     public function getLatestActive(int $limit = 6): Collection
     {
-        // WHY: Load the photos collection and pick the first in the mapper.
+        // WHY: Load the photos collection and pick the first few in the mapper.
         // A limit() inside eager load caps the whole query, not one photo per listing.
         return $this->activePublished()
             ->with([
@@ -112,6 +112,8 @@ final class EloquentListingRepository implements ListingRepositoryInterface
                 'account.individualProfile',
                 'category',
                 'brand',
+                'model',
+                'accessories',
                 'governorate',
                 'media',
             ])

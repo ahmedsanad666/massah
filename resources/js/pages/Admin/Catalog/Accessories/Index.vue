@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import AccessoryFormDrawer from '@/Components/Admin/Accessories/AccessoryFormDrawer.vue';
 import AccessoryTableRow from '@/Components/Admin/Accessories/AccessoryTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { AccessoryItem } from '@/types';
@@ -120,17 +121,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        الملحقات
-                    </h1>
-                </div>
+                <SectionHeader as="h1">الملحقات</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     ملحقات المساحة الشائعة التي تُرفق مع المعدات
                 </p>

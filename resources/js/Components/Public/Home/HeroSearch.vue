@@ -1,32 +1,37 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
+import CategoryDropdown from '@/Components/Public/Home/CategoryDropdown.vue';
+import AppSearchSelect from '@/Components/Shared/AppSearchSelect.vue';
+import { listingTypeOptions } from '@/lib/listingLabels';
+import type { ListingTypeOption } from '@/lib/listingLabels';
 import type { HomeCategory, HomeGovernorate } from '@/types';
 
-defineProps<{
+const props = defineProps<{
     governorates: HomeGovernorate[];
     categories: HomeCategory[];
 }>();
 
-type Direction = 'all' | 'offer' | 'request';
-type Deal = 'all' | 'sale' | 'rent';
+const governorateOptions = computed(() => [
+    { value: '', label: 'كل المحافظات' },
+    ...props.governorates.map((item) => ({
+        value: item.slug,
+        label: item.name_ar,
+    })),
+]);
 
-const direction = ref<Direction>('all');
-const deal = ref<Deal>('all');
+// null means every type.
+const type = shallowRef<ListingTypeOption | null>(null);
 const query = ref('');
 const category = ref('');
 const governorate = ref('');
 
-const directions: { id: Direction; label: string }[] = [
-    { id: 'all', label: 'الكل (عرض وطلب)' },
-    { id: 'offer', label: 'عروض متاحة (معدات جاهزة)' },
-    { id: 'request', label: 'طلبات شراء واستئجار' },
-];
-
-const deals: { id: Deal; label: string }[] = [
-    { id: 'all', label: 'الكل' },
-    { id: 'sale', label: 'بيع وشراء' },
-    { id: 'rent', label: 'إيجار ميداني' },
+const types: { label: string; value: ListingTypeOption | null }[] = [
+    { label: 'الكل', value: null },
+    ...listingTypeOptions.map((option) => ({
+        label: option.label,
+        value: option,
+    })),
 ];
 
 const tags = [
@@ -54,12 +59,9 @@ function submitSearch(): void {
         data.governorate = governorate.value;
     }
 
-    if (direction.value !== 'all') {
-        data.direction = direction.value;
-    }
-
-    if (deal.value !== 'all') {
-        data.deal_type = deal.value;
+    if (type.value !== null) {
+        data.direction = type.value.direction;
+        data.deal_type = type.value.deal_type;
     }
 
     router.get('/equipment', data);
@@ -68,7 +70,7 @@ function submitSearch(): void {
 
 <template>
     <section
-        class="relative overflow-hidden border-b border-sand-tint px-margin-mobile py-24 md:px-6 lg:px-margin"
+        class="relative border-b border-sand-tint px-margin-mobile py-24 md:px-6 lg:px-margin"
     >
         <div class="dot-pattern pointer-events-none absolute inset-0" />
         <div class="relative mx-auto max-w-canvas">
@@ -99,59 +101,38 @@ function submitSearch(): void {
                 @submit.prevent="submitSearch"
             >
                 <div
-                    class="absolute end-6 -top-3.5 inline-flex items-center gap-1.5 rounded bg-survey-orange px-3 py-0.5 font-mono text-label-code-sm font-bold text-on-primary"
-                    dir="ltr"
+                    class="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-sand-tint pb-3"
                 >
-                    <span class="material-symbols-outlined text-[13px]"
-                        >location_searching</span
-                    >
-                    SEARCH_FILTER
-                </div>
-
-                <div
-                    class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-tint pb-3"
-                >
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="material-symbols-outlined text-[20px] text-survey-orange"
+                            aria-hidden="true"
+                            >tune</span
+                        >
+                        <span class="text-body-sm font-bold text-ink"
+                            >الفلاتر</span
+                        >
+                    </div>
                     <div
+                        role="group"
+                        aria-label="نوع الإعلان"
                         class="flex flex-wrap items-center gap-1 rounded-md border border-sand-tint bg-sand-tint/60 p-1 text-body-sm font-semibold"
                     >
                         <button
-                            v-for="item in directions"
-                            :key="item.id"
+                            v-for="item in types"
+                            :key="item.label"
                             type="button"
                             class="rounded px-4 py-1.5 transition-colors"
                             :class="
-                                direction === item.id
+                                type === item.value
                                     ? 'bg-ink text-on-primary'
                                     : 'text-ink hover:bg-surface-container-lowest/70'
                             "
-                            @click="direction = item.id"
+                            :aria-pressed="type === item.value"
+                            @click="type = item.value"
                         >
                             {{ item.label }}
                         </button>
-                    </div>
-                    <div
-                        class="flex flex-wrap items-center gap-2 text-body-sm text-ink-muted"
-                    >
-                        <span class="font-mono text-ink">نوع المعاملة:</span>
-                        <label
-                            v-for="item in deals"
-                            :key="item.id"
-                            class="inline-flex cursor-pointer items-center gap-1.5 rounded border border-sand-tint px-2.5 py-1"
-                            :class="
-                                deal === item.id
-                                    ? 'bg-surface-container-lowest text-ink'
-                                    : 'bg-sand/50 text-ink'
-                            "
-                        >
-                            <input
-                                v-model="deal"
-                                class="accent-survey-orange"
-                                type="radio"
-                                name="deal"
-                                :value="item.id"
-                            />
-                            <span>{{ item.label }}</span>
-                        </label>
                     </div>
                 </div>
 
@@ -161,19 +142,23 @@ function submitSearch(): void {
                             for="home-query"
                             class="mb-1 block font-mono text-label-code-md font-bold text-ink-muted"
                         >
-                            اسم الجهاز أو الموديل
+                            اسم الجهاز/ الماركة / الموديل
                         </label>
                         <div class="relative">
+                            <!-- WHY: The icon font forces direction: ltr, so the wrapper is what gets positioned. -->
                             <span
-                                class="material-symbols-outlined pointer-events-none absolute start-3 top-2.5 text-[20px] text-survey-orange"
+                                class="pointer-events-none absolute inset-y-0 start-3 flex items-center"
                             >
-                                search
+                                <span
+                                    class="material-symbols-outlined text-[20px] text-survey-orange"
+                                    aria-hidden="true"
+                                    >search</span
+                                >
                             </span>
                             <input
                                 id="home-query"
                                 v-model="query"
                                 type="text"
-                                dir="auto"
                                 placeholder="مثلاً: Total Station Leica TS16"
                                 class="h-11 w-full rounded-md border-[1.5px] border-sand-tint bg-sand/30 ps-10 pe-3 text-body-sm text-ink placeholder:text-ink-muted/60 focus:border-survey-orange focus:bg-surface-container-lowest focus:outline-none"
                             />
@@ -186,20 +171,11 @@ function submitSearch(): void {
                         >
                             تصنيف المعدة
                         </label>
-                        <select
+                        <CategoryDropdown
                             id="home-category"
                             v-model="category"
-                            class="h-11 w-full rounded-md border-[1.5px] border-sand-tint bg-sand/30 px-3 text-body-sm text-ink focus:border-survey-orange focus:outline-none"
-                        >
-                            <option value="">جميع التصنيفات الهندسية</option>
-                            <option
-                                v-for="item in categories"
-                                :key="item.slug"
-                                :value="item.slug"
-                            >
-                                {{ item.name_ar }}
-                            </option>
-                        </select>
+                            :categories="categories"
+                        />
                     </div>
                     <div class="md:col-span-2">
                         <label
@@ -208,20 +184,12 @@ function submitSearch(): void {
                         >
                             المحافظة
                         </label>
-                        <select
+                        <AppSearchSelect
                             id="home-governorate"
                             v-model="governorate"
-                            class="h-11 w-full rounded-md border-[1.5px] border-sand-tint bg-sand/30 px-3 text-body-sm text-ink focus:border-survey-orange focus:outline-none"
-                        >
-                            <option value="">كل المحافظات</option>
-                            <option
-                                v-for="item in governorates"
-                                :key="item.slug"
-                                :value="item.slug"
-                            >
-                                {{ item.name_ar }}
-                            </option>
-                        </select>
+                            :options="governorateOptions"
+                            search-placeholder="ابحث عن محافظة..."
+                        />
                     </div>
                     <div class="flex items-end md:col-span-2">
                         <button

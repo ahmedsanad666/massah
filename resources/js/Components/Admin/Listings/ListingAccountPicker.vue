@@ -11,7 +11,6 @@ defineProps<{
 // WHY: The form stores only the account's public_id (a ULID). The internal id never reaches the browser.
 const model = defineModel<string>({ required: true });
 
-const MIN_LENGTH = 2;
 const DEBOUNCE_MS = 300;
 
 const typeLabels: Record<ListingAccountOption['account_type'], string> = {
@@ -24,18 +23,13 @@ const results = ref<ListingAccountOption[]>([]);
 const selected = ref<ListingAccountOption | null>(null);
 const open = ref(false);
 const loading = ref(false);
-const searched = ref(false);
 const active = ref(-1);
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let controller: AbortController | undefined;
 
 const showEmpty = computed(
-    () =>
-        open.value &&
-        searched.value &&
-        !loading.value &&
-        results.value.length === 0,
+    () => open.value && !loading.value && results.value.length === 0,
 );
 
 // The page resets the form after some saves, so follow an outside clear.
@@ -71,7 +65,6 @@ async function search(query: string): Promise<void> {
             data: ListingAccountOption[];
         };
         results.value = body.data;
-        searched.value = true;
         active.value = body.data.length > 0 ? 0 : -1;
     } catch (error) {
         // An aborted request just means a newer search replaced it.
@@ -80,7 +73,6 @@ async function search(query: string): Promise<void> {
         }
 
         results.value = [];
-        searched.value = true;
     }
 
     loading.value = false;
@@ -89,20 +81,16 @@ async function search(query: string): Promise<void> {
 // WHY: Wait for a pause in typing so one search runs per word, not per keystroke.
 function onInput(): void {
     clearTimeout(timer);
-    const query = term.value.trim();
-
-    if (query.length < MIN_LENGTH) {
-        controller?.abort();
-        results.value = [];
-        searched.value = false;
-        loading.value = false;
-        open.value = false;
-
-        return;
-    }
-
     open.value = true;
-    timer = setTimeout(() => void search(query), DEBOUNCE_MS);
+    timer = setTimeout(() => void search(term.value.trim()), DEBOUNCE_MS);
+}
+
+// WHY: The server returns 20 accounts at most, so opening stays fast however many accounts exist.
+function show(): void {
+    if (!open.value) {
+        open.value = true;
+        void search(term.value.trim());
+    }
 }
 
 function choose(account: ListingAccountOption): void {
@@ -110,7 +98,6 @@ function choose(account: ListingAccountOption): void {
     model.value = account.public_id;
     term.value = '';
     results.value = [];
-    searched.value = false;
     open.value = false;
 }
 
@@ -203,18 +190,19 @@ onBeforeUnmount(() => {
                     aria-autocomplete="list"
                     :aria-expanded="open"
                     :aria-controls="`${id}-list`"
-                    placeholder="ابحث باسم الحساب..."
-                    :class="[inputClass(error), 'ps-11']"
+                    placeholder="اختر الحساب أو ابحث بالاسم..."
+                    :class="[inputClass(error), 'ps-11 pe-11']"
                     @input="onInput"
                     @keydown="onKeydown"
                     @blur="open = false"
-                    @focus="open = results.length > 0 || showEmpty"
+                    @focus="show"
+                    @click="show"
                 />
                 <span
-                    v-if="loading"
-                    class="material-symbols-outlined absolute end-3.5 top-3 animate-spin text-[20px] text-ink-muted"
+                    class="material-symbols-outlined pointer-events-none absolute end-3.5 top-3 text-[20px] text-ink-muted [direction:rtl]!"
+                    :class="{ 'animate-spin': loading }"
                     aria-hidden="true"
-                    >progress_activity</span
+                    >{{ loading ? 'progress_activity' : 'expand_more' }}</span
                 >
             </div>
 

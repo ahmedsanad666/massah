@@ -43,7 +43,7 @@ final class EloquentAccountRepository implements AccountRepositoryInterface
                     ->orWhereHas('individualProfile', fn (Builder $profile) => $profile->where('full_name', 'like', $like))
                     ->orWhereHas('organizationProfile', fn (Builder $profile) => $profile->where('name', 'like', $like));
             })
-            ->orderBy('email')
+            ->orderByDesc('id')
             ->limit($limit)
             ->get();
     }

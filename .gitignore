@@ -71,3 +71,7 @@ desktop.ini
 
 # Brand/logo AI prompt drafts (kept local, like other AI docs)
 /Theme/brand/
+
+# AI task briefs and progress notes (kept local, like other AI docs)
+/docs/*.mdc
+/docs/public-site-progress.md
