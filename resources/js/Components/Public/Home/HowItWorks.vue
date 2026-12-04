@@ -1,27 +1,25 @@
 <script setup lang="ts">
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
+
 const steps = [
     {
         n: '01',
         title: 'سجّل حسابك مجاناً',
-        code: 'ACCOUNT_SETUP',
         body: 'أنشئ حسابك كمهندس أو شركة في ثوانٍ. أضف بياناتك وابدأ نشر إعلاناتك أو تصفح السوق.',
     },
     {
         n: '02',
         title: 'تصفح وابحث عن جهازك',
-        code: 'QUERY_SURVEY_BASE',
         body: 'ابحث بين الأجهزة المعروضة للبيع أو الإيجار بالموديل أو المحافظة أو الحالة. أو انشر طلبك بمواصفاتك أنت.',
     },
     {
         n: '03',
         title: 'تواصل مباشرة بدون وسيط',
-        code: 'DIRECT_WHATSAPP_LINK',
         body: 'تواصل عبر واتساب مع المهندس أو المكتب. المنصة لا تتدخل — تفاوض على السعر ونظام الاستلام مباشرة.',
     },
     {
         n: '04',
         title: 'افحص وعاين واستلم',
-        code: 'CALIBRATION_CHECK',
         body: 'عاين الجهاز، راجع شهادة المعايرة والرقم المسلسل والملحقات، واتفق على حالة الاستلام ميدانياً.',
     },
 ];
@@ -30,20 +28,9 @@ const steps = [
 <template>
     <section class="bg-surface px-margin-mobile py-12 md:px-6 lg:px-margin">
         <div class="mx-auto max-w-canvas">
-            <div class="mx-auto mb-10 max-w-2xl text-center">
-                <span class="text-headline-sm text-primary">◆</span>
-                <h2
-                    class="mt-1.5 text-headline-md font-bold text-ink md:text-headline-lg"
-                >
-                    كيف تعمل منصة مسّاح؟
-                </h2>
-                <span
-                    class="mt-1 inline-block font-mono text-label-code-md font-bold text-survey-orange"
-                    dir="ltr"
-                >
-                    FIELD_PROTOCOL
-                </span>
-            </div>
+            <SectionHeader size="lg" centered class="mb-10">
+                كيف تعمل منصة مسّاح؟
+            </SectionHeader>
             <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
                 <article
                     v-for="step in steps"
@@ -59,13 +46,7 @@ const steps = [
                         {{ step.title }}
                     </h3>
                     <p
-                        class="font-mono text-label-code-md font-bold text-survey-orange"
-                        dir="ltr"
-                    >
-                        {{ step.code }}
-                    </p>
-                    <p
-                        class="mt-3 text-body-sm leading-relaxed text-on-surface-variant"
+                        class="text-body-sm leading-relaxed text-on-surface-variant"
                     >
                         {{ step.body }}
                     </p>

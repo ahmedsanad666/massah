@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import ListingForm from '@/Components/Admin/Listings/ListingForm.vue';
 import ListingPhotoManager from '@/Components/Admin/Listings/ListingPhotoManager.vue';
 import ListingStatusDialog from '@/Components/Admin/Listings/ListingStatusDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { ListingItem, ListingOptions } from '@/types';
 
@@ -37,17 +38,7 @@ function handleLogout(): void {
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="min-w-0 space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="truncate text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        تعديل الإعلان
-                    </h1>
-                </div>
+                <SectionHeader as="h1">تعديل الإعلان</SectionHeader>
                 <p
                     class="flex flex-wrap items-center gap-2 text-body-sm text-ink-muted"
                 >

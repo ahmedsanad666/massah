@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace Modules\Listings\Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Accounts\Data\Enums\AccountType;
 use Modules\Accounts\Data\Models\Account;
 use Modules\Accounts\Data\Models\OrganizationProfile;
 use Modules\Accounts\Data\Models\OrganizationType;
 use Modules\Catalog\Data\Enums\CategoryIcon;
+use Modules\Catalog\Data\Models\Accessory;
 use Modules\Catalog\Data\Models\EquipmentBrand;
 use Modules\Catalog\Data\Models\EquipmentCategory;
 use Modules\Catalog\Data\Models\Governorate;
 use Modules\Listings\Data\Enums\DealType;
 use Modules\Listings\Data\Enums\ListingDirection;
 use Modules\Listings\Data\Enums\ListingStatus;
+use Modules\Listings\Data\Models\EquipmentListing;
 use Modules\Listings\DataAccess\Contracts\ListingRepositoryInterface;
 use Modules\Settings\Business\Services\SettingsQueryService;
 use Modules\Settings\Data\database\seeders\SiteSettingSeeder;
@@ -42,6 +46,18 @@ final class HomePageTest extends TestCase
             'sort_order' => 1,
             'icon' => CategoryIcon::TotalStation,
         ]);
+
+        foreach (['robotic' => true, 'retired' => false] as $slug => $isActive) {
+            EquipmentCategory::query()->create([
+                'parent_id' => $category->id,
+                'name_ar' => $slug,
+                'name_en' => $slug,
+                'slug' => $slug,
+                'is_active' => $isActive,
+                'sort_order' => 1,
+                'icon' => CategoryIcon::TotalStation,
+            ]);
+        }
 
         $governorate = Governorate::query()->create([
             'name_ar' => 'القاهرة',
@@ -70,6 +86,8 @@ final class HomePageTest extends TestCase
             'deal_type' => DealType::Sale,
             'category_id' => $category->id,
             'brand_id' => $brand->id,
+            'model_other' => 'TS16',
+            'has_warranty' => true,
             'title' => 'Leica TS16',
             'serial_number' => 'SN-SECRET-99',
             'governorate_id' => $governorate->id,
@@ -78,6 +96,21 @@ final class HomePageTest extends TestCase
             'published_at' => now(),
             'content_updated_at' => now(),
         ]);
+
+        $tripod = Accessory::query()->create([
+            'name_ar' => 'حامل ثلاثي',
+            'name_en' => 'Tripod',
+            'slug' => 'tripod',
+            'is_active' => true,
+        ]);
+        $this->app->make(ListingRepositoryInterface::class)->syncAccessories($listing, [$tripod->id => 2]);
+
+        Storage::fake('public');
+
+        foreach (range(1, 5) as $number) {
+            $listing->addMedia(UploadedFile::fake()->image("photo-{$number}.jpg"))
+                ->toMediaCollection(EquipmentListing::PHOTOS);
+        }
 
         $this->app->make(ListingRepositoryInterface::class)->create([
             'slug' => 'hidden-unit',
@@ -131,11 +164,16 @@ final class HomePageTest extends TestCase
                 ->has('latestListings', 1)
                 ->where('latestListings.0.public_id', $listing->public_id)
                 ->where('latestListings.0.title', 'Leica TS16')
+                ->where('latestListings.0.model_name', 'TS16')
+                ->where('latestListings.0.has_warranty', true)
+                ->where('latestListings.0.accessories', ['حامل ثلاثي'])
+                ->has('latestListings.0.photos', 4)
                 ->missing('latestListings.0.id')
                 ->missing('latestListings.0.serial_number')
                 ->where('categories.0.slug', 'total-stations')
-                ->where('categories.0.listings_count', 1)
+                ->missing('categories.0.listings_count')
                 ->missing('categories.0.id')
+                ->where('categories.0.children', [['name_ar' => 'robotic', 'slug' => 'robotic']])
                 ->missing('brands')
                 ->where('governorates.0.slug', 'cairo')
                 ->missing('governorates.0.id')

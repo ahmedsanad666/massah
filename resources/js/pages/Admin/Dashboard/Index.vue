@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 
 const page = usePage();
@@ -26,11 +27,9 @@ function handleLogout(): void {
             class="flex flex-col justify-between gap-space-md pt-2 pb-1 md:flex-row md:items-center"
         >
             <div class="space-y-1">
-                <h1
-                    class="text-headline-md leading-tight font-semibold text-ink"
-                >
+                <SectionHeader as="h1">
                     مرحباً، {{ admin?.name ?? 'مشرف النظام' }}
-                </h1>
+                </SectionHeader>
                 <p class="text-body-md text-ink-muted">
                     أنت الآن متصل بلوحة إدارة مساحة عبر جلسة المشرفين المحمية.
                 </p>
@@ -60,14 +59,7 @@ function handleLogout(): void {
         <section
             class="rounded-md border-2 border-sand-tint bg-surface-container-lowest p-space-lg"
         >
-            <div class="flex items-center gap-2">
-                <span class="text-headline-sm font-bold text-survey-orange"
-                    >◆</span
-                >
-                <h2 class="text-headline-sm font-semibold text-ink">
-                    إحصائيات المنصة
-                </h2>
-            </div>
+            <SectionHeader size="sm">إحصائيات المنصة</SectionHeader>
             <p class="mt-2 text-body-md text-ink-muted">
                 سيتم ربط بطاقات الإحصائيات وآخر الإعلانات المضافة في المرحلة
                 الثالثة عبر

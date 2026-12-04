@@ -32,6 +32,8 @@ withDefaults(
 const mobileMenuOpen = ref(false);
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+// Admins have their own login, so one can be signed in here while `user` is empty.
+const isAdmin = computed(() => page.props.auth.admin !== null);
 const siteName = computed(
     () => page.props.site.name_ar?.trim() || FALLBACK_SITE_NAME,
 );
@@ -119,6 +121,13 @@ function logout(): void {
             <!-- CTA + Auth Controls -->
             <div class="flex shrink-0 items-center justify-end gap-3 md:gap-4">
                 <Link
+                    v-if="isAdmin"
+                    href="/admin"
+                    class="hidden h-11 shrink-0 items-center rounded border-[1.5px] border-ink px-4 text-body-sm font-bold text-ink transition-colors hover:bg-ink hover:text-sand lg:inline-flex"
+                >
+                    لوحة الإدارة
+                </Link>
+                <Link
                     :href="postAdHref"
                     class="inline-flex h-11 shrink-0 items-center gap-2 rounded bg-survey-orange px-4 text-body-sm font-bold text-on-primary shadow-xs transition-colors hover:bg-survey-orange-hover"
                 >
@@ -201,6 +210,13 @@ function logout(): void {
                     {{ item.label }}
                 </Link>
 
+                <Link
+                    v-if="isAdmin"
+                    href="/admin"
+                    class="mt-2 rounded border-[1.5px] border-ink px-3 py-2.5 text-center text-body-sm font-bold text-ink lg:hidden"
+                >
+                    لوحة الإدارة
+                </Link>
                 <Link
                     v-if="!user"
                     :href="LOGIN_HREF"

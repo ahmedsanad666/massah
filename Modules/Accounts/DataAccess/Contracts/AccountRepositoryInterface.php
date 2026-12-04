@@ -21,6 +21,7 @@ interface AccountRepositoryInterface extends RepositoryInterface
 
     /**
      * Active, non-deleted accounts matching an email, a person's name or an organization's name.
+     * Newest first. An empty term matches every account, so it returns the newest ones.
      * Profiles are eager-loaded so callers can show a display name without extra queries.
      *
      * @return Collection<int, Account>

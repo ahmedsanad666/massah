@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import type { HomeOrganization } from '@/types';
 
 defineProps<{
@@ -13,18 +14,7 @@ defineProps<{
     >
         <div class="mx-auto max-w-canvas">
             <div class="mb-8 border-b-2 border-dashed border-sand-tint pb-3">
-                <div class="flex items-center gap-3">
-                    <span class="text-headline-sm text-primary">◆</span>
-                    <h2 class="text-headline-md font-bold text-ink">
-                        شركات ومكاتب مميزة
-                    </h2>
-                </div>
-                <p
-                    class="mt-1 font-mono text-label-code-md font-bold text-survey-orange"
-                    dir="ltr"
-                >
-                    VERIFIED_HARDWARE_INDEX
-                </p>
+                <SectionHeader>شركات ومكاتب مميزة</SectionHeader>
                 <p class="mt-1 text-body-sm text-ink-muted">
                     مكاتب وشركات وتوكيلات معتمدة على منصة مسّاح
                 </p>

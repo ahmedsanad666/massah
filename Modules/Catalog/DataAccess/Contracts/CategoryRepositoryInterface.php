@@ -40,9 +40,9 @@ interface CategoryRepositoryInterface extends RepositoryInterface
     public function listRoots(): Collection;
 
     /**
-     * Active root categories with a count of published, active listings.
+     * Active root categories, each with its active children.
      *
      * @return Collection<int, EquipmentCategory>
      */
-    public function getParentCategoriesWithCount(): Collection;
+    public function listActiveRoots(): Collection;
 }

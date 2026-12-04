@@ -3,6 +3,7 @@ import { router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import GovernorateFormDrawer from '@/Components/Admin/Governorates/GovernorateFormDrawer.vue';
 import GovernorateTableRow from '@/Components/Admin/Governorates/GovernorateTableRow.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { GovernorateItem } from '@/types';
@@ -80,17 +81,7 @@ const headerCell =
         @logout="handleLogout"
     >
         <div class="space-y-1">
-            <div class="flex items-center gap-2">
-                <span
-                    class="text-[22px] leading-none font-bold text-survey-orange"
-                    >◆</span
-                >
-                <h1
-                    class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                >
-                    المحافظات ومواقع العمل
-                </h1>
-            </div>
+            <SectionHeader as="h1">المحافظات ومواقع العمل</SectionHeader>
             <p class="text-body-sm text-ink-muted">
                 محافظات مصر الـ 27. التعطيل يخفيها من قوائم الاختيار الجديدة.
             </p>

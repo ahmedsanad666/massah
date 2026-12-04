@@ -5,6 +5,7 @@ import AdminSectionTabs from '@/Components/Admin/Admins/AdminSectionTabs.vue';
 import RoleFormDrawer from '@/Components/Admin/Admins/RoleFormDrawer.vue';
 import RoleTableRow from '@/Components/Admin/Admins/RoleTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { usePermissions } from '@/Composables/usePermissions';
 import { useRoleFilters } from '@/Composables/useRoleFilters';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
@@ -89,17 +90,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        المشرفون والأدوار
-                    </h1>
-                </div>
+                <SectionHeader as="h1">المشرفون والأدوار</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     كل دور مجموعة صلاحيات يمكن منحها لمشرف
                 </p>

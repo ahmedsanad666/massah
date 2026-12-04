@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import Footer from '@/Components/Public/Footer.vue';
-import Navbar from '@/Components/Public/Navbar.vue';
+import Footer from '@/Components/Public/Layouts/Footer.vue';
+import Navbar from '@/Components/Public/Layouts/Navbar.vue';
 
 const props = withDefaults(
     defineProps<{

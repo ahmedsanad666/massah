@@ -25,8 +25,6 @@ use Modules\Listings\DataAccess\Contracts\ListingRepositoryInterface;
 // controller (and a future API controller) share one place for query shapes.
 final class ListingQueryService
 {
-    private const ACCOUNT_SEARCH_MIN_LENGTH = 2;
-
     public function __construct(
         private readonly ListingRepositoryInterface $listings,
         private readonly CategoryRepositoryInterface $categories,
@@ -140,12 +138,6 @@ final class ListingQueryService
      */
     public function searchAccounts(string $term): array
     {
-        $term = trim($term);
-
-        if (mb_strlen($term) < self::ACCOUNT_SEARCH_MIN_LENGTH) {
-            return [];
-        }
-
         $rows = [];
 
         foreach ($this->accounts->searchActive($term) as $account) {

@@ -14,17 +14,17 @@ const items = computed(() => [
         label: 'جهاز مساحي مسجل',
     },
     {
-        icon: 'map',
+        icon: 'location_on',
         value: '100%',
         label: 'تغطية محافظات مصرية',
     },
     {
-        icon: 'apartment',
+        icon: 'groups',
         value: formatNumber(props.stats.organizations_count),
         label: 'مكتب وتوكيل هندسي معتمد',
     },
     {
-        icon: 'handshake',
+        icon: 'verified_user',
         value: '0%',
         label: 'عمولات أو رسوم خفية',
     },
@@ -35,27 +35,33 @@ const items = computed(() => [
     <section
         class="mx-auto w-full max-w-canvas px-margin-mobile py-8 md:px-6 lg:px-margin"
     >
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="overflow-hidden rounded-lg bg-ink">
+            <!-- WHY: The 1px gaps show the grid's background as divider lines, so 2x2 and 4x1 need no border rules. -->
             <div
-                v-for="item in items"
-                :key="item.label"
-                class="flex items-center gap-3 rounded-md border border-sand-tint bg-surface-container/60 p-3"
+                class="grid grid-cols-2 gap-px bg-outline-variant/25 lg:grid-cols-4"
             >
                 <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-survey-orange/10 text-survey-orange"
+                    v-for="item in items"
+                    :key="item.label"
+                    class="flex flex-col items-center justify-center bg-ink px-3 py-6 text-center lg:px-4 lg:py-8"
                 >
-                    <span class="material-symbols-outlined text-[20px]">{{
-                        item.icon
-                    }}</span>
-                </div>
-                <div>
                     <div
-                        class="font-mono text-body-lg font-bold text-ink"
-                        dir="ltr"
+                        class="flex flex-col items-center gap-2 lg:flex-row lg:gap-3"
                     >
-                        {{ item.value }}
+                        <span
+                            class="material-symbols-outlined text-[36px]! text-survey-orange"
+                            aria-hidden="true"
+                            >{{ item.icon }}</span
+                        >
+                        <span
+                            dir="ltr"
+                            class="text-headline-lg text-white lg:text-headline-xl"
+                            >{{ item.value }}</span
+                        >
                     </div>
-                    <div class="text-label-code-md text-ink-muted">
+                    <div
+                        class="mt-1 text-body-sm text-outline-variant lg:mt-2 lg:text-body-md"
+                    >
                         {{ item.label }}
                     </div>
                 </div>

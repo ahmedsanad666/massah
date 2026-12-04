@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import CategoryFormDrawer from '@/Components/Admin/Categories/CategoryFormDrawer.vue';
 import CategoryTreeRow from '@/Components/Admin/Categories/CategoryTreeRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { useCategoryTree } from '@/Composables/useCategoryTree';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { CategoryNode } from '@/types';
@@ -114,17 +115,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        التصنيفات
-                    </h1>
-                </div>
+                <SectionHeader as="h1">التصنيفات</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     إدارة تصنيفات المعدات الرئيسية والفرعية
                 </p>

@@ -11,6 +11,7 @@ import PhoneField from '@/Components/Admin/Settings/PhoneField.vue';
 import SettingsField from '@/Components/Admin/Settings/SettingsField.vue';
 import SettingsIconInput from '@/Components/Admin/Settings/SettingsIconInput.vue';
 import SettingsSection from '@/Components/Admin/Settings/SettingsSection.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type {
     SettingsFormData,
@@ -141,18 +142,7 @@ function handleLogout(): void {
     >
         <!-- Page header -->
         <div class="space-y-1">
-            <div class="flex items-center gap-2">
-                <span
-                    class="text-[22px] leading-none font-bold text-survey-orange"
-                    aria-hidden="true"
-                    >◆</span
-                >
-                <h1
-                    class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                >
-                    إعدادات الموقع
-                </h1>
-            </div>
+            <SectionHeader as="h1">إعدادات الموقع</SectionHeader>
             <p class="text-body-sm text-ink-muted">
                 بيانات التواصل والهوية البصرية وإعدادات محركات البحث بالعربية
                 والإنجليزية

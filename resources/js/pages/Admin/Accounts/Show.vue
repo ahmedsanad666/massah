@@ -2,6 +2,7 @@
 import { Link, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { formatDate, formatNumber } from '@/lib/format';
@@ -120,11 +121,9 @@ const rows = computed<{ label: string; value: string }[]>(() => [
                     >
                     العودة للحسابات
                 </Link>
-                <h1
-                    class="text-headline-md font-semibold tracking-tight text-ink"
-                >
+                <SectionHeader as="h1">
                     {{ account.display_name }}
-                </h1>
+                </SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     {{
                         account.verified_at

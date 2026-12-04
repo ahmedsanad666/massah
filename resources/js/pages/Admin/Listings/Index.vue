@@ -6,6 +6,7 @@ import ListingStatusDialog from '@/Components/Admin/Listings/ListingStatusDialog
 import ListingTableRow from '@/Components/Admin/Listings/ListingTableRow.vue';
 import AppConfirmDialog from '@/Components/Shared/AppConfirmDialog.vue';
 import AppPagination from '@/Components/Shared/AppPagination.vue';
+import SectionHeader from '@/Components/Shared/SectionHeader.vue';
 import { useListingFilters } from '@/Composables/useListingFilters';
 import { usePermissions } from '@/Composables/usePermissions';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
@@ -96,17 +97,7 @@ const headerCell =
             class="flex flex-col justify-between gap-space-md sm:flex-row sm:items-center"
         >
             <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span
-                        class="text-[22px] leading-none font-bold text-survey-orange"
-                        >◆</span
-                    >
-                    <h1
-                        class="text-headline-md leading-tight font-semibold tracking-tight text-ink"
-                    >
-                        الإعلانات والمعدات
-                    </h1>
-                </div>
+                <SectionHeader as="h1">الإعلانات والمعدات</SectionHeader>
                 <p class="text-body-sm text-ink-muted">
                     مراجعة عروض وطلبات المعدات وإدارة حالتها
                 </p>
